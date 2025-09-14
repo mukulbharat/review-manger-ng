@@ -1,0 +1,86 @@
+.progress {
+  width: 150px;
+}
+.avg-review-cardmain {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  min-width: 19rem;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 18px 15px 8px;
+  z-index: 4;
+  box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
+  transition: 0.1s linear;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+}
+.review-label,
+.review-Counts {
+  display: inline-block;
+  width: 60px;
+  text-align: left;
+}
+.avg-review-cardmain::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: -7px;
+  width: 15px;
+  height: 15px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: rgb(17 17 26 / 10%) -8px -8px 13px;
+}
+.bsreview:hover .avg-review-cardmain {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0px);
+}
+
+.business_parameter {
+  min-width: 30px;
+  display: inline-block;
+  text-align: center;
+  border-radius: 10px;
+  border: 0px solid #dccc;
+  line-height: 1;
+  padding: 3px 5px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #fcbf0e42;
+}
+.review-logo.google {
+  width: 60px;
+}
+.review-logo.poprevu {
+  width: 80px;
+}
+.cmp-review-card-Count {
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 32px;
+}
+.cmp-review-card-Main {
+  background-color: #ffffff;
+  padding: 10px 10px 7px;
+  border-radius: 6px;
+  min-height: 56px;
+}
+
+.current-badge {
+  /* position: absolute;
+    top: 0px;
+    right: 0px;
+    z-index: 10; */
+  background-color: var(--vz-secondary);
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.Payemt-mode table tbody tr td {
+  padding: 10px 0px 5px;
+  border: none;
+}

@@ -1,0 +1,352 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="align-items-center border-bottom d-flex justify-content-between mb-2 pb-2">
+                    <div class="col-lg-12">
+                        <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">
+                            <span class="pointer">
+                                <a class="text-black text-decoration-none">
+                                    <i class="mdi mdi-chevron-left pointer"></i>
+                                </a>
+                            </span> Roles & Security
+                        </h3>
+                    </div>
+                </div>
+
+
+                <div class="container-fluid">
+                    <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2">
+                        <div class="col-lg-4">
+                            <form class="app-search p-0 ng-untouched ng-pristine ng-valid">
+                                <div class="position-relative">
+                                    <input type="text" placeholder="Search..." autocomplete="off" name="search-options"
+                                        id="search-options" class="form-control bg-white" />
+                                    <span class="mdi mdi-magnify search-widget-icon"></span>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="d-flex justify-content-end align-items-center gap-2">
+                                <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+                                    data-bs-target="#createUser">
+                                    <i class="fs-14 mdi mdi-account me-1"></i> Create User
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div id="nav-tab" role="tablist" class="nav invite-btntabs">
+                                <button id="nav-plan-provider-tab" type="button" class="invite-btn active">Users &
+                                    Control</button>
+                                <!-- <button id="nav-plan-location-tab" type="button" class="invite-btn">Roles & Security</button> -->
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-white">
+                        <div class="table-responsive">
+                            <!-- loader -->
+                            <div *ngIf="isLoading" class="text-center my-4">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <p>Loading users...</p>
+                            </div>
+                            <!-- error message for list -->
+                            <div *ngIf="!isLoading && errorMessageForList" class="alert alert-danger text-center">
+                                {{ errorMessageForList }}
+                            </div>
+                            
+                              <!-- Empty State -->
+                              <div *ngIf="!isLoading && !errorMessageForList && employees.length === 0" 
+                                   class="alert alert-info text-center">
+                                No employees found. Please create a user.
+                              </div>
+                            <table *ngIf="!isLoading && !errorMessageForList && employees.length > 0" class="table align-middle mb-0">
+                                <thead class="table-light ng-star-inserted">
+                                    <tr>
+                                        <th class="text-center" style="width: 5%;">S.no</th>
+                                        <th style="width: 20%;">Name</th>
+                                        <th class="text-center" style="width: 20%;">Email Id</th>
+                                        <th class="text-center" style="width: 20%;">Phone No.</th>
+                                        <th class="text-center" style="width: 15%;">Roles</th>
+                                        <th class="text-center" style="width: 10%;">Created Date</th>
+                                        <th class="text-center" style="width: 10%;">Status</th>
+                                        <th class="text-center" style="width: 10%;">Action</th>
+                                        <!-- <th class="text-center" style="width: 10%;">Action</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let emp of employees; let i = index">
+                                        <td>
+                                            <div class="mb-0 text-center line-clamp-1"><div class="mb-0 text-center line-clamp-1">{{ (page - 1) * size + i + 1 }}</div></div>
+                                        </td>
+                                        <td>
+                                            <div class="mb-0 line-clamp-1">
+                                                {{ emp.name }}
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="mb-0 text-center line-clamp-1">
+                                                {{ emp.email }}
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="mb-0 text-center line-clamp-1">
+                                                {{ emp.phone || '-' }}
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div
+                                                class="bg-soft-success br-4 d-inline fw-700 line-clamp-1 mb-0 px-2 text-center text-secondary w-auto">
+                                                {{ emp.role }}
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="mb-0 text-center line-clamp-1">
+                                                {{ formatDate(emp.createdAt) }}
+                                            </div>
+                                        </td>
+                                        <!-- Status toggle -->
+                                        <td class="text-center">
+                                            <div class="form-check form-switch text-center">
+                                                <input class="form-check-input" type="checkbox" role="switch"
+                                                    [id]="'statusSwitch' + i" [checked]="emp.isActive"
+                                                    (click)="openStatusModal(emp, statusModal, $event)">
+                                                <label class="form-check-label" [for]="'statusSwitch' + i"></label>
+                                            </div>
+                                        </td>
+                                        <!-- Action buttons -->
+                                        <td class="text-center">
+                                            <div class="d-flex justify-content-center align-items-center gap-2">
+
+                                                <button class="btn p-0 shadow-none lh-1 text-secondary" type="button"
+                                                    (click)="openEditModal(emp, editModal)">
+                                                    <i class="mdi fs-16 lh-1 mdi-pencil"></i>
+                                                </button>
+                                                <button class="btn p-0 shadow-none lh-1 text-danger" type="button"
+                                                    (click)="openDeleteModal(emp, deleteModal)">
+                                                    <i class="mdi fs-16 lh-1 mdi-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <!-- <td class="text-center">
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn p-0 shadow-none lh-1 text-secondary" tabindex="0"><i class="mdi fs-16 lh-1 mdi-pencil"></i></button>
+                                            <button type="button" class="btn p-0 shadow-none lh-1 text-danger"><i class="mdi fs-16 lh-1 mdi-trash-can"></i></button>
+                                        </div>
+                                    </td> -->
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <!-- Activate/Deactivate Employee Role  -->
+                            <ng-template #statusModal let-modal>
+                                <div class="modal-header">
+                                    <h4 class="modal-title">Confirm Status Change</h4>
+                                    <button type="button" class="btn-close" aria-label="Close"
+                                        (click)="cancelStatusToggle(modal)"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to update the status of "<strong>{{ selectedEmployee?.name
+                                        }}</strong>"?
+                                </div>
+                                <div *ngIf="statusError" class="alert alert-danger mt-3">
+                                    {{ statusError }}
+                                  </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        (click)="cancelStatusToggle(modal)">Cancel</button>
+                                    <button type="button" class="btn btn-primary"
+                                        (click)="confirmStatusToggle(modal)">Yes, Update</button>
+                                </div>
+                            </ng-template>
+
+                            <!-- Delete Employee Role  -->
+                            <ng-template #deleteModal let-modal>
+                                <div class="modal-body text-center">
+                                    <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+                                    <h4 class="fs-17 mb-0 mb-2">
+                                        Are you sure you want to delete employee:
+                                        <strong>{{ selectedEmployee?.name }}</strong> with role <strong>{{
+                                            selectedEmployee?.role }}</strong>?
+                                    </h4>
+                                    <div *ngIf="deleteErrorMsg" class="alert alert-danger mt-3">
+                                        {{ deleteErrorMsg }}
+                                      </div>
+                                </div>
+                                <div class="modal-footer justify-content-center">
+                                    <button type="button" class="btn btn-light"
+                                        (click)="cancelDelete(modal)">Cancel</button>
+                                    <button type="button" class="btn btn-danger"
+                                        (click)="confirmDelete(modal)">Delete</button>
+                                </div>
+                            </ng-template>
+
+                            <!-- Edit Employee Modal -->
+                            <ng-template #editModal let-modal>
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Employee</h5>
+                                    <button type="button" class="btn-close" aria-label="Close"
+                                        (click)="closeEditModal(modal)"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form #editForm="ngForm" (ngSubmit)="submitEditEmployee(editForm)">
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Name <sup>*</sup></label>
+                                                <input type="text" class="form-control" required
+                                                    [(ngModel)]="selectedEmployee.name" name="name">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Email Id</label>
+                                                <input type="email" class="form-control" [disabled]="true"
+                                                    [(ngModel)]="selectedEmployee.email" name="email">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Phone No.</label>
+                                                <input type="text" class="form-control" [disabled]="true"
+                                                    [(ngModel)]="selectedEmployee.phone" name="phone">
+                                            </div>
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Role <sup>*</sup></label>
+                                                <nz-select nzPlaceHolder="Select Role"
+                                                    [(ngModel)]="selectedEmployee.role" name="role" required>
+                                                    <nz-option *ngFor="let role of rolesList" [nzLabel]="role.name"
+                                                        [nzValue]="role.name"></nz-option>
+                                                </nz-select>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="editErrorMsg" class="alert alert-danger text-center mb-2">
+                                            {{ editErrorMsg }}
+                                        </div>
+
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <button type="button" class="btn btn-secondary"
+                                                (click)="closeEditModal(modal)">Cancel</button>
+                                            <button type="submit" class="btn btn-primary"
+                                                [disabled]="editForm.invalid">Save Changes</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </ng-template>
+
+                        </div>
+                        <div class="row align-items-center mt-3" *ngIf="!isLoading && !errorMessageForList && employees.length > 0 && totalCount > size">
+                            <!-- Range Text -->
+                            <div class="col-6">
+                              <p class="fw-600 mb-0">{{ getShowingRange() }}</p>
+                            </div>
+                          
+                            <!-- Pagination Buttons -->
+                            <div class="col-6 d-flex justify-content-end">
+                              <ngb-pagination
+                                [collectionSize]="totalCount"
+                                [(page)]="page"
+                                [pageSize]="size"
+                                (pageChange)="onPageChange($event)"
+                                [boundaryLinks]="true"
+                                [maxSize]="3"
+                                size="sm">
+                              </ngb-pagination>
+                            </div>
+                          </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Create user modal -->
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#createUser"> Launch demo
+    modal </button>
+
+<!-- Modal -->
+<div class="modal fade" id="createUser" tabindex="-1" aria-labelledby="createUserLabel" aria-hidden="true"
+    data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createUserLabel">Create User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                    (click)="closeModal(userForm)"></button>
+            </div>
+            <div class="modal-body">
+                <form #userForm="ngForm" (ngSubmit)="createUser(userForm)">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="" class="form-label">Name <sup>*</sup></label>
+                            <input type="text" id="" placeholder="Enter User Name" name="name" class="form-control"
+                                required [(ngModel)]="user.userName" #nameRef="ngModel"
+                                (ngModelChange)="errorMessage = ''">
+                            <div class="text-danger filederror" *ngIf="nameRef.invalid && nameRef.touched">
+                                <div *ngIf="nameRef.errors?.required">Name is required.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="" class="form-label">Email Id <sup>*</sup></label>
+                            <input type="email" id="" placeholder="Enter Email Id" name="email" class="form-control"
+                                [(ngModel)]="user.email" #emailRef="ngModel" required email="true"
+                                (ngModelChange)="errorMessage = ''">
+                            <div class="text-danger filederror" *ngIf="emailRef.invalid && emailRef.touched">
+                                <div *ngIf="emailRef.errors?.required">Email is required.</div>
+                                <div *ngIf="emailRef.errors?.email">Invalid email format.</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <label for="" class="form-label">Phone No.</label>
+                            <input type="text" id="" placeholder="Enter Phone No." name="phone" class="form-control"
+                                [(ngModel)]="user.phone" #phoneRef="ngModel" minlength="10" maxlength="10"
+                                pattern="^[0-9]*$" (ngModelChange)="errorMessage = ''">
+                            <div class="text-danger filederror" *ngIf="phoneRef.invalid && phoneRef.touched">
+                                <div *ngIf="phoneRef.errors?.required">Contact number is required.</div>
+                                <div *ngIf="phoneRef.errors?.pattern">Only digits are allowed. </div>
+                                <div
+                                    *ngIf="!phoneRef.errors?.pattern && (phoneRef.errors?.minlength || phoneRef.errors?.maxlength)">
+                                    Contact number must be exactly 10 digits. </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 mb-3">
+                            <label for="" class="form-label">Roles Assign<sup>*</sup></label>
+                            <nz-select nzPlaceHolder="Please select" [(ngModel)]="user.role" [nzShowSearch]="true"
+                                name="roles" required #roleRef="ngModel" (ngModelChange)="errorMessage = ''">
+                                <nz-option *ngFor="let role of rolesList" [nzLabel]="role.name"
+                                    [nzValue]="role.name"></nz-option></nz-select>
+                            <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected
+                            </ng-template>
+                            <div class="text-danger filederror" *ngIf="roleRef.invalid && roleRef.touched">
+                                <div *ngIf="roleRef.errors?.required">Enter the role.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="errorMessage" class="filederror error-message text-danger mb-2">
+                        {{ errorMessage }}
+                    </div>
+                    <div class="d-flex justify-content-end align-items-center gap-2 mt-3">
+                        <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal"
+                            (click)="closeModal(userForm)">Close</button>
+                        <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid || isSubmitting">
+                            <span *ngIf="isSubmitting"
+                                class="spinner-border spinner-border-sm me-1"></span>Create</button>
+                    </div>
+                </form>
+            </div>
+            <!-- <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Create</button>
+        </div> -->
+        </div>
+    </div>
+</div>

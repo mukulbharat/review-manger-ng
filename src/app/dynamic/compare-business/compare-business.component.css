@@ -1,0 +1,171 @@
+/* Custom Styles */
+
+.rating-star {
+  color: #fbbf24;
+}
+
+.half-star {
+  position: absolute;
+  overflow: hidden;
+  width: 50%;
+  top: 0;
+  left: 0;
+}
+
+.star-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 5px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  opacity: 0.4;
+  transition: all 0.2s ease;
+  font-size: 20px;
+  line-height: 1;
+}
+.remove-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.featured-badge {
+  background-color: #667eea;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+}
+
+.business-cmp-card {
+  width: 420px;
+  min-width: 420px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.business-cmp-card.primary-business {
+  border: 2px solid var(--vz-secondary);
+  position: sticky;
+  z-index: 10;
+  left: 0;
+  box-shadow: 30px 0px 20px -10px #fff;
+}
+.comp-cards {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  padding: 0px 0px 15px;
+}
+
+/* Custom Styles */
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 500;
+  /* color: #1e1e1e; */
+  margin-bottom: 0.75rem;
+}
+
+.chart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.chart-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6c757d;
+}
+
+.chart-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.bg-blue-500 {
+  background-color: #3b82f6;
+}
+.bg-pink-500 {
+  background-color: #ec4899;
+}
+.bg-purple-500 {
+  background-color: #a855f7;
+}
+.bg-green-500 {
+  background-color: #10b981;
+}
+.bg-yellow-500 {
+  background-color: #fbbf24;
+}
+.bg-orange-500 {
+  background-color: #f97316;
+}
+.bg-indigo-500 {
+  background-color: #6366f1;
+}
+.bg-cyan-500 {
+  background-color: #06b6d4;
+}
+.bg-teal-500 {
+  background-color: #14b8a6;
+}
+.bg-emerald-500 {
+  background-color: #10b981;
+}
+.bg-lime-500 {
+  background-color: #a3e635;
+}
+
+.demographics-chart {
+  height: 230px;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  background-color: #f6f6f6;
+  padding: 15px 15px;
+  border-radius: 12px;
+  margin: 15px -6px 0px;
+}
+
+.business-cmp-card.add-business-card {
+  height: 780px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #ddd;
+  padding: 20px;
+}
+
+.businessSearclistmain {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 0px 0px 6px 6px;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  max-height: 240px;
+  z-index: 5;
+  padding: 10px 10px;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  width: 99%;
+}
+.businessSearclist ul li:not(:last-child) {
+  border-bottom: 1px solid #f1f1f1;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}

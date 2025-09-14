@@ -1,0 +1,30 @@
+# Node.js / Angular specific
+node_modules/
+dist/
+tmp/
+out-tsc/
+coverage/
+package-lock.json
+yarn.lock
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Angular specific
+.angular/
+.angular/cache/
+.angular-devkit/
+
+# Build output
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# # Environment files (local config files)
+# src/environments/environment*.ts
+.DS_Store

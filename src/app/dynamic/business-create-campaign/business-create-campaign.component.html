@@ -1,0 +1,751 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+  <div class="main-content">
+    <div class="page-content">
+      <div class="container-fluid">
+        <div class="align-items-center d-flex justify-content-between mb-2 pb-2">
+          <div class="col-lg-5">
+            <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">
+              <span class="pointer" (click)="goBack()">
+                <a class="text-dark text-decoration-none">
+                  <i class="mdi mdi-chevron-left"></i>
+                </a>
+              </span>
+              Create Campaigns
+            </h3>
+          </div>
+          <div class="col-lg-7">
+          </div>
+        </div>
+        <div class="p-3 bg-white br-10 pt-4">
+          <div class="row">
+            <div class="col-xl-4">
+              <div class="stepsCardmain">
+                <div class="stepsCardinner">
+
+                  <!-- Step 1: Campaign Details -->
+                  <div class="stepsCard"
+                    [ngClass]="{'stepComplete': isEditMode || stepIndex > 1,'stepInprocess': !isEditMode && stepIndex == 1,'stepInactive': !isEditMode && stepIndex < 1 }">
+                    <span class="stepCheck d-inline-block"></span>
+                    <div class="stepInfo">
+                      <h3>Campaign Details</h3>
+                      <p class="mb-0">Provide campaign name, type, media, etc.</p>
+                    </div>
+                  </div>
+
+                  <!-- Step 2: Select Demographics -->
+                  <div class="stepsCard"
+                    [ngClass]="{'stepComplete': isEditMode || stepIndex > 2,'stepInprocess': !isEditMode && stepIndex == 2,'stepInactive': !isEditMode && stepIndex < 2}">
+                    <span class="stepCheck d-inline-block"></span>
+                    <div class="stepInfo">
+                      <h3>Select Demographics</h3>
+                      <p class="mb-0">Target age, gender, region, and audience.</p>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Summarize -->
+                  <div class="stepsCard"
+                    [ngClass]="{'stepComplete': isEditMode || stepIndex > 3,'stepInprocess': !isEditMode && stepIndex == 3,'stepInactive': !isEditMode && stepIndex < 3}">
+                    <span class="stepCheck d-inline-block"></span>
+                    <div class="stepInfo">
+                      <h3>Summarize</h3>
+                      <p class="mb-0">Review your campaign before publishing.</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-xl-8 border-start">
+              <form #campaignForm="ngForm">
+                <div *ngIf="stepIndex == 1" class="row mb-3">
+                  <div class="col-lg-12 mb-3">
+                    <h3 class="border-bottom fs-16 mb-0 pb-3 text-dark">Campaign Detail</h3>
+                  </div>
+                  <div class="col-md-12 mb-3">
+                    <label for="campaignName" class="form-label">Campaign Name</label>
+                    <input type="text" class="form-control" id="campaignName" name="campaignName"
+                      [(ngModel)]="campaignRequest.name" #campaignName="ngModel" placeholder="Enter Campaign Name"
+                      required>
+                    <div class="text-danger mt-1" *ngIf="campaignName.invalid && campaignName.touched">
+                      Campaign Name is required *
+                    </div>
+                  </div>
+                  <div class="col-md-12 mb-3">
+                    <label for="aboutBusiness" class="form-label">
+                      Select Campaign Type
+                      <span class="infoTooltip pointer position-relative pt-2">
+                        <i class="mdi mdi-information-outline lh-1 text-muted fs-14 ms-1"></i>
+                        <span class="infoTooltipdetail shadow-lg">
+                          <span>
+                            Select where your ad appears: Main or Featured of the page. Choose the best position to
+                            match your campaign goals and audience engagement.
+                          </span>
+                        </span>
+                      </span>
+
+                    </label>
+                    <div class="row">
+                      <div class="col-lg-6 col-md-6">
+                        <div class="cmpCard p-3 pointer border br-10 bg-white">
+                          <input type="radio" name="camptype" id="camp-1" class="d-none"
+                            [(ngModel)]="campaignRequest.isFeatured" [value]="0" (change)="calculateCampaignCost()"
+                            [disabled]="isEditMode">
+                          <label class="cmpCardinner w-100 mb-0 position-relative" for="camp-1">
+                            <span class="cmpCheck">
+                              <i class="mdi mdi-check-circle"></i>
+                            </span>
+                            <h3 class="fs-14">Main Campaign</h3>
+                            <p class="mb-0 text-muted fw-normal fs-12">This appears at the Top of App.</p>
+                          </label>
+                        </div>
+
+                      </div>
+                      <div class="col-lg-6 col-md-6">
+                        <div class="cmpCard p-3 pointer border br-10 bg-white">
+                          <input type="radio" name="camptype" id="camp-2" class="d-none"
+                            [(ngModel)]="campaignRequest.isFeatured" [value]="1" (change)="calculateCampaignCost()"
+                            [disabled]="isEditMode">
+                          <label class="cmpCardinner w-100 mb-0 position-relative" for="camp-2">
+                            <span class="cmpCheck">
+                              <i class="mdi mdi-check-circle"></i>
+                            </span>
+                            <h3 class="fs-14">Featured Campaign</h3>
+                            <p class="mb-0 text-muted fw-normal fs-12">This appears at the middle of App.</p>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12 mb-3">
+                    <label for="mediaTitle" class="form-label">Media Title</label>
+                    <input type="text" class="form-control" id="mediaTitle" name="mediaTitle"
+                      [(ngModel)]="campaignRequest.mediaTitle" #mediaTitle="ngModel" placeholder="Enter Media Title"
+                      required>
+                    <div class="text-danger mt-1" *ngIf="mediaTitle.invalid && mediaTitle.touched">
+                      Media title is required *
+                    </div>
+                  </div>
+
+                  <!-- <div class="col-md-4 mb-3">
+                    <label for="featured" class="form-label">Featured</label>
+                    <input type="checkbox" id="featured" name="featured" [(ngModel)]="campaignRequest.isFeatured"
+                      (change)="onCheckboxChange($event)">
+                  </div> -->
+
+
+                  <div class="col-lg-12 mb-3">
+
+                    <div
+                      class="bg-white border border-light br-6 position-relative uploadBox uploadIconBox pointer overflow-hidden">
+
+                      <!-- Upload input (hidden) -->
+                      <input type="file" class="d-none" id="fileUpload" name="fileUpload"
+                        (change)="onFileSelected($event)">
+
+                      <!-- Upload UI (before image is uploaded) -->
+                      <div class="uploadBoxInner" *ngIf="!campaignRequest.mediaUrl">
+                        <label for="fileUpload" class="mb-0 pointer w-100 p-3 py-5">
+                          <div class="labelLeft">
+                            <div class="labelIcon text-center">
+                              <div class="img-60 mb-2 mx-auto">
+                                <img src="assets/images/upload-media.png" alt="Upload Icon" class="w-100 h-100">
+                              </div>
+
+                              <div *ngIf="!isUploading">
+                                <h4 class="fs-15 mb-1 fw-600">Upload Campaign Banner</h4>
+                                <p class="DraftEditor-editorContainer fs-12 fw-500 mb-0 text-black-50">
+                                  Dimension:
+                                  <span *ngIf="campaignRequest.isFeatured == 0">400x360 (Main Campaign)</span>
+                                  <span *ngIf="campaignRequest.isFeatured == 1">270x350 (Featured Campaign)</span>
+                                </p>
+                              </div>
+
+                              <!-- Uploading spinner -->
+                              <div *ngIf="isUploading" class="d-flex justify-content-center align-items-center mt-3">
+                                <div class="spinner-border text-primary" role="status">
+                                  <span class="visually-hidden">Uploading...</span>
+                                </div>
+                                <div class="text-muted fs-14">Uploading...</div>
+                              </div>
+                            </div>
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Uploaded image preview -->
+                      <div
+                        class="dropzone d-flex align-items-center justify-content-center dz-clickable text-center mt-2"
+                        *ngIf="campaignRequest.mediaUrl">
+                        <div class="position-relative">
+                          <div class="imGeUploaded img-200 overflow-hidden br-10">
+                            <span class="bg-white br-50 lh-1 pointer remvImage shadow-none p-1">
+                              <i class="mdi mdi-trash-can text-danger lh-1 fs-16" (click)="removeImage()"></i>
+                            </span>
+                            <img [src]="campaignRequest.mediaUrl" alt="Campaign Banner"
+                              class="w-100 h-100 object-cover" />
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <!-- Error Messages -->
+                    <div *ngIf="imageSizeError" class="text-danger mt-2">
+                      {{ imageSizeError }}
+                    </div>
+
+                    <div *ngIf="imageTouched && !campaignRequest.mediaUrl && !isUploading && !imageSizeError"
+                      class="text-danger mt-2">
+                      Campaign image is required.
+                    </div>
+
+
+                    <!-- <div class="card-body p-0">
+
+                      
+                      <input type="file" class="d-none" id="fileUpload" (change)="onFileSelected($event)">
+
+                      <label class="w-100" for="fileUpload" *ngIf="!campaignRequest.mediaUrl">
+                        <div class="dropzone d-flex align-items-center justify-content-center dz-clickable text-center">
+                          <div *ngIf="!isUploading" class="dz-message needsclick">
+                            <div class="mb-3">
+                              <i class="display-4 text-muted ri-upload-cloud-2-fill"></i>
+                            </div>
+                            <h4 class="fs-14 mb-0">Upload campaign banner</h4>
+                          </div>
+                          <div *ngIf="isUploading" class="d-flex justify-content-center align-items-center mt-3">
+                            <div class="spinner-border text-primary" role="status">
+                              <span class="visually-hidden">Uploading...</span>
+                            </div>
+                          </div>
+                        </div>
+
+                      </label>
+
+                     
+                      <div
+                        class="dropzone d-flex align-items-center justify-content-center dz-clickable text-center mt-2"
+                        *ngIf="campaignRequest.mediaUrl">
+                        <div class="position-relative">
+                          <div class="imGeUploaded img-200 overflow-hidden br-10">
+                            <span class="removeImage pointer" (click)="removeImage()">
+                              <i class="mdi mdi-trash-can-outline "></i>
+                            </span>
+                            <img [src]="campaignRequest.mediaUrl" alt="Campaign Image"
+                              class="w-100 h-100 object-cover" />
+                          </div>
+                        </div>
+                      </div>
+
+
+
+                      <div *ngIf="imageSizeError" class="text-danger mt-2">
+                        {{ imageSizeError }}
+                      </div>
+
+                      <div *ngIf="imageTouched && !campaignRequest.mediaUrl &&  !isUploading && !imageSizeError"
+                        class="text-danger mt-2">
+                        Campaign image is required.
+                      </div>
+
+                    </div> -->
+                  </div>
+
+
+                </div>
+                <div class="row mb-3" *ngIf="stepIndex == 2">
+                  <div class="col-lg-12 mb-3">
+                    <h3 class="border-bottom fs-16 mb-0 pb-3 text-dark">Demographics</h3>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="startDate" class="form-label">Start Date</label>
+                    <input type="date" class="form-control" id="startDate" name="startDate" placeholder=""
+                      [(ngModel)]="campaignRequest.startDate" required #startDateRef="ngModel"
+                      (ngModelChange)="calculateCampaignCost()" [min]="minDate">
+                    <div *ngIf="startDateRef.invalid && startDateRef.touched" class="text-danger mt-1">
+                      Start Date is required and must not be before today.
+                    </div>
+                    <div *ngIf="startDateError" class="text-danger mt-1">
+                      {{ startDateError }}
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="endDate" class="form-label">End Date</label>
+                    <input type="date" class="form-control" id="endDate" name="endDate"
+                      [(ngModel)]="campaignRequest.endDate" placeholder="" [min]="minDate"
+                      (ngModelChange)="calculateCampaignCost()" required #endDateRef="ngModel">
+                    <div *ngIf="endDateRef.invalid && endDateRef.touched" class="text-danger mt-1">
+                      End Date is required and must not be before today.
+                    </div>
+                    <div *ngIf="endDateError" class="text-danger mt-1">
+                      {{ endDateError }}
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="categoryName" class="form-label">Select Category</label>
+
+                    <nz-select name="categoryId" [(ngModel)]="campaignRequest.categoryId"
+                      (ngModelChange)="onCategoryChange($event)" [nzPlaceHolder]="'Select Category'" required
+                      #categoryIdRef="ngModel">
+                      <nz-option *ngFor="let category of categories" [nzLabel]="category.name" [nzValue]="category.id">
+                      </nz-option>
+                    </nz-select>
+                    <div *ngIf="categoryIdRef.invalid && categoryIdRef.touched" class="text-danger mt-1">
+                      Category is required.
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Select Sub Category</label>
+                    <nz-select [(ngModel)]="selectedSubCategories" [nzMode]="'multiple'" required
+                      #subCategoryRef="ngModel"
+                      [nzPlaceHolder]="subCategories.length ? 'Select SubCategory' : 'No sub-categories available'"
+                      [nzMaxTagCount]="3" name="subCategoryIds" (ngModelChange)="onSubCategoryChange($event)">
+                      <nz-option *ngFor="let sub of subCategories" [nzLabel]="sub.name" [nzValue]="sub.id">
+                      </nz-option>
+                    </nz-select>
+                    <div *ngIf="subCategoryRef.invalid && subCategoryRef.touched" class="text-danger mt-1">
+                      Sub Category is required.
+                    </div>
+                  </div>
+
+
+                  <div class="col-md-6 mb-3">
+                    <label for="gender" class="form-label">Visible to</label>
+
+                    <nz-select [(ngModel)]="campaignRequest.gender" name="gender" [nzPlaceHolder]="'Select gender'"
+                      required #genderRef="ngModel">
+
+                      <nz-option nzValue="Male" nzLabel="Male"></nz-option>
+                      <nz-option nzValue="Female" nzLabel="Female"></nz-option>
+                      <nz-option nzValue="Other" nzLabel="Other"></nz-option>
+                      <nz-option nzValue="All" nzLabel="All"></nz-option>
+                    </nz-select>
+                    <div *ngIf="genderRef.invalid && genderRef.touched" class="text-danger mt-1">
+                      Gender is required.
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="age" class="form-label">Age limit</label>
+
+                    <nz-select [(ngModel)]="campaignRequest.ageLimit" name="ageLimit" [nzPlaceHolder]="'Select age'"
+                      required #ageRef="ngModel">
+
+                      <nz-option nzValue="20 - 30" nzLabel="20 - 30"></nz-option>
+                      <nz-option nzValue="30 - 40" nzLabel="30 - 40"></nz-option>
+                      <nz-option nzValue="40 - 50" nzLabel="40 - 50"></nz-option>
+                      <nz-option nzValue="50+" nzLabel="50+"></nz-option>
+                      <nz-option nzValue="All" nzLabel="All"></nz-option>
+
+                    </nz-select>
+                    <div *ngIf="ageRef.invalid && ageRef.touched" class="text-danger mt-1">
+                      Age limit is required.
+                    </div>
+                  </div>
+
+                </div>
+                <div class="row mb-3" *ngIf="stepIndex == 2">
+                  <div class="col-lg-12 mb-3">
+                    <h3 class="border-bottom fs-16 mb-0 pb-3 text-dark">Region</h3>
+                  </div>
+
+<!-- <nz-select [(ngModel)]="selectedStates" [nzMode]="'multiple'" [nzPlaceHolder]="'Select States'"
+                      required #stateRef="ngModel" [nzMaxTagCount]="1" name="stateIds" [nzShowSelectAll]="true"
+                      (ngModelChange)="onStateChange($event)">
+                      <nz-option *ngFor="let state of stateList" [nzLabel]="state.name" [nzValue]="state.id">
+                      </nz-option>
+                    </nz-select> -->
+                  <div class="col-md-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label  for="state" class="form-label mb-0" >Select States</label>
+                      <span  *ngIf="selectedStates?.length !== stateList?.length" class="fs-12 fw-600 text-secondary pointer" (click)="selectAllStates()" >Select all</span>
+                      <span  *ngIf="selectedStates?.length === stateList?.length" class="fs-12 fw-600 text-danger pointer" (click)="clearAllStates()">Clear All</span>
+
+                    </div>
+                    
+                    <!-- In component.html -->
+                    <nz-select [(ngModel)]="selectedStates" [nzMode]="'multiple'" [nzPlaceHolder]="'Select States'"
+                      [nzMaxTagCount]="1" name="stateIds" (ngModelChange)="onStateChange($event)" style="width: 100%"
+                      required #stateRef="ngModel">
+                      <nz-option *ngFor="let option of nzStateOptions" [nzLabel]="option.label"
+                        [nzValue]="option.value"></nz-option>
+                    </nz-select>
+
+                    <div *ngIf="stateRef.invalid && stateRef.touched" class="text-danger mt-1">
+                      States selection is required.
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label for="state" class="form-label mb-0">Select Cities</label>
+                      <span *ngIf="selectedCities.length !== cityList.length" class="fs-12 fw-600 text-secondary pointer " (click)="selectAllCities()">Select all</span>
+                      <span
+                      *ngIf="!cityDisabled && selectedCities.length === cityList.length"
+                      class="fs-12 fw-600 text-danger pointer"
+                      (click)="clearAllCities()"
+                    >Clear all</span>
+                    </div>
+                    <!-- <label for="city" class="form-label">Select Cities</label> -->
+                    <nz-select [(ngModel)]="selectedCities" [nzMode]="'multiple'" [nzPlaceHolder]="'Select Cities'"
+                      required #cityRef="ngModel" [nzMaxTagCount]="1" name="cityIds"
+                      (ngModelChange)="onCitiesChange($event)" [disabled]="cityDisabled">
+                      <nz-option *ngFor="let city of cityList" [nzLabel]="city.name" [nzValue]="city.id">
+                      </nz-option>
+                    </nz-select>
+                    <div *ngIf="cityRef.invalid && cityRef.touched" class="text-danger mt-1">
+                      Cities selection is required.
+                    </div>
+                    <div *ngIf="cityDisabled" class="text-danger mt-1">
+                      Cities disabled because all states are selected.
+                    </div>
+                  </div>
+
+
+
+                  <div class="container" *ngIf="!cityDisabled">
+                    <!-- Autocomplete Input -->
+                    <!-- <div class="mb-3">
+                      <label for="autocomplete" class="form-label">Address</label>
+
+                      <div class="input-group">
+                        <gmp-placeautocomplete id="autocomplete" class="form-control"
+                          placeholder="Search or select your location" style="height: 40px"></gmp-placeautocomplete>
+                      </div>
+
+                      
+                      <a class="btn btn-outline-primary mb-3" (click)="initgoogleMap()">
+                        📍 Fetch Current Location
+                      </a>
+                    </div> -->
+
+                    <!-- Latitude and Longitude -->
+                    <div class="row mb-3" [hidden]="true">
+                      <div class="col-md-6">
+                        <label for="lat" class="form-label">Latitude</label>
+                        <input type="number" id="lat" name="lat" class="form-control"
+                          [(ngModel)]="campaignRequest.latitude" readonly />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="lng" class="form-label">Longitude</label>
+                        <input type="number" id="lng" name="lng" class="form-control"
+                          [(ngModel)]="campaignRequest.longitude" readonly />
+                      </div>
+                    </div>
+
+                    <!-- <div class="mb-3">
+                      <label for="autocomplete" class="form-label"></label>
+                      <gmp-placeautocomplete
+                        id="autocomplete"
+                        name ="autocomplete"
+                        style="width: 100%; height: 40px"
+                        placeholder="Search or select your location"
+                      ></gmp-placeautocomplete>
+                    </div> -->
+
+                    <!-- Fetch Current Location -->
+                    <a class="btn btn-outline-primary mb-3" (click)="initgoogleMap('current')">
+                      📍 Fetch Current Location
+                    </a>
+
+                    <!-- Address -->
+                    <div class="mb-3">
+                      <label for="address" class="form-label">Address</label>
+                      <input type="text" id="autocomplete" name="address" class="form-control"
+                        [(ngModel)]="campaignRequest.address" />
+                    </div>
+
+
+                    <!-- Radius -->
+                    <div class="mb-3">
+                      <label for="radius" class="form-label">Radius (in meters)</label>
+                      <input type="number" id="radius" name="radius" class="form-control"
+                        [(ngModel)]="campaignRequest.radius" placeholder="Enter radius" required
+                        (ngModelChange)="setRadius()" />
+                    </div>
+
+                    <!-- Google Map  *ngIf="loadingMap" -->
+                    <div class="map-container mb-3">
+                      <div id="map" name="map" style="width: 100%; height: 300px;"></div>
+                    </div>
+                  </div>
+
+
+
+
+
+                </div>
+
+                <div *ngIf="stepIndex == 3" class="row mb-3">
+                  <div class="col-lg-12 mb-3">
+                    <h3 class="border-bottom fs-16 mb-0 pb-3 text-dark">Summary</h3>
+
+                    <div class="border p-3 rounded bg-light">
+
+                      <!-- Campaign Details -->
+                      <div class="row mb-4">
+                        <div class="col-lg-12">
+                          <h2 class="fs-16 fw-600 mb-3">Campaign Details</h2>
+                        </div>
+                        <div class="col-lg-12">
+                          <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                            <div class=" d-flex align-items-center justify-content-start text-center mt-2"
+                              *ngIf="campaignRequest.mediaUrl">
+                              <div class="position-relative">
+                                <div class="imGeUploaded img-200 overflow-hidden br-10">
+                                  <img [src]="campaignRequest.mediaUrl" alt="Campaign Image"
+                                    class="w-100 h-100 object-cover" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-14 fw-600 mb-1">Name</h3>
+                            <p class="fs-12 mb-0 text-secondary fw-500">{{ campaignRequest.name }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-14 fw-600 mb-1">Type</h3>
+                            <p class="fs-12 mb-0 text-secondary fw-500">{{ campaignRequest.isFeatured == 1 ? 'Featured'
+                              : 'Main' }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-14 fw-600 mb-1">Media Title</h3>
+                            <p class="fs-12 mb-0 text-secondary fw-500">{{ campaignRequest.mediaTitle }}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Campaign Details -->
+
+
+                      <!-- Demographics -->
+
+                      <div class="row mb-4">
+                        <div class="col-lg-12">
+                          <h2 class="fs-16 fw-600 mb-3">Select Demographics</h2>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Start Date</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ campaignRequest.startDate }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">End Date</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ campaignRequest.endDate }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Category</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ campaignRequest.categoryName }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Subcategory</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ getSelectedSubCategoryNames() }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Gender</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ campaignRequest.gender }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Age Limit</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ campaignRequest.ageLimit }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">States</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ getSelectedStateNames() }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Cities</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ getSelectedCityNames() }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Radius</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ campaignRequest.radius }} km</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div *ngIf="isAdmin" class="row mb-4">
+                        <div class="col-lg-12">
+                          <h2 class="fs-16 fw-600 mb-3">Business Details</h2>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Business Name</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ brandName ? brandName : businessName  }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Business Category</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ businessCategory }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Location</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ businessAddress }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">BusinessId</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ businessCode }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Business Phone No.</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ businessPhone }}</p>
+                          </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <div class="bg-white p-3 br-10">
+                            <h3 class="fs-13 fw-600 mb-1">Business Email</h3>
+                            <p class="fs-14 mb-0 text-secondary fw-500">{{ businessEmail }}</p>
+                          </div>
+                        </div>v
+
+
+                      </div>
+
+                      <!-- <p><strong>Campaign Name:</strong> {{ campaignRequest.name }}</p>
+                      <p><strong>Type:</strong> {{ campaignRequest.isFeatured == 1 ? 'Featured' : 'Main' }}</p>
+                      <p><strong>Media Title:</strong> {{ campaignRequest.mediaTitle }}</p> -->
+
+
+                      <!-- <p><strong>Total Cost:</strong > ₹{{ totalCost }}</p> -->
+                      <div class="col-md-6 mb-2">
+
+                        <div *ngIf="isDraftMode || !isEditMode">
+                          <p><strong>Total Duration:</strong> {{ campaignDuration }} days</p>
+                          <!-- <p><strong>Total to Pay:</strong> ₹{{ totalCost }}</p> -->
+                          <p><strong>Base Cost:</strong> ₹{{ baseAmount }}</p>
+                          <p><strong>GST (18%):</strong> ₹{{ gstAmount }}</p>
+                          <p><strong>Total to Pay (incl. GST):</strong> ₹{{ totalWithGST }}</p>
+
+                        </div>
+
+                        <div *ngIf="isEditMode && !isDraftMode">
+                          <p><strong>Already Paid:</strong> ₹{{ campaignRequest.paidAmount  }}</p>
+                          <!-- <p *ngIf="amountToPay > 0"><strong>Extra to Pay:</strong> ₹{{ amountToPay }}</p> -->
+                          <!-- <p><strong>Already Paid:</strong> ₹{{ alreadyPaidAmount }}</p>
+                          <p *ngIf="extraDays > 0"><strong>Extra Days:</strong> {{ extraDays }} days</p>
+                          <p><strong>Base Extra Amount:</strong> ₹{{ baseAmount }}</p>
+                          <p><strong>GST (18%):</strong> ₹{{ gstAmount }}</p>
+                          <p><strong>Extra to Pay (incl. GST):</strong> ₹{{ totalWithGST }}</p> -->
+                        </div>
+
+                        <!-- <strong>Total Cost:</strong> -->
+                        <!-- <div class="text-success fw-semibold">₹{{ totalCost }}</div> -->
+                      </div>
+                      <div *ngIf="isEditMode" class="bg-light p-3 rounded mt-3 text-end">
+                        <h5 class="mb-3">Payment Summary</h5>
+                        <p class="mb-2">Total Duration: {{ campaignDuration }} days</p>
+                        <p class="mb-2">Per Day Cost: ₹{{ perDayCost }}</p>
+                        <p class="mb-2 text-success">Already Paid: ₹{{ campaignRequest.paidAmount }}</p>
+                        
+                        <!-- <p *ngIf="extraDays > 0" class="mb-2 text-warning">Extra Days: {{ extraDays }} days</p>
+                        <p *ngIf="amountToPay > 0" class="mb-0 fw-bold text-danger">Extra Amount to Pay: ₹{{ amountToPay
+                          }}</p> -->
+                          <p *ngIf="extraDays > 0" class="mb-2 text-warning">
+                            Extra Days: {{ extraDays }} days
+                          </p>
+                          <p *ngIf="extraDays > 0" class="mb-2">
+                           Extra Amount: ₹{{ amountToPay }}
+                          </p>
+                          <p *ngIf="extraDays > 0" class="mb-2">
+                            GST (18%): ₹{{ gstAmount }}
+                          </p>
+                          <p *ngIf="extraDays > 0" class="mb-0 fw-bold text-danger">
+                            Extra Amount to Pay (incl. GST): ₹{{ totalWithGST }}
+                          </p>
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div>
+
+              </form>
+            </div>
+
+            <!-- <div class="col-lg-12">
+              <div class="floatingSubmit bg-white p-3">
+                <div class="d-flex justify-content-end align-items-center gap-2">
+
+                  <button type="button" class="btn btn-outline-danger" (click)="resetCampaignForm()">Cancel</button>
+                  <button type="button" class="btn btn-secondary" [disabled]="campaignForm.invalid"
+                    (click)="createCampaign()" id="publish" name="puublish">Publish</button>
+                </div>
+              </div>
+            </div> -->
+
+            <div class="floatingSubmit bg-white p-3">
+              <div class="d-flex justify-content-end align-items-center gap-2">
+
+                <button *ngIf="stepIndex == 1 && !isEditMode" type="button" class="btn btn-outline-danger"
+                  (click)="resetCampaignForm()">Cancel</button>
+
+                <button *ngIf="stepIndex > 1" type="button" class="btn btn-outline-primary" (click)="previousPage()"
+                  [disabled]="isAnalyticsView">Previous</button>
+
+                <button *ngIf="stepIndex == 1 || stepIndex == 2 " type="button" class="btn btn-secondary"
+                  [disabled]="campaignForm.invalid || !campaignRequest.mediaUrl  " (click)="nextPage()">Next</button>
+
+                <!--  <button *ngIf="isEditMode && !isDraftMode && amountToPay === 0" (click)="makePaymentButton()">Update</button>
+                   <button *ngIf="!isEditMode || isDraftMode || amountToPay > 0" (click)="makePaymentButton()">Pay Now</button>
+            -->
+                <button *ngIf="isEditMode && !isDraftMode && amountToPay === 0 && stepIndex == 3" type="button"
+                  class="btn btn-primary" [disabled]="campaignForm.invalid || isAnalyticsView"
+                  (click)="makePaymentButton()">Update</button>
+
+                <button *ngIf="stepIndex === 3 && (!isEditMode || isDraftMode || amountToPay > 0)" type="button"
+                  class="btn btn-primary" [disabled]="campaignForm.invalid || isAnalyticsView"
+                  (click)="makePaymentButton()">Pay
+                  Now</button>
+
+              </div>
+            </div>
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

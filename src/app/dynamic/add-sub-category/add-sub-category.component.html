@@ -1,0 +1,109 @@
+                            
+                            <!-- new subcategory design -->
+                            <form (ngSubmit)="publish()">
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label">Sub-Category Name<sup>*</sup></label>
+                                        <input type="text" class="form-control" placeholder="Enter Sub-Category Name" id="categoryName" 
+                                        name="subCategoryName"
+                                        [(ngModel)]="subCategory.name" 
+                                        required />
+                                    </div>
+                                    <!-- List of Parent Category-->
+                                    <!-- <div class="col-md-12 mb-3">
+                                        <label for="categoryName" class="form-label">Select Parent Category</label>
+                                        <select class="form-select" aria-label=".form-select-sm example" [(ngModel)]="selectedCategoryId"
+                                            name="parentCategory" required>
+                                    
+                                            <option [ngValue]="null" disabled selected>Select category</option>
+                                            <option *ngFor="let category of categories" [ngValue]="category.id">
+                                                {{ category.name }}
+                                            </option>
+                                    
+                                        </select>
+                                    </div> -->
+
+                                    <div class="form-group mb-3">
+                                        <label>Select Parent Category<sup>*</sup></label>
+                                        <nz-select [(ngModel)]="selectedCategoryId"
+                                        name="Parent Category"
+                                        nzPlaceHolder="Select Parent Category">
+                                    <nz-option *ngFor="let category of categories" [nzLabel]="category.name" [nzValue]="category.id">
+                                        <!-- {{ category.name }} -->
+                                    </nz-option>
+                                    </nz-select>
+                                    </div>
+                                    <!-- List of Parent Category-->
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label">Upload Icon</label>
+                                        <div class="card-body p-0" [ngClass]="canWrite() ? 'pointer' : 'pointer-none' ">
+                                            <ng-container *ngIf="!previewUrl && !subCategory.url">
+                                            <input type="file" class="d-none" (change)="onFileSelected($event)"  id="fileUpload"  accept="image/png, image/jpeg, image/jpg"/>
+                                            <label class="mb-3 w-100" for="fileUpload">
+                                                <div class="dropzone d-flex align-items-center justify-content-center dz-clickable text-center" style="min-height:170px;"> 
+                                                    <div class="dz-message needsclick">
+                                                        <div class="img-60 mb-2 mx-auto">
+                                                            <img src="assets/images/upload-media.png" alt="" class="w-100 h-100">
+                                                        </div>
+                                                        <h4 class="fs-15 mb-1 fw-600">Upload Subcategory Icon</h4>
+                                                        <p class="DraftEditor-editorContainer fs-12 fw-500 mb-0 text-black-50">Dimension 200x200 in pixels</p>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </ng-container>
+                                        
+                                            <ng-container *ngIf="previewUrl || subCategory.url">
+                                            <ul class="list-unstyled mb-0" id="dropzone-preview">
+                                                <li class="position-relative">
+                                                    <div class="border br-10 imGeUploaded img-190 overflow-hidden p-3 w-100">
+                                                        <span class="removeImage pointer">
+                                                            <i class="mdi mdi-trash-can-outline" (click)="removeImage()"></i>
+                                                        </span>
+                                                        <img [src]="previewUrl || subCategory.url" alt="business Image" class="w-100 h-100 object-contain" />
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </ng-container>
+                                            <!-- end dropzon-preview -->
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label">Description<sup>*</sup></label>
+                                        <!-- <textarea class="form-control" rows="3" placeholder="Enter Description" [(ngModel)]="subCategory.description"
+                                        #descModel="ngModel" (ngModelChange)="validateWordCount(subCategory.description)"></textarea> -->
+                                        <textarea class="form-control"
+                                        rows="3"
+                                        placeholder="Enter Description"
+                                        name="description"
+                                        [(ngModel)]="subCategory.description"
+                                        #descModel="ngModel"
+                                        (ngModelChange)="validateWordCount(subCategory.description)">
+                                        </textarea>
+
+
+                                        <div *ngIf="descModel.invalid || descModel.touched" class="filederror text-danger">
+                                            <div *ngIf="wordCountExceeded" class="text-danger">Description cannot exceed 1000 words.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mb-3 text-end">
+                                        <button type="button"  class="btn shadow-none text-danger fw-600" (click)="resetForm()" *ngIf="canWrite()">Reset</button>
+                                        <button type="submit" class="btn btn-secondary" *ngIf="canWrite()">
+                                            <ng-container *ngIf="!savingData">
+                                                <ng-container *ngIf="subCategory!.id==0">Create</ng-container>
+                                                <ng-container *ngIf="subCategory!.id!=0">Update</ng-container>
+                                            </ng-container>
+                                            <ng-container *ngIf="savingData">Loading...</ng-container>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div *ngIf="errorMessage" class="filederror text-danger">
+                                <!-- {{ errorMessage }} -->
+                            </div>
+                            <!-- new subcategory design -->
+
+                            
+                            
+                            
+                           

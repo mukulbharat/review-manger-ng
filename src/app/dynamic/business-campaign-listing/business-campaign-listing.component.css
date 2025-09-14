@@ -1,0 +1,9 @@
+.status-badge {
+    display: inline-block;
+    min-width: 80px;         
+    text-align: center;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }

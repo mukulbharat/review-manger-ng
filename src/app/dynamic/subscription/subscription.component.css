@@ -1,0 +1,147 @@
+.pricing-card {
+  border: 1px solid #f4f4f4;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  transition: all 0.3s ease;
+  height: 100%;
+  position: relative;
+  border-radius: 16px;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+}
+
+.pricing-card.popular {
+  border: 2px solid var(--vz-secondary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: #6c9c2e14;
+}
+
+.popular-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--vz-secondary);
+  color: white;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.btn-primary-outline {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+}
+
+.btn-primary-outline:hover {
+  background-color: #5a6268;
+}
+
+.btn-popular {
+  background-color: var(--vz-secondary);
+  color: white;
+  border: none;
+}
+
+.btn-popular:hover {
+  background-color: #0b5ed7;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.feature-item svg {
+  color: #198754;
+  flex-shrink: 0;
+}
+
+.ideal-for {
+  font-size: 12px;
+  display: inline-block;
+  color: #616161;
+  margin-bottom: 0.6rem;
+}
+
+.save-badge {
+  background-color: #d1f0e1;
+  color: #155724;
+}
+
+.intro-badge {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.need-custom-title {
+  font-size: 30px;
+  margin-bottom: 1.4rem;
+  font-weight: 800;
+}
+
+.business-features h4 {
+  font-size: 15px;
+  font-weight: 800;
+}
+.feature-item i {
+  color: var(--vz-secondary);
+}
+.business-features {
+  border-top: 1px solid #f1f1f1;
+  margin-top: 0.5rem;
+  padding-top: 1.3rem;
+}
+.planName {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 0.2rem;
+}
+
+.text-primary {
+  color: var(--vz-secondary) !important;
+}
+
+.main_title_3 {
+  margin-bottom: 2rem;
+}
+.main_title_3 h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* .susb-currentplan-main {
+  border: 1px solid #f4f4f4;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  position: relative;
+  border-radius: 16px;
+} */
+
+.current-badge {
+  position: absolute;
+  top: 0px;
+  right: -10px;
+  background-color: var(--vz-secondary);
+  padding: 3px 12px;
+  border-radius: 20px;
+  z-index: 10;
+}
+@media (max-width: 500px) {
+  .need-custom-title {
+    font-size: 22px;
+    margin-bottom: 0.8rem;
+    font-weight: 800;
+    padding: 0px 15px;
+    line-height: 29px;
+  }
+
+  .main_title_3 {
+    margin-bottom: 2rem;
+  }
+}

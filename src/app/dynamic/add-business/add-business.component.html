@@ -1,0 +1,1092 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+
+<!-- Begin page -->
+    <div id="layout-wrapper">
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+                    <div class="align-items-center border-bottom d-flex justify-content-between mb-2 pb-2">
+                        <div class="col-lg-5">
+                            <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">
+                                <span class="pointer">
+                                    <i class="mdi mdi-chevron-left" (click)="changePage()"></i>
+                                </span>
+                                Add Business</h3>
+                        </div>
+                        <div class="col-lg-7">
+                            
+                                
+                            <!-- <div class="d-flex justify-content-end align-items-center gap-2">
+                                
+                                <button type="button" class="btn btn-danger">Cancel</button>
+                                <button type="button" class="btn btn-primary">Publish</button>
+                            </div> -->
+                        </div>
+                    </div>
+                    <!-- loader for form getting saved -->
+                    <div *ngIf="formSaving" class="d-flex justify-content-center align-items-center flex-column my-3" style="min-height: 200px;" role="alert">
+                        <div class="spinner-border text-primary spinner-border-m me-2" role="status"></div>
+                        <span class="text-primary m-2">Saving the form data...</span>
+                      </div>
+                    <div class="p-3 bg-white" *ngIf="!formSaving">
+                        <!-- <div *ngIf="loading" class="d-flex justify-content-center align-items-center flex-column my-3" style="min-height: 200px;">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <div class="mt-2">Loading businesses data...</div>
+                          </div> -->
+
+                          <div class="row" *ngIf="loading">
+                            <div class="col-lg-8">
+                                <div class="bg-light businessCard br-10 mb-3 p-3">
+                                    <div class="row">
+                                        <div class="col-md-12 mb-3">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                        </div>
+                                        <div class="col-md-12 mb-3">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                        </div>
+                                        <div class="col-md-12 mb-3">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'300px'"></ngx-shimmer-loading>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6 mb-3" *ngFor="let item of [].constructor(4); let i = index">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                        </div>
+                                        
+                                        <div class="col-lg-12 mb-3">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                        </div>
+                                        <div class="col-lg-6 mb-3" *ngFor="let item of [].constructor(4); let i = index">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-light businessCard br-10 mb-3 p-3">
+                                    <div class="row mb-3" *ngFor="let item of [].constructor(7); let i = index">
+                                        <div class="col-lg-3"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-light businessCard br-10 mb-3 p-3">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'200px'"></ngx-shimmer-loading>
+                                        </div>
+                                        <div class="col-lg-8">
+                                            <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'200px'"></ngx-shimmer-loading>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-light businessCard br-10 mb-3 p-3">
+                                    <div class="row mb-3">
+                                        <div class="col-lg-4"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-4"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-4"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                </div>
+                                <div class="bg-light businessCard br-10 mb-3 p-3">
+                                    <div class="row mb-3">
+                                        <div class="col-lg-4"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-4"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-4"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                
+                                <div class="floatingCard ">                                   
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="mb-3">
+                                                    <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                                </div>
+                                                <div class="col-lg-7">
+                                                    <div class="mb-2">
+                                                        <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'15px'"></ngx-shimmer-loading>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'15px'"></ngx-shimmer-loading>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'15px'"></ngx-shimmer-loading>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'15px'"></ngx-shimmer-loading>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'15px'"></ngx-shimmer-loading>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'15px'"></ngx-shimmer-loading>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- GOOGLE Rating -->
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'30px'"></ngx-shimmer-loading>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                          </div>
+                          
+                        <div class="row" *ngIf="!loading">
+                            <div class="col-xl-8 border-end">
+                                <div *ngIf="incompleteFields!.length > 0" class="alert alert-warning">
+                            <p>Your business profile is incomplete. Please fill the following fields:</p>
+                            <ul>
+                                <li *ngFor="let field of incompleteFields">{{ field }}</li>
+                            </ul>
+                            </div>
+                                <form  #formRef="ngForm" (ngSubmit)="onSubmit(formRef)" >
+                                    <!-- Business Details Section -->
+
+                                    <!-- <h5 class="mb-3 businessTitle">Business Details</h4> -->
+                                        <div class="bg-light businessCard br-10 mb-3 p-3">
+                                            <div class="row">
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="businessName" class="form-label">Business Name <sup>*</sup></label>
+                                                    <input type="text" class="form-control" id="businessName" placeholder="Enter Business Name" 
+                                                    name="name" [(ngModel)]="business.name" 
+                                                    #nameRef="ngModel" required maxlength="200"  >
+                                                    <!-- (input)="validateWordCount(business.name,2)" -->
+                                                    <div class="text-danger filederror" *ngIf="nameRef.invalid && nameRef.touched">
+                                                        <div *ngIf="nameRef.errors?.required">Business Name is required.</div>
+                                                    </div>
+                                                    <div class="text-danger filederror" *ngIf="validationErrors['name']">
+                                                        {{ validationErrors['name'] }}
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="businessName" class="form-label">Brand Name
+                                                         <!-- Custom tooltip -->
+                                                         <span class="infoTooltip pointer position-relative pt-2">
+                                                            <i class="mdi mdi-information-outline lh-1 text-muted fs-12"></i>
+                                                            <span class="infoTooltipdetail shadow-lg">
+                                                                <span>If left blank, the <strong>business name</strong> will automatically be used as the <strong>brand name</strong>.</span>
+                                                            </span>
+                                                        </span>
+                                                        <!-- Custom tooltip -->
+                                                    </label>
+                                                    <input type="text" class="form-control" id="brandName" placeholder="Enter Brand Name" 
+                                                    name="brandName" [(ngModel)]="business.brandName" 
+                                                    #brandRef="ngModel"  maxlength="200">
+                                                </div>
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="aboutBusiness" class="form-label">About Business </label>
+                                                    <angular-editor name="description" [(ngModel)]="business.description"  #descRef="ngModel"
+                                                    [config]="editorConfig"></angular-editor>
+                                                    <!-- <textarea class="form-control" id="aboutBusiness" rows="3" placeholder="Describe business"
+                                                    name="description" [(ngModel)]="business.description"  #descRef="ngModel"
+                                                    (input)="validateWordCount(business.description,1000)"></textarea> -->
+                                                    <div class="text-danger filederror" *ngIf="wordCountExceeded && descRef.touched">
+                                                        Description cannot exceed {{limit}} words.
+                                                      </div>
+                                                    <!-- <div class="text-danger filederror" *ngIf="validationErrors['description']">
+                                                        {{ validationErrors['description'] }}
+                                                      </div> -->
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="businessAddress" class="form-label">Business Email <sup>*</sup></label>
+                                                    <input type="email" class="form-control" id="businessAddress" placeholder="Enter Business Email"
+                                                    name="email" [(ngModel)]="business.email" #emailRef="ngModel"
+                                                    required email="true"
+                                                   >
+                                                   <!-- pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" -->
+                                                    <div class="text-danger filederror" *ngIf="emailRef.invalid && emailRef.touched">
+                                                        <div *ngIf="emailRef.errors?.required">Email is required.</div>
+                                                        <div *ngIf="emailRef.errors?.email">Invalid email format.</div>
+                                                    </div>
+                                                    <div class="text-danger filederror" *ngIf="validationErrors['email']">
+                                                        {{ validationErrors['email'] }}
+                                                      </div>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="Websiteurl" class="form-label">Website URL </label>
+                                                    <input type="text" class="form-control" id="Websiteurl" placeholder="Enter Website Url" name="url" 
+                                                    [(ngModel)]="business.websiteUrl">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="Websiteurl" class="form-label">External Link
+                                                        <!-- Custom tooltip -->
+                                                        <span class="infoTooltip pointer position-relative pt-2">
+                                                            <i class="mdi mdi-information-outline lh-1 text-muted fs-12"></i>
+                                                            <span class="infoTooltipdetail shadow-lg">
+                                                                <span>Add link to an external page or profile that showcases your business or products, which you'd like your customers to view. </span>
+                                                            </span>
+                                                        </span>
+                                                        <!-- Custom tooltip --></label>
+                                                    <input type="text" class="form-control" id="link" placeholder="Enter Other Url (Ex. Zomato Profile, Swiggy Profile)" name="link" 
+                                                    [(ngModel)]="business.externalLink">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="businessContact" class="form-label">Business Contact No. <sup>*</sup></label>
+                                                    <input type="tel" class="form-control" id="businessContact" placeholder="Enter Contact Number"
+                                                    name="phoneNumber" [(ngModel)]="business.phoneNumber" #phoneRef="ngModel"
+                                                    required minlength="10" maxlength="10"
+                                                    pattern="^[0-9]*$">
+                                                    <div class="text-danger filederror" *ngIf="phoneRef.invalid && phoneRef.touched">
+                                                        <div *ngIf="phoneRef.errors?.required">Contact number is required.</div>
+                                                        <div *ngIf="phoneRef.errors?.pattern">
+                                                          Only digits are allowed.
+                                                        </div>
+                                                        <div *ngIf="!phoneRef.errors?.pattern && (phoneRef.errors?.minlength || phoneRef.errors?.maxlength)">
+                                                          Contact number must be exactly 10 digits.
+                                                        </div>
+                                                    </div>
+                                                    <div class="text-danger filederror" *ngIf="validationErrors['phoneNumber']">
+                                                        {{ validationErrors['phoneNumber'] }}
+                                                      </div>
+                                                </div>
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="businessContact" class="form-label" *ngIf="business?.addressInfo" >Business Address <sup>*</sup></label>
+                                                    <input type="text" class="form-control" id="address" placeholder="Enter Address"
+                                                    name="address" [(ngModel)]="business.addressInfo.address"
+                                                    #addrRef="ngModel" minlength="5" maxlength="255" 
+                                                    required #addressInput (ngModelChange)="onAddressChange($event)">
+                                                    <!-- (input)="validateWordCount(business.addressInfo.address,255)" -->
+                                                    <div class="text-danger filederror" *ngIf="addrRef.invalid && addrRef.touched">
+                                                        <div *ngIf="addrRef.errors?.required">Address is required.</div>
+                                                        <div *ngIf="addrRef.errors?.minlength">Address too short.</div>
+                                                        <div *ngIf="addrRef.errors?.maxlength">Address is too long.</div>
+                                                      </div>
+                                                    <!-- <div class="text-danger filederror" *ngIf="validationErrors['addressInfo.address']">
+                                                        {{ validationErrors['addressInfo.address'] }} 
+                                                      </div> -->
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="businessContact" class="form-label">Select Country <sup>*</sup></label>
+                                                    <select class="form-select" aria-label=".form-select-sm example" 
+                                                    name="country" [(ngModel)]="business.addressInfo.country" required #countryRef="ngModel">
+                                                        <option value="" disabled selected >Select Country </option>
+                                                        <option value="India">India</option>
+                                                    </select>
+                                                    <div class="text-danger filederror" *ngIf="countryRef.invalid && countryRef.touched">
+                                                        <div *ngIf="countryRef.errors?.required">Country is required.</div>
+                                                      </div>
+                                                    <!-- <div class="text-danger filederror" *ngIf="validationErrors['addressInfo.country']">
+                                                        {{ validationErrors['addressInfo.country'] }}
+                                                      </div> -->
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="businessContact" class="form-label">Select State <sup>*</sup></label>
+                                                
+                                                    <!-- removed : [nzAllowClear]="true" [nzShowSearch]="true" -->
+                                                    <nz-select [(ngModel)]="business.addressInfo.state" name="state" required #stateRef="ngModel" [nzPlaceHolder]="'Select State'"
+                                                     (ngModelChange)="onStateChange($event)" [nzNotFoundContent]="'No states found'" [nzShowSearch]="true">
+                                                    <nz-option *ngFor="let state of stateList" [nzLabel]="state.name" [nzValue]="state.name"> </nz-option>
+                                                    </nz-select>
+
+                                                    <div class="text-danger filederror" *ngIf="stateRef.invalid && stateRef.touched">
+                                                        <div *ngIf="stateRef.errors?.required">Enter the state.</div>
+                                                      </div>
+                                                    <!-- <div class="text-danger filederror" *ngIf="validationErrors['addressInfo.state']">
+                                                        {{ validationErrors['addressInfo.state'] }}
+                                                      </div> -->
+                                                </div>
+
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="businessContact" class="form-label">Select City <sup>*</sup></label>
+                                                    <!-- <select class="form-select" aria-label=".form-select-sm example"
+                                                    name="city" [(ngModel)]="business.addressInfo.city" required #cityRef="ngModel">
+                                                        <option value="" disabled selected>Select City</option>
+                                                        <option *ngFor="let city of cities" [value]="city">{{ city }}</option></select> -->
+                                                    <nz-select  [(ngModel)]="business.addressInfo.city" name="city" required #cityRef="ngModel"
+                                                        [nzPlaceHolder]="'Select City'"  [nzNotFoundContent]="'No cities found'" [nzShowSearch]="true">
+                                                        <nz-option  *ngFor="let city of cities"[nzLabel]="city" [nzValue]="city"> </nz-option>
+                                                    </nz-select>
+
+                                                    <div class="text-danger filederror" *ngIf="cityRef.invalid && cityRef.touched">
+                                                        <div *ngIf="cityRef.errors?.required">Enter the city.</div>
+                                                      </div>
+                                                    <!-- <div class="text-danger filederror" *ngIf="validationErrors['addressInfo.city']">
+                                                        {{ validationErrors['addressInfo.city'] }}
+                                                      </div> -->
+                                                </div>
+                                               
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="businessContact" class="form-label">Pincode <sup>*</sup></label>
+                                                    <input type="tel" class="form-control" id="businessContact" placeholder="Enter Pincode"
+                                                    name="pincode" [(ngModel)]="business.addressInfo.pincode" #pincodeRef="ngModel"
+                                                    required maxlength="6" minlength="6"
+                                                    pattern="^[0-9]*$">
+                                                    <div class="text-danger filederror" *ngIf="pincodeRef.invalid && pincodeRef.touched">
+                                                        <div *ngIf="pincodeRef.errors?.required">Pincode is required.</div>
+                                                        <div *ngIf="pincodeRef.errors?.pattern">Invalid Pincode.</div>
+                                                        <div *ngIf="!pincodeRef.errors?.pattern && (pincodeRef.errors?.minlength || pincodeRef.errors?.maxlength)">
+                                                          Pincode must be exactly 6 digits.</div>
+                                                      </div>
+                                                    <!-- <div class="text-danger filederror" *ngIf="validationErrors['addressInfo.pincode']">
+                                                        {{ validationErrors['addressInfo.pincode'] }}
+                                                      </div> -->
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    <!-- Business Hours -->
+                                    <h5 class="mb-3 businessTitle">Choose Business Hours <sup>*</sup></h5>
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-md-12" >
+                                                <!-- <div class="align-items-center bg-soft-info border border-light br-8 d-flex justify-content-between mb-3 px-3 py-2 w-100"
+                                                *ngIf="showApplyToAll">
+                                                    <p class="fw-500 mb-0">All working days will same ?</p>
+                                                    <div class="d-flex justify-content-end align-items-center gap-2">
+                                                        <button type="button" class="btn shadow-none text-danger fw-600" (click)="cancelApplyTime()">Cancel</button>
+                                                        <button type="button" class="btn shadow-none btn-primary fw-600 py-1" (click)="applyCurrentTimeToAll()">Apply</button>
+                                                    </div>
+                                                </div> -->
+                                                <div class="table-responsive bg-white overflow-hidden br-12">
+                                                    <table class="table table-striped align-middle timeTable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th scope="col" style="width:15%">Buiness days</th>
+                                                                <th scope="col" style="width:35%" class="text-center">Opens at</th>
+                                                                <th scope="col" style="width:35%" class="text-center">Close at</th>
+                                                                <th scope="col" style="width:15%" class="text-center">Open</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody *ngFor="let hour of business.businessHours; let i = index">
+                                                            <!-- <tr *ngFor="let hour of business.businessHours; let i = index"> -->
+                                                            <tr>
+                                                                <td><p class="mb-0">{{ getDayName(hour.day) }}</p></td>
+                                                                <td>
+                                                                  <div class="businessTime">
+                                                                    <input type="time" class="form-control form-control-sm"
+                                                                     [(ngModel)]="hour.openAt"
+                                                                     name="openAt{{hour.day}}" 
+                                                                      [disabled]="!hour.isClosed" 
+                                                                      (change)="onOpenAtChange(hour,i)"
+                                                                      [ngModelOptions]="{ standalone: true }">
+                                                                      <!--name="openAt{{hour.day}}" hour.openAt -->
+                                                                  </div>
+                                                                </td>
+                                                                <td>
+                                                                  <div class="businessTime">
+                                                    
+                                                                    <input type="time" class="form-control form-control-sm"
+                                                                    [(ngModel)]="hour.closeAt"
+                                                                      [disabled]="!hour.isClosed || !hour.openAt" 
+                                                                      name="closeAt{{hour.day}}"
+                                                                      (change)="validateTime(hour , i)"
+                                                                      [ngModelOptions]="{ standalone: true }">
+                                                                  </div>
+                                                                  <small class="text-danger filederror" *ngIf="timeErrors[i] && isValid">
+                                                                    *Closing time must be greater than opening time.
+                                                                  </small>
+                                                                  <!-- && (hour.openAt && !hour.closeAt) -->
+                                                                  <!-- <small class="text-danger filederror" *ngIf="!timeErrors[i] && isValid && hour.openAt">
+                                                                    *Closing time required.
+                                                                  </small> -->
+                                                                </td>
+                                                                <td>
+                                                                  <div class="form-check form-switch text-center">
+                                                                    <input class="form-check-input" type="checkbox" role="switch"
+                                                                      [(ngModel)]="hour.isClosed" name="isClosed{{hour.day}}" id="isClosed{{hour.day}}"
+                                                                      [ngModelOptions]="{ standalone: true }"
+                                                                      (ngModelChange)="onIsClosedChange(hour)">
+                                                                  </div>
+                                                                </td>
+                                                              </tr>
+
+                                                              <tr *ngIf="showApplyToAll[i]">
+                                                                <td colspan="4">
+                                                                    <div class="align-items-center bg-soft-info border border-light br-8 d-flex justify-content-between px-3 py-2 w-100"
+                                                                    >
+                                                                        <p class="fw-500 mb-0">All working days will same ?</p>
+                                                                        <div class="d-flex justify-content-end align-items-center gap-2">
+                                                                            <button type="button" class="btn shadow-none text-danger fw-600" (click)="cancelApplyTime()">Cancel</button>
+                                                                            <button type="button" class="btn shadow-none btn-primary fw-600 py-1" (click)="applyCurrentTimeToAll()">Apply</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                              </tr>
+                                                        </tbody>
+                                                        
+                                                    </table>
+                                                    <small class="text-danger filederror" *ngIf="!isValid">
+                                                        Please enter both opening and closing times...
+                                                      </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Business Image Upload -->
+                                    <!-- <h5 class="mb-3 businessTitle">Business Images</h5> -->
+                                    <h5 class="mb-3 businessTitle">Business Media Upload</h5>
+
+                                    <!-- New Media Upload -->
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                         <div class="row" >
+                                            <div class="col-lg-12">
+                                                
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                
+                                                <h4 class="fs-15 mb-2 fw-600"> Business Icon</h4>
+                                                <div class="col-lg-12 mt-3" *ngIf="loadingLogo">
+                                                    <div  class="uploadBox text-center my-3 d-flex flex-column align-items-center justify-content-center" >
+
+                                                        <div class="spinner-border text-primary" role="status"></div>
+                                                        <div class="mt-2">Uploading / deleting icon...</div>
+                                                    </div>
+                                                </div>
+                                                <div class="bg-white border border-light br-6 position-relative uploadBox uploadIconBox overflow-hidden" *ngIf="!loadingLogo"
+                                                [ngClass]="canWrite() ? 'pointer' : 'pointer-none' ">
+                                                     <!--  Uploading image box -->
+                                                    <div class="uploadBoxInner" *ngIf="!logoUploaded && !business.logoUrl">
+
+                                                        <input type="file" class="d-none" id="iconUpload" accept="image/png, image/jpeg, image/jpg"
+                                                        name="logoUrl" (change)="onLogoSelected($event , 'logoUrl')">
+
+                                                        <label for="iconUpload" class="mb-0 pointer w-100 p-3 py-5" >
+                                                            <div class="labelLeft">
+                                                                <div class="labelIcon text-center">
+                                                                    <div class="img-60 mb-2 mx-auto">
+                                                                        <img src="assets/images/upload-media.png" alt="" class="w-100 h-100">
+                                                                    </div>
+                                                                    <h4 class="fs-15 mb-1 fw-600">Upload Business Icon</h4>
+                                                                    <p class="DraftEditor-editorContainer fs-12 fw-500 mb-0 text-black-50">Dimension 200x200 in pixels</p>
+                                                                </div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                     <!--  Uploading image box -->
+                                                     
+
+                                                      <!--  After Uploading Image this will show with uploaded image URL -->
+                                                      
+                                                    <div class="uploadBoxInner"  *ngIf="logoUploaded || business.logoUrl" >
+                                                        <div class="businessIcon">
+                                                            <div class="position-relative w-100 h-100">
+                                                                <span *ngIf="canWrite()" class="bg-white br-50 lh-1 pointer remvImage shadow-none p-1">
+                                                                    <i class="mdi mdi-trash-can text-danger lh-1 fs-16" (click)="deleteImage('logoUrl')"></i>
+                                                                </span>
+                                                                <img  [src]="business.logoUrl || 'assets/images/profile-bg.jpg'" alt="Business Icon" class="w-100 h-100" />
+                                                                <!-- <img class="w-100 h-100 object-cover" src="assets/images/profile-bg.jpg" alt=""> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                     
+                                                </div>
+                                                <!--  After Uploading Image this will show with uploaded image URL -->
+                                                <div class="text-danger filederror" *ngIf="validationErrors['logoUrl']">
+                                                    {{ validationErrors['logoUrl'] }}
+                                                  </div>
+                                            </div>
+                                            <div class="col-lg-8 col-md-12">
+                                                
+                                                <h4 class="fs-15 mb-2 fw-600" > Business Cover Image </h4>
+                                                <div class="col-lg-12 mt-3" *ngIf="loadingCover">
+                                                    <div class="uploadBox text-center my-3 d-flex flex-column align-items-center justify-content-center">
+                                                        <div class="spinner-border text-primary" role="status"></div>
+                                                        <div class="mt-2">Uploading / deleting cover...</div>
+                                                    </div>
+                                                </div>
+                                                <div class="bg-white border border-light br-6 position-relative uploadBox uploadIconBox overflow-hidden" *ngIf="!loadingCover"
+                                                [ngClass]="canWrite() ? 'pointer' : 'pointer-none' ">
+
+                                                    <!--  Uploading image box -->
+                                                    <div class="uploadBoxInner" *ngIf="!coverImageUploaded && !business.coverImageUrl">
+
+                                                        <input type="file" class="d-none" id="coverUpload" accept="image/png, image/jpeg, image/jpg"
+                                                        name="coverImageUrl" (change)="onLogoSelected($event , 'coverImageUrl')">
+                                                      
+                                                        <label for="coverUpload" class="mb-0 pointer w-100 p-3 py-5" >
+                                                            <div class="labelLeft">
+                                                                <div class="labelIcon text-center">
+                                                                    <div class="img-60 mb-2 mx-auto">
+                                                                        <img src="assets/images/upload-media.png" alt="" class="w-100 h-100">
+                                                                    </div>
+                                                                    <h4 class="fs-15 mb-1 fw-600">Upload Business Cover Image</h4>
+                                                                    <p class="DraftEditor-editorContainer fs-12 fw-500 mb-0 text-black-50">Dimension 1400x350 in pixels</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </label>
+                                                    </div>
+                                                    <!--  Uploading image box -->
+
+                                                    <!-- After Uploading Image this will show with uploaded image URL -->
+                                                    
+                                                    <div class="uploadBoxInner" *ngIf="coverImageUploaded || business.coverImageUrl">
+                                                        <div class="coverImage">
+                                                            <div class="position-relative w-100 h-100">
+                                                                <span *ngIf="canWrite()" class="bg-white br-50 lh-1 pointer remvImage shadow-none p-1">
+                                                                    <i class="mdi mdi-trash-can text-danger lh-1 fs-16" (click)="deleteImage('coverImageUrl')"></i>
+                                                                </span>
+                                                                <img  [src]="business.coverImageUrl || 'assets/images/profile-bg.jpg'" alt="Business Cover" class="w-100 h-100" />
+                                                                
+                                                                <!-- <img class="w-100 h-100 object-cover" src="assets/images/profile-bg.jpg" alt=""> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                </div>
+                                                <!-- After Uploading Image this will show with uploaded image URL -->
+                                                <div class="text-danger filederror" *ngIf="validationErrors['coverImageUrl']">
+                                                    {{ validationErrors['coverImageUrl'] }}
+                                                  </div>
+                                            </div>
+                                        </div>
+                                        <div style="display: none !important;" class="row mt-4" *ngIf="uuidPresent">
+                                            <div class="col-lg-12 col-md-12">
+                                                <div class="bg-white border border-light br-6 position-relative uploadBox uploadIconBox pointer">
+                                                    <div class="uploadBoxInner">
+                                                        <input type="file" class="d-none" id="fileUpload" 
+                                                        (change)="onFileChange($event)" multiple>
+                                                        
+                                                        <label for="fileUpload" class="mb-0 pointer w-100 p-3 py-5 dropzone  dz-clickable" >
+                                                            <div class="labelLeft">
+                                                                <div class="labelIcon text-center">
+                                                                    <div class="img-60 mb-2 mx-auto">
+                                                                        <img src="assets/images/upload-media.png" alt="" class="w-100 h-100">
+                                                                    </div>
+                                                                    <h4 class="fs-15 mb-1 fw-600">Upload Gallery Images</h4>
+                                                                    <p class="DraftEditor-editorContainer fs-12 fw-500 mb-0 text-black-50">Dimension 400x400 in pixels</p>
+                                                                </div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                    
+                                                </div>
+                                                <div class="text-danger filederror p-2" *ngIf="validationErrors['mediaFilePaths']">
+                                                    {{ validationErrors['mediaFilePaths'] }}
+                                                  </div>
+                                            </div>
+                                            <div class="col-lg-12 mt-3" *ngIf="loadingImages">
+                                                <div  class="text-center my-3">
+                                                    <div class="spinner-border text-primary" role="status"></div>
+                                                    <div class="mt-2">Uploading images...</div>
+                                                </div>
+                                            </div>
+                                            <!-- for existing images -->
+                                            <div class="col-lg-12 mt-3" *ngIf="!loadingImages">
+                                                <div class="row">
+                                                    <div class="col-lg-2 col-md-3 col-sm-12" *ngFor="let url of business.mediaFilePaths">
+                                                        <div class="GalleryImage bg-white border border-light br-8 mb-3 overflow-hidden">
+                                                            <div class="position-relative w-100 h-100 dz-message needsclick">
+                                                                <span class="bg-white br-50 lh-1 pointer remvImage shadow-none p-1" (click)="removeImageFromExisting(url)">
+                                                                    <i class="mdi mdi-trash-can text-danger lh-1 fs-16"></i>
+                                                                </span>
+                                                                <img class="w-100 h-100 object-cover" src="assets/images/auth-one-bg.jpg" alt="business media">
+                                                                <!-- <img class="w-100 h-100 object-cover" [src]=" url || 'assets/images/auth-one-bg.jpg' " alt="business media"> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- for new images -->
+                                            <div class="col-lg-12 mt-3" *ngIf="!loadingImages">
+                                                <div class="row">
+                                                    <div class="col-lg-2 col-md-3 col-sm-12" *ngFor="let file of filesToBeInserted">
+                                                        <div class="GalleryImage bg-white border border-light br-8 mb-3 overflow-hidden">
+                                                            <div class="position-relative w-100 h-100 dz-message needsclick">
+                                                                <span class="bg-white br-50 lh-1 pointer remvImage shadow-none p-1" (click)="removeImage(file.path)">
+                                                                    <i class="mdi mdi-trash-can text-danger lh-1 fs-16"></i>
+                                                                </span>
+                                                                <img class="w-100 h-100 object-cover" src="assets/images/auth-one-bg.jpg" alt="business media">
+                                                                <!-- <img class="w-100 h-100 object-cover" [src]=" file.url || 'assets/images/auth-one-bg.jpg' " alt="business media"> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- New Media Upload -->
+
+
+                                    
+
+
+                                    <!-- Business Owner Details Section -->
+                                    <h5 class="mb-3 businessTitle">Business Owner Details</h5>
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-xl-4 mb-3 col-md-12">
+                                                <label for="ownerName" class="form-label">Owner Name <sup>*</sup></label>
+                                                <input type="text" class="form-control" id="ownerName" placeholder="Enter Owner Name"
+                                                name="ownerName" [(ngModel)]="business.ownerName" #ownerNameRef="ngModel"
+                                                required maxlength="50">
+                                                <div class="filederror text-danger" *ngIf="ownerNameRef.invalid && ownerNameRef.touched">
+                                                    <div *ngIf="ownerNameRef.errors?.required">Owner Name is required.</div>
+                                                    <div *ngIf="ownerNameRef.errors?.maxlength">Name is too long.</div>
+                                                  </div>
+
+                                                <div class="text-danger filederror" *ngIf="validationErrors['ownerName']">
+
+                                                    {{ validationErrors['ownerName'] }}
+                                                  </div>
+                                            </div>
+                                            <div class="col-xl-4 mb-3 col-md-12">
+                                                <label for="ownerContact" class="form-label">Owner Contact No. <sup>*</sup></label>
+                                                <input type="tel" class="form-control" id="ownerContact" placeholder="Enter Owner Contact Number"
+                                                name="ownerPhoneNumber" [(ngModel)]="business.ownerPhoneNumber" 
+                                                #ownerPhoneRef="ngModel" required minlength="10" maxlength="10" pattern="^[0-9]*$">
+                                                <div class="filederror text-danger" *ngIf="ownerPhoneRef.invalid && ownerPhoneRef.touched">
+                                                    <div *ngIf="ownerPhoneRef.errors?.required">Contact number is required.</div>
+                                                    <div *ngIf="ownerPhoneRef.errors?.pattern">Only digits are allowed.</div>
+                                                    <div *ngIf="!ownerPhoneRef.errors?.pattern && (ownerPhoneRef.errors?.minlength || ownerPhoneRef.errors?.maxlength)">
+                                                      Contact number must be exactly 10 digits.
+                                                    </div>
+                                                  </div>
+                                                <div class="filederror text-danger" *ngIf="validationErrors['ownerPhoneNumber']">
+                                                    {{ validationErrors['ownerPhoneNumber'] }}
+                                                  </div>
+                                            </div>
+                                            <div class="col-xl-4 mb-3 col-md-12">
+                                                <label for="ownerEmail" class="form-label">Owner Email <sup>*</sup></label>
+                                                <input type="email" class="form-control" id="ownerEmail" placeholder="Enter Owner Email"
+                                                name="ownerEmail" [(ngModel)]="business.ownerEmail" #ownerEmailRef="ngModel"
+                                                required email="true" >
+                                                <!-- pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" -->
+                                                <div class="filederror text-danger" *ngIf="ownerEmailRef.invalid && ownerEmailRef.touched">
+                                                    <div *ngIf="ownerEmailRef.errors?.required">Email is required.</div>
+                                                    <!-- <div *ngIf="ownerEmailRef.errors?.pattern">Invalid email format.</div> -->
+                                                    <div *ngIf="ownerEmailRef.errors?.email">Invalid email format.</div>
+                                                  </div>
+                                                <div class="filederror text-danger" *ngIf="validationErrors['ownerEmail']">
+                                                    {{ validationErrors['ownerEmail'] }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                        
+                                    <!-- Business Legal Details Section -->
+                                    <h5 class="mb-3 businessTitle">Business Legal Details</h5>
+                                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label for="businessLicense" class="form-label">CIN Number
+
+                                                    <!-- Custom tooltip -->
+                                                    <span class="infoTooltip pointer position-relative pt-2">
+                                                        <i class="mdi mdi-information-outline lh-1 text-muted fs-12"></i>
+                                                        <span class="infoTooltipdetail shadow-lg">
+                                                            <span>The Corporate Identity Number (CIN) is a unique 21-digit code assigned to registered companies in India by the Ministry of Corporate Affairs, and we require it to verify your company’s legal identity and maintain accurate records.</span>
+                                                        </span>
+                                                    </span>
+                                                    <!-- Custom tooltip -->
+                                                </label>
+                                                <input type="text" class="form-control" id="businessLicense" placeholder="Enter CIN Number"
+                                                name="licenseNumber" [(ngModel)]="business.cinNumber" #licenseRef="ngModel"
+                                                 minlength="21" maxlength="21"
+                                                 [readonly]="auth.isBusiness() && originalCinNumber"> 
+                                                <!-- pattern="^[A-Z0-9-]+$" -->
+                                                <div class="filederror text-danger" *ngIf="licenseRef.invalid && licenseRef.touched">
+                                                    <!-- <div *ngIf="licenseRef.errors?.required">Business CIN number is required.</div> -->
+                                                    <div *ngIf="licenseRef.errors?.pattern">Invalid format. Only uppercase letters and digits allowed.</div>
+                                                    <div *ngIf="!licenseRef.errors?.pattern && (licenseRef.errors?.minlength || licenseRef.errors?.maxlength)">
+                                                      Business CIN number must be of 21 characters.
+                                                    </div>
+                                                  </div>
+
+                                                  <div *ngIf="validationErrors">
+                                                <div class="text-danger filederror" *ngIf="validationErrors['cinNumber']">
+
+                                                    {{ validationErrors['cinNumber'] }}
+                                                  </div></div>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label for="taxId" class="form-label">GST IN <sup>*</sup></label>
+                                                <input type="text" class="form-control" id="taxId" placeholder="Enter GST IN"
+                                                name="taxId" [(ngModel)]="business.taxId" #taxIdRef="ngModel"
+                                                required
+                                                pattern="^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$"
+                                                [readonly]="auth.isBusiness() && originalGstIn">
+                                                <div class="filederror text-danger" *ngIf="validationErrors['taxId']">
+                                                    {{ validationErrors['taxId'] }}
+                                                  </div>
+                                                  <div class="filederror text-danger" *ngIf="taxIdRef.invalid && taxIdRef.touched">
+                                                    <div *ngIf="taxIdRef.errors?.required">GST IN is required.</div>
+                                                    <div *ngIf="taxIdRef.errors?.pattern">GST IN must be complete.</div>
+                                                  </div>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                            <label for="legalBusinessName" class="form-label">Legal Business Name <sup>*</sup></label>
+                                            <input type="text"
+                                                    class="form-control"
+                                                    id="legalBusinessName"
+                                                    placeholder="Enter Legal Business Name"
+                                                    name="legalBusinessName"
+                                                    [(ngModel)]="business.legalBusinessName"
+                                                    #legalBusinessNameRef="ngModel"
+                                                    required
+                                                    minlength="3"
+                                                    pattern="^[a-zA-Z0-9\s]+$"
+                                                    [readonly]="auth.isBusiness() && originalLegalName">
+                                            
+                                            <div class="filederror text-danger" *ngIf="validationErrors['legalBusinessName']">
+                                                {{ validationErrors['legalBusinessName'] }}
+                                            </div>
+                                            <div class="filederror text-danger" *ngIf="legalBusinessNameRef.invalid && legalBusinessNameRef.touched">
+                                                <div *ngIf="legalBusinessNameRef.errors?.required">Legal Business Name is required.</div>
+                                                <div *ngIf="legalBusinessNameRef.errors?.minlength">Must be at least 3 characters.</div>
+                                                <div *ngIf="legalBusinessNameRef.errors?.pattern">Only letters, numbers, and spaces allowed.</div>
+                                            </div>
+                                            </div>
+
+                                            <div class="col-md-4 mb-3">
+                                            <label for="aadhaarCard" class="form-label">Aadhaar Card<sup>*</sup></label>
+                                            <input type="text"
+                                                    class="form-control"
+                                                    id="aadhaarCard"
+                                                    placeholder="Enter Aadhaar Card Number"
+                                                    name="aadhaarCard"
+                                                    [(ngModel)]="business.aadhaarCard"
+                                                    #aadhaarCardRef="ngModel"
+                                                    required
+                                                    pattern="^[0-9]{12}$"
+                                                    [readonly]="auth.isBusiness() && originalAadharCard">
+                                            
+                                            <div class="filederror text-danger" *ngIf="validationErrors['aadhaarCard']">
+                                                {{ validationErrors['aadhaarCard'] }}
+                                            </div>
+                                            <div class="filederror text-danger" *ngIf="aadhaarCardRef.invalid && aadhaarCardRef.touched">
+                                                <div *ngIf="aadhaarCardRef.errors?.required">Aadhar Card is required.</div>
+                                                <div *ngIf="aadhaarCardRef.errors?.pattern">Aadhaar Card must be exactly 12 digits.</div>
+                                            </div>
+                                            </div>
+
+                                            <div class="col-md-4 mb-3">
+                                            <label for="panCard" class="form-label">PAN Card<sup>*</sup></label>
+                                            <input type="text"
+                                                    class="form-control"
+                                                    id="panCard"
+                                                    placeholder="Enter PAN Card Number"
+                                                    name="panCard"
+                                                    [(ngModel)]="business.panCard"
+                                                    #panCardRef="ngModel"
+                                                    required
+                                                    pattern="^[A-Z]{5}[0-9]{4}[A-Z]{1}$"
+                                                    [readonly]="auth.isBusiness() && originalPanCard">
+                                            
+                                            <div class="filederror text-danger" *ngIf="validationErrors['panCard']">
+                                                {{ validationErrors['panCard'] }}
+                                            </div>
+                                            <div class="filederror text-danger" *ngIf="panCardRef.invalid && panCardRef.touched">
+                                                <div *ngIf="panCardRef.errors?.required">PAN Card is required.</div>
+                                                <div *ngIf="panCardRef.errors?.pattern">PAN Card must be in format: 5 letters, 4 digits, 1 letter (e.g., ABCDE1234F).</div>
+                                            </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-4 mb-3">
+                                                <label for="registrationDate" class="form-label">Registration Date</label>
+                                                <input type="date" class="form-control" id="registrationDate" 
+                                                name="registrationDate" [(ngModel)]="business.registrationDate" >
+
+                                                <div *ngIf="validationErrors">
+                                                <div class="text-danger filederror" *ngIf="validationErrors['registrationDate']">
+                                       {{ validationErrors['registrationDate'] }}
+                                                  </div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <div>
+                                        <button *ngIf="uuidPresent" class="btn btn-primary" type="submit" >Update</button>
+                                        <button  *ngIf="!uuidPresent"type="submit" class="btn btn-primary">Publish</button>
+                                    </div> -->
+                                    <div class="col-lg-12">
+                                        <div class="floatingSubmit bg-white p-3">
+                                            <div class="d-flex justify-content-end align-items-center gap-2">
+                                                <!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#deletelist">Standard Modal</button> -->
+                                                <button type="button" *ngIf="canWrite()" class="btn text-danger shadow-none fw-600" (click)="changePage()">Cancel</button>
+                                                <button *ngIf="uuidPresent && canWrite()" class="btn btn-primary" type="submit" >Update</button>
+                                                <button  *ngIf="!uuidPresent && canWrite()"type="submit" class="btn btn-secondary">Publish</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-xl-4">
+                                <!-- Business Legal Details Section -->
+                                <!-- <h5 class="mb-3 businessTitle">Business Legal Details</h4> -->
+                                    <div class="floatingCard ">                                   
+                                        <div class="bg-light businessCard br-10 mb-3 p-3">
+                                            <div class="row">
+                                                <div class="col-md-12 mb-3">
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <label for="businessLicense" class="form-label mb-0">Select Category <sup>*</sup></label>
+                                                        <!-- <span class="pointer text-secondary fw-medium" *ngIf="!showcategory" (click)="categoryaddShow()">Add New</span>
+                                                        <span class="pointer text-danger fw-medium" *ngIf="showcategory"  (click)="categoryaddShow()">Close</span> -->
+                                                        <!-- Need to be  implemented later. -->
+                                                    </div>
+                                                    
+                                                        <!-- Add Castegory -->
+                                                    <!-- <select class="form-select" aria-label=".form-select-sm example" 
+                                                    name="category" [(ngModel)]="business.categoryId" required #categoryRef="ngModel" 
+                                                    (ngModelChange)="onCategoryChange($event)">
+                                                        <option value="" disabled selected>Select Category</option>
+                                                        <option *ngFor="let category of categories"
+                                                        value={{category.id}}>{{category.name}} 
+                                                        </option>
+                                                    </select> -->
+                                                    <!-- [nzAllowClear]="true" [nzShowSearch]="true"] -->
+                                                    <nz-select [(ngModel)]="business.categoryId"
+                                                                name="category" [nzPlaceHolder]="'Select Category'"
+                                                                required  #categoryRef="ngModel"
+                                                                (ngModelChange)="onCategoryChange($event)"[nzShowSearch]="true">
+                                                                <nz-option  *ngFor="let category of categories"[nzLabel]="category.name"[nzValue]="category.id"></nz-option>
+                                                                </nz-select>
+
+                                                    <div class="text-danger filederror" *ngIf="categoryRef.invalid && categoryRef.touched">
+                                                        <div *ngIf="categoryRef.errors?.required">Category is required.</div>
+                                                    </div>
+                                                    <div *ngIf="validationErrors">
+                                                    <div class="text-danger filederror" *ngIf="validationErrors['categoryId']">
+                                                        {{ validationErrors['categoryId'] }}
+                                                    </div></div>
+                                                </div>
+                                                <!-- <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <span class="pointer text-secondary fw-medium" *ngIf="!showcategory" (click)="categoryaddShow()">Add New</span>
+                                                    <span class="pointer text-danger fw-medium" *ngIf="showcategory"  (click)="categoryaddShow()">Close</span>
+                                                </div> -->
+
+                                                <!-- Add Castegory -->
+                                                <div class="position-relative mb-3" *ngIf="showcategory">
+                                                    <input type="text" [(ngModel)]="newCategoryName" placeholder="Enter Sub-Category Name" class="form-control pe-5">
+                                                    <!-- <button type="button" [disabled]="!newCategoryName" class="addamenityBtn btn btn-secondary py-1 shadow-none" (click)="addCategory()">Add</button> -->
+                                                    <button type="button"
+                                                            [disabled]="!newCategoryName || loadingCategories"
+                                                            class="addamenityBtn btn btn-secondary py-1 shadow-none d-flex align-items-center"
+                                                            (click)="addCategory()">
+                                                    <span *ngIf="!loadingCategories">Add</span>
+                                                    <span *ngIf="loadingCategories" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                                                    <span *ngIf="loadingCategories">Adding...</span>
+                                                    </button>
+                                                    <div *ngIf="showBusinessInfoError" class="text-danger mt-2">
+                                                        Business Name, Email, and Phone Number are all required.
+                                                    </div>
+
+                                                </div>
+                                                
+                                                <div class="col-md-12">
+                                                    <!-- For now sub-category is  not a required field. -->
+                                                    <label for="businessLicense" class="form-label">Select Sub Category</label>
+                                                    <!-- <select class="form-select" aria-label=".form-select-sm example"
+                                                    name="subCategory" [(ngModel)]="business.subCategoryId" #subCategoryRef="ngModel">
+                                                    <option value="" disabled selected>Select Sub Category</option>
+                                                        <option *ngFor="let subCategory of subCategories" 
+                                                        value={{subCategory.id}}>{{subCategory.name}}</option>
+                                                    </select> -->
+
+                                                    <nz-select [(ngModel)]="business.subCategoryId" name="subCategory"  [nzPlaceHolder]="'Select Sub Category'"
+                                                                #subCategoryRef="ngModel" [nzShowSearch]="true"
+                                                                [nzNotFoundContent]="'No sub-categories available'">
+                                                                <nz-option *ngFor="let subCategory of subCategories" [nzLabel]="subCategory.name" [nzValue]="subCategory.id"> </nz-option>
+                                                                </nz-select>
+
+                                                    <div *ngIf="validationErrors">
+                                                    <div class="text-danger filederror" *ngIf="subCategoryRef.invalid && subCategoryRef.touched">
+                                                        <div *ngIf="subCategoryRef.errors?.required">Sub Category is required.</div>
+                                                    </div></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-light businessCard br-10 mb-3 p-3">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <label for="businessLicense" class="form-label mb-0">Select Amenities</label>
+                                                        <!-- <span class="pointer text-secondary fw-medium" data-bs-toggle="modal" data-bs-target="#createAmenities">Create Amenities</span> -->
+                                                        <span class="pointer text-secondary fw-medium"  (click)="amenityaddShow()" *ngIf="!showamenity && canWrite()">Add New</span>
+                                                        <span class="pointer text-danger fw-medium"  (click)="amenityaddShow()" *ngIf="showamenity">Close</span>
+                                                        <!-- Need to be  implemented later. -->
+                                                    </div>
+                                                    
+                                                    
+                                                    <!-- Add AmenitiesBox -->
+                                                    <div class="position-relative" *ngIf="showamenity">
+                                                        <input type="text" placeholder="Enter Amenities Name" class="form-control pe-5"
+                                                        [(ngModel)]="createAmenity.name" name="amenityName">
+                                                        <button type="button" class="addamenityBtn btn btn-secondary py-1 shadow-none"(click)="addNewAmenity()" *ngIf="canWrite()">Add</button>
+                                                    </div>
+                                                    <!-- Add AmenitiesBox -->
+                                    
+                                                    
+                                                    
+                                                    <div class="amenititesListMain mt-3" >
+                                                        <div class="app-search p-0 mb-2">
+                                                            <div class="position-relative">
+                                                                <input type="text" placeholder="Search Amenities..." autocomplete="off" id="search-options" value="" name="searchText" class="form-control bg-white border" 
+                                                                [(ngModel)]="searchText" (keyup.enter)="searchAmenities()"/>
+                                                                <span class="mdi mdi-magnify search-widget-icon" (click)="searchAmenities()"></span>
+                                                                <span id="search-close-options" class="mdi mdi-close-circle search-widget-icon search-widget-icon-close"
+                                                                *ngIf="searchText" (click)="searchText=''; searchAmenities()"> </span>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngIf="noAmenities && !isLoadingAmenities" class="text-center mt-3" role="alert">
+                                                            <strong>No amenities found!</strong>
+                                                            </div>
+                                                        <!-- loader -->
+                                                        <div *ngIf="isLoadingAmenities" class="text-center my-3">
+                                                            <div class="spinner-border text-secondary" role="status">
+                                                            <span class="visually-hidden">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="amenititesListInner " *ngIf="!isLoadingAmenities  && !noAmenities && !showSearchResults">
+                                                            <div class="form-check mb-2" *ngFor="let amenity of this.business.amenities;let i=index">
+                                                                <input class="form-check-input" type="checkbox" [id]="'amenity-' + amenity.id" [checked]="amenity.selected"
+                                                                (change)="toggleAmenitySelection(i)"
+                                                                >
+                                                                <label class="form-check-label" for="formCheck1">
+                                                                {{amenity.name}}
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="amenititesListInner" *ngIf="!isLoadingAmenities  && !noAmenities && showSearchResults">
+                                                            <div class="form-check mb-2" *ngFor="let amenity of this.searchResultAmenityList;let i=index">
+                                                                <input class="form-check-input" type="checkbox" [id]="'amenity-' + amenity.id" [checked]="amenity.selected"
+                                                                (change)="onAmenityToggle(amenity)" >
+                                                                <!-- (change)="toggleAmenitySelection(i)" -->
+                                                                <label class="form-check-label" for="formCheck1">
+                                                                {{amenity.name}}
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-light businessCard br-10 mb-3 p-3">
+                                            <div class="row">
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="businessLicense" class="form-label">Add Search Tags </label>
+                                                    <input type="text"   [(ngModel)]="newTag" class="form-control" placeholder="Search tags" 
+                                                    (keydown.enter)="addTag()">
+                                                    <div class="selectedTagsList mt-2" *ngIf="business.tags && business.tags.length > 0">
+                                                        <span class="badge badge-soft-info d-inline-block fs-12 fw-medium lh-sm pointer searchtag text-start text-wrap mb-1"
+                                                        *ngFor="let tag of business.tags; let i = index">
+                                                            {{tag}} <i class="mdi mdi-close"(click)="removeTag(i)"></i>
+                                                
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- GOOGLE Rating -->
+                                        <div class="bg-light businessCard br-10 mb-3 p-3">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label for="businessLicense" class="form-label">Add Google Rating </label>
+                                                    <input type="number"   [(ngModel)]="googleRating" class="form-control" placeholder="Rating on Google"
+                                                    step="0.1" min="1" max="5">
+
+                                                    <small class="text-danger d-block" *ngIf="googleRating && (googleRating < 1 || googleRating > 5)">
+                                                        Rating must be between 1 and 5.
+                                                    </small>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+        </div>
+        <!-- end main content-->
+    </div>
+    <!-- END layout-wrapper -->
+
+
+
+
+        <!-- Business Notificaiton Modal -->
+        <button type="button" class="d-none btn btn-primary" data-bs-toggle="modal" data-bs-target="#deletelist">Standard Modal</button>
+        <div id="deletelist" class="modal fade" tabindex="-1" aria-labelledby="deletelistLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-2">
+                    <!-- <div class="modal-header">
+                        <h5 class="modal-title" id="deletelistLabel">Modal Heading</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button>
+                    </div> -->
+                    <div class="modal-body text-center">
+                        <img src="assets/images/business-added.png" alt="" class="img-60 mb-3">
+                        <h4 class="fs-16 mb-0 mb-1">Business listed successfully</h4>
+                        <p class="mb-0 text-muted">Do you want to notify the business owner ?</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn text-danger shadow-none" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary">Yes Notify</button>
+                    </div>
+
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->  
+
+
+        <!-- Create Amenities Moda -->
+        <!-- Button trigger modal -->
+        <button type="button" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#createAmenities"> Launch demo modal </button>
+        
+        <!-- Modal -->
+        <div class="modal fade" id="createAmenities" tabindex="-1" role="dialog" aria-labelledby="createAmenitiesLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h5 class="modal-title" id="createAmenitiesLabel">Create Amenities</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <app-add-amenities></app-add-amenities>
+                </div>
+                <!-- <div class="modal-footer">
+                    <button type="button" class="btn text-danger fw-600 shadow-none" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary">Cre</button>
+                </div> -->
+            </div>
+            </div>
+        </div>
+
+
+
+    <!--start back-to-top-->
+    <button onclick="topFunction()" class="btn btn-danger btn-icon px-0" id="back-to-top">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+    <!--end back-to-top-->

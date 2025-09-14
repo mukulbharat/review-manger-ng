@@ -1,0 +1,12 @@
+/* In styles.css or your global stylesheet */
+.fixed-alert-container {
+  position: fixed;
+  left: 50%;
+  top: 94%; /* Or your desired offset */
+  transform: translate(-50%, -50%);
+  z-index: 1050; /* Ensure it's on top of other content */
+  width: auto; /* Or a specific width if needed */
+  min-width: 300px; /* Example: so it's not too small */
+  max-width: 90%;
+}
+

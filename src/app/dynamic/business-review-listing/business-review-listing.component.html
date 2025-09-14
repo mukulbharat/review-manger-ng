@@ -1,0 +1,409 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+  <div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+
+                    
+            <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2">
+                <div class="col-lg-4">
+                    <!-- <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">Total Businesses</h3> -->
+                    <form class="app-search p-0">
+                        <div class="position-relative ">
+                            <input type="text" class="form-control bg-white" [(ngModel)]="searchText"
+                            (keyup)="searchBar($event)"
+                            placeholder="Search..." 
+                            autocomplete="off" 
+                            name="search-options"
+                            id="search-options" />
+                            <span class="mdi mdi-magnify search-widget-icon"></span>
+                            
+                            <ng-container *ngIf="searchText!.length>0">
+                            <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close" id="search-close-options"
+                            (click)="closeSearch()"></span>
+                            </ng-container>
+                        </div>
+                        
+                    </form>
+                </div>
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-end align-items-center gap-2">
+                       
+                                <!-- <div class="col-lg-2">
+                                    <select class="form-select" aria-label=".form-select-sm example">
+                                        <option selected="">Select Ratings</option>
+                                        <option >1.0</option>
+                                        <option >2.0</option>
+                                        <option >3.0</option>
+                                        <option >4.0</option>
+                                        <option >5.0</option>
+                                    </select>
+                                </div> -->
+                                <!-- <div class="col-lg-2">
+                                    <select class="form-select" aria-label=".form-select-sm example">
+                                        <option selected="">Select Type</option>
+                                        <option >Approved</option>
+                                        <option >Rejected</option>
+                                    </select>
+                                </div> -->
+                                <label>Select Date Range</label>
+                                    <nz-range-picker
+                                      [(ngModel)]="selectedDateRange"
+                                      [nzFormat]="'dd-MM-yyyy'"
+                                      [nzShowTime]="false"
+                                      name="dateRange"
+                                      [nzAllowClear]="true"
+                                      (ngModelChange)="onDateRangeChange()"
+                                      >
+                                    </nz-range-picker>
+                                <button type="button" class="btn btn-outline-primary" (click)="filterOpen()">
+                                    <i class="fs-12 mdi mdi-filter"></i> Filter
+                                </button>
+                                <!-- <button type="button" class="btn btn-outline-primary">
+                                    <i class="fs-12 mdi mdi-download"></i> Export
+                                </button> -->
+                    </div>
+                </div>
+            </div>
+            <div class="appliedfilter mb-2">
+                <div class="appliedfilterinner d-flex justify-content-start align-items-center gap-3" *ngIf="ratings.length>0 || (startDate && endDate)">
+                    <div class="appliedfilterscroll scroll-bar-none d-flex justify-content-start align-items-center gap-2">
+                            <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                            *ngIf="ratings.length > 0">
+                                <span class="text-muted">Rating :</span> <span class="fw-700">{{ratings}}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close" (click)="clearRatings()" ></i>
+                                </span>
+                            </span>
+                            <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                            *ngIf="startDate && endDate">
+                                <span class="text-muted">Date :</span> <span class="fw-700">{{ startDate | date:'dd MMM yyyy' }} - {{ endDate | date:'dd MMM yyyy' }}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close" (click)="clearDateRange()" ></i>
+                                </span>
+                            </span>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 bg-white" *ngIf="loading">
+                <div>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr class="table-light">
+                                <th scope="col" class="text-center" style="width: 3%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" style="width: 15%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" style="width: 37%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center"style="width: 10%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center"style="width: 10%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                            </tr>                                    
+                        </thead>
+                        <tbody >
+                            <tr *ngFor="let item of [].constructor(10); let i = index">
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                
+                            </tr>
+                        </tbody>
+                        
+                    </table>
+                </div>
+              </div>
+            <div class="p-3 bg-white" *ngIf="!loading">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" style="width: 15%;">Name</th>
+                                <th scope="col" style="width: 25%;">Email Id</th>
+                                <th scope="col" style="width: 40%;">Review Submitted</th>
+                                <th scope="col" class="text-center" style="width: 10%;">Ratings</th>
+                                <th scope="col" class="text-center" style="width: 10%;">Action</th>
+                            </tr>
+                        </thead>
+                        <ng-container *ngIf="!loading">
+                        <tbody class="border-0" *ngIf="reviews.length === 0">
+                            <tr>
+                                <td colspan="7" class="border-0">
+                                    <div *ngIf="reviews.length === 0" class="p-4">
+                                        <div class="img-100 mx-auto mb-2">
+                                            <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                                        </div>
+                                        <div class="fs-16 fw-500 text-center">No Reviews Found</div>
+                                    </div>
+                                </td>
+                          </tr>
+                        </tbody>
+                        <ng-container *ngFor="let review of reviews">
+                        <tbody>
+                            <!-- Row 1 -->
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <div class="flex-shrink-0">
+                                            <img src="assets/images/user-avatar.svg" alt="" class="avatar-xs rounded-circle">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            {{review.userName}}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <p class="mb-0">{{review.userEmail}}</p>
+                                </td>
+                                <td>
+                                    <p class="mb-0 text-start">
+                                        {{review.description}}
+                                    </p> 
+                                </td>
+                                <td>
+                                    <p class="mb-0 text-center">{{review.rating}}</p>
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <button 
+                                        class="btn shadow-none p-0 fs-18 pointer text-danger"
+                                        (click)="openReportModal(reportModal, review)">
+                                         <!-- Pass the review ID -->
+                                            <span class="mdi mdi-alert-octagon"></span>
+                                        </button>
+
+                                        <button 
+                                        class="btn shadow-none p-0 fs-18 pointer text-primary"
+                                        (click)="openReviewModal(reviewModal, review)">
+                                        <span class="mdi mdi-eye"></span>
+                                        </button>
+                                        <!-- <button class="btn btn-sm btn-soft-success">Approve</button> -->
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </ng-container>
+                        <ng-container *ngIf="totalItems > pageSize && reviews.length > 0">
+                            <td colspan="100%">
+                              <div style="display: flex; justify-content: center;">
+                                <ngb-pagination
+                                  [collectionSize]="totalItems"
+                                  [page]="pageNumber"
+                                  [pageSize]="pageSize"
+                                  (pageChange)="onPageChange($event)"
+                                  [boundaryLinks]="true"
+                                  [maxSize]="3"
+                                  size="sm">
+                                </ngb-pagination>
+                              </div>
+                            </td>
+                        </ng-container>
+                    </ng-container>
+
+                    <ng-template #reportModal let-modal>
+                                    
+                        <div class="modal-body text-center">
+                            <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+                            <h4 class="fs-17 mb-0 mb-2">Are you sure, you want to report this review </h4>
+
+                            <div class="form-group mt-3">
+                                <!-- <label for="reportReason">Report Reason</label> -->
+                                <textarea id="reportReason"
+                                name="reportReason"
+                                [(ngModel)]="reportReason"
+                                class="form-control"
+                                #descModel="ngModel"
+                                (keyup)="validateWordCount(reportReason)"
+                                placeholder="Mention Reason"
+                                style="min-height:100px;"
+                                ></textarea>
+                                <div *ngIf="descModel.invalid || descModel.touched" class="filederror text-danger">
+                                    <div *ngIf="wordCountExceeded" class="text-danger">Description cannot exceed 1000 words.</div>
+                                </div>
+                                
+                              </div>                          
+                            <div class="modal-footer justify-content-end mt-3 pb-0">
+                                <button type="button" class="btn btn-light" (click)="clearReportReason(modal)">Cancel</button>
+                                <button type="button" class="btn btn-danger" (click)="report()">Report</button>
+                            </div>
+                        </div>
+                        
+                    </ng-template>
+                    <ng-template #reviewModal let-modal>
+                        <div class="modal-header">
+                          <h5 class="modal-title">Review Details</h5>
+                          <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+                        </div>
+                      
+                        <div class="modal-body">
+                          <div *ngIf="selectedReview1">
+                            <div class="userRevProfile d-flex align-items-center gap-2 mb-3">
+                              <img src="assets/images/user-avatar.svg" alt="" class="img-60 br-50 object-cover">
+                              <div>
+                                <h5 class="mb-1">{{ selectedReview1.userName }}</h5>
+                                <!-- Rating stars -->
+                            <div class="mb-2">
+                                <ng-container *ngFor="let _ of [].constructor(roundDown(selectedReview1.rating))">
+                                  <i class="mdi mdi-star text-warning"></i>
+                                </ng-container>
+                                <ng-container *ngIf="hasHalfStar(selectedReview1.rating)">
+                                  <i class="mdi mdi-star-half-full text-warning"></i>
+                                </ng-container>
+                                <ng-container *ngFor="let _ of [].constructor(5 - roundUp(selectedReview1.rating))">
+                                  <i class="mdi mdi-star text-muted"></i>
+                                </ng-container>
+                              </div>
+                                <small class="text-muted">{{ selectedReview1.createdAt | date: 'dd-MM-yyyy h:mma' }}</small>
+                              </div>
+                            </div>
+                      
+                            <!-- Review Type Ratings -->
+                            <div class="align-items-center d-flex flex-wrap gap-2 justify-content-start mb-2">
+                                <div class="badge badge-soft-dark bg-light fs-13 reviewType shadow-sm" *ngFor="let reviewTypeRating of selectedReview1.reviewTypeRatings">
+                                    {{reviewTypeRating.reviewTypeName}}:
+                                    
+                                    <ng-container *ngFor="let _ of [].constructor(roundDown(reviewTypeRating.rating))">
+                                        <i class="mdi mdi-star text-warning"></i>
+                                    </ng-container>
+                                    <ng-container *ngIf="hasHalfStar(reviewTypeRating.rating)">
+                                        <i class="mdi mdi-star-half-full text-warning"></i>
+                                    </ng-container>
+                                    <ng-container *ngFor="let _ of [].constructor(5 - roundUp(reviewTypeRating.rating))">
+                                        <i class="mdi mdi-star text-muted"></i>
+                                    </ng-container>
+                                    <span class="ms-1">{{reviewTypeRating.rating}}</span>
+                                </div>
+                            </div>
+                      
+                            <!-- Description -->
+                            <div class="reviewtext my-3">
+                              <p class="fs-14">{{ selectedReview1.description }}</p>
+                            </div>
+                      
+                            <!-- Media -->
+                            <div *ngIf="selectedReview1.mediaUrls.length > 0" class="reviewMedia">
+                                <div class="row">
+                                  <div class="col-lg-2 mb-2" *ngFor="let url of selectedReview1.mediaUrls">
+                                    <img
+                                        nz-image
+                                        [nzSrc]="url.mediaUrl"
+                                        alt=""
+                                        class="w-100"
+                                        />
+                                  </div>
+                                </div>
+                              </div>
+                      
+                            <!-- Replies -->
+                            <div *ngIf="selectedReview1.replyCount > 0" class="border-top pt-3 mt-3">
+                                <h6 class="mb-2">Replies:</h6>
+                                <div *ngFor="let reply of selectedReview1.replies">
+                                  <div class="d-flex align-items-center gap-2 mb-2">
+                                      <ng-container *ngIf="!reply.postedByBusiness">
+                                    <img src="assets/images/user-avatar.svg" alt="" class="img-40 br-50 object-cover">
+                                  </ng-container>
+                                  <ng-container *ngIf="reply.postedByBusiness">
+                                      <img [src]="selectedReview1.businessLogoUrl || 'assets/images/photo.png'" alt="" class="avatar-xs rounded-circle" />
+                                    </ng-container>
+                                    <div>
+                                      <strong>{{ reply.userName }}</strong><br>
+                                      <small class="text-muted">{{ reply.createdAt | date: 'dd-MM-yyyy h:mma' }}</small>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-soft-success fs-12 fw-semibold px-2 py-1">
+                                        <i class="mdi mdi-thumb-up"></i> {{reply.likeCount}}
+                                    </button>
+                                  </div>
+                                  <p class="fs-14">{{ reply.text }}</p>
+                                </div>
+                              </div>
+                            <!-- <div *ngIf="selectedReview1.replyCount>2" class="d-flex justify-content-center">
+                                <button type="button" class="btn btn-link  p-0 shadow-none fs-14" *ngIf="selectedReview1.replies.length <= selectedReview1.replyCount && !allRepliesLoadedMap[selectedReview1.reviewUuid]" (click)="getReplies(selectedReview1)"> View More Replies </button>
+                            </div> -->
+                            <div *ngIf="selectedReview1.replyCount > 2" class="d-flex justify-content-center">
+                                <button
+                                  type="button"
+                                  class="btn text-secondary fw-600 p-0 shadow-none fs-14"
+                                  *ngIf="selectedReview1.replies.length < selectedReview1.replyCount && !allRepliesLoadedMap[selectedReview1.reviewUuid]"
+                                  (click)="getReplies(selectedReview1)">
+                                  <i class="me-1 mdi mdi-arrow-down"></i>View More Replies
+                                </button>
+                              </div>
+                              
+                          </div>
+                        </div>
+                      
+                        <!-- <div class="modal-footer justify-content-center">
+                          <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Close</button>
+                        </div> -->
+                      </ng-template>
+                      
+                      
+                    </table>
+                    <!-- end table -->
+                </div>
+            </div>
+        </div>
+        <!-- container-fluid -->
+        <div class="filterMain" *ngIf="filterFlag" [ngClass]="{'filterOpen':filterFlag}">
+            <div class="filterinner bg-white" >
+                <form novalidate="" class="w-100">
+                    <div class="card-header d-flex justify-content-between align-items-center p-3">
+                        <h3 class="mb-0 fs-16">Filter</h3>
+                        <span class="fs-16 lh-sm pointer" (click)="filterClose()"><i class="mdi mdi-close"></i></span>
+                    </div>
+                    <div class="filterBody p-3">
+                        <div class="filterOptionsList scroll-bar-none">
+                            <!-- <div class="form-group mb-3">
+                                <label>Sort By</label>
+                                <nz-select
+                                  [(ngModel)]="selectedSortOption"
+                                  name="sortBy"
+                                  nzPlaceHolder="Sort By"
+                                  >
+                                  <nz-option
+                                    *ngFor="let option of sortingOptions"
+                                    [nzLabel]="option.label"
+                                    [nzValue]="option.value">
+                                  </nz-option>
+                                </nz-select>
+                              </div> -->
+                            <div class="form-group mb-3">
+                                <label>Rating(s)</label>
+                                <nz-select 
+                                [nzMaxTagCount]="3"
+                                [nzMaxTagPlaceholder]="tagPlaceHolder"
+                                nzMode="multiple"
+                                nzPlaceHolder="Select rating(s)"
+                                [(ngModel)]="ratings"
+                                name="ratings" >
+                                <nz-option *ngFor="let rating of ratingOptions" [nzLabel]="rating" [nzValue]="rating"></nz-option>
+                                </nz-select>
+                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                            </div>
+                            <!-- <div class="form-group mb-3">
+                                <label>Select Type</label>
+                                <nz-select 
+                                [nzMaxTagCount]="3" 
+                                nzMode="multiple" 
+                                nzPlaceHolder="Select type" 
+                                [(ngModel)]="statusIds"
+                                name="status">
+                                <nz-option *ngFor="let item of statusOptions" 
+                                [nzLabel]="item.label" [nzValue]="item.value"></nz-option>
+                                </nz-select>
+                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                            </div> -->
+                              
+                        </div>
+                    </div>
+                    <div class="filterFooter p-3 d-flex justify-content-between gap-2 align-items-center border-top">
+                        <button type="button" class="btn fw-medium px-0 shadow-none text-danger" (click)="clearMultiFilters()">Clear All</button>
+                        <div class="d-flex justify-content-end gap-2 align-items-center">
+                            <button type="button" class="btn btn-outline-dark" (click)="filterClose()">Cancel</button>
+                            <button type="button" class="btn btn-secondary" (click)="applyFilters()">Apply</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

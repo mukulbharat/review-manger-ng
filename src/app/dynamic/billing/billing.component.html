@@ -1,0 +1,263 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+  <div class="main-content">
+    <div class="page-content">
+      <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-xl-4 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="fw-medium text-muted mb-0">Total Business Revenue</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">₹258</h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-secondary fs-20 img-40 rounded-circle shadow"><i class="mdi mdi-store"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="fw-medium text-muted mb-0">Total Subscription Revenue</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">₹172</h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow"><i class="mdi mdi-crown"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="fw-medium text-muted mb-0">Total Campaign Revenue</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">₹86</h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-danger fs-20 img-40 rounded-circle shadow"><i class="mdi mdi-google-analytics"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+
+            <!-- Search & Date filter  -->
+             <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2">
+                <div class="col-lg-4">
+                    <form class="app-search p-0">
+                        <div class="position-relative ">
+                            <input type="text" class="form-control bg-white" placeholder="Search..."  autocomplete="off"  name="search-options"
+                            id="search-options">
+                            <span class="mdi mdi-magnify search-widget-icon"></span>
+
+                            <ng-container >
+                            <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close" id="search-close-options"></span>
+                            </ng-container>
+                        </div>
+                        
+                    </form>
+                </div>
+                <div class="col-lg-7">
+                    <div class="d-flex justify-content-end align-items-center gap-2">
+                        <label class="mb-0">Select Date Range</label>
+                            <nz-range-picker  [nzFormat]="'dd-MM-yyyy'" [nzShowTime]="false" name="dateRange" [nzAllowClear]="true" > </nz-range-picker>
+                        <button type="button" class="btn btn-outline-primary"  (click)="filterOpen()">
+                            <i class="fs-12 mdi mdi-filter"></i> Filter
+                        </button>
+                        <!-- <button type="button" class="btn btn-outline-primary">
+                            <i class="fs-12 mdi mdi-download"></i> Export
+                        </button> -->
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Applied Filters -->
+             <div class="appliedfilter mb-2">
+                <div class="appliedfilterinner d-flex justify-content-start align-items-center gap-3" >
+                    <div class="appliedfilterscroll scroll-bar-none d-flex justify-content-start align-items-center gap-2" >
+                        <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2">
+                            <span class="text-muted">Date :</span> <span class="fw-700">DD/MM/YYYY - DD/MM/YYYY</span>
+                            <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"></i>
+                            </span>
+                        </span>
+                        <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2">
+                            <span class="text-muted">Type :</span> <span class="fw-700">Subscription</span>
+                            <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"></i>
+                            </span>
+                        </span>
+                        <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2">
+                            <span class="text-muted">Amount :</span> <span class="fw-700">100 - 10000</span>
+                            <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"></i>
+                            </span>
+                        </span>
+                        
+
+                    </div>
+                    
+                    <button class="appliedClearall b-radius-12 border-0 btn fw-600 p-0 py-0 text-danger shadow-none">Clear all</button>
+                </div>
+            </div>
+            <!-- Applied Filters -->
+        <!-- <div class="p-3 bg-white" *ngIf="loading">
+                <div>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr class="table-light">
+                                <th scope="col" class="text-center" style="width: 3%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" style="width: 15%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" style="width: 37%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center"style="width: 10%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center"style="width: 10%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center"style="width: 10%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center" style="width: 5%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                <th scope="col" class="text-center" style="width: 10%;"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                            </tr>                                    
+                        </thead>
+                        <tbody >
+                            <tr *ngFor="let item of [].constructor(10); let i = index">
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                            </tr>
+                        </tbody>
+                        
+                    </table>
+                </div>
+              </div> -->
+        <div class="p-3 bg-white br-10">
+            <div class="table-responsive " >
+
+                <!-- Loader -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+                    <table class="table align-middle mb-0" *ngIf="!loading && invoices.length > 0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center" style="width: 6%;">Invoice Id</th>
+                                <th class="text-center" style="width: 6%;">B. ID</th>
+                                <th class="text-center" style="width: 15%;">Business Name</th>
+                                <th class="text-center" style="width: 15%;">Owner Email</th>
+                                <th class="text-center" style="width: 15%;">Owner Phone</th>
+                                <th class="text-center" style="width: 12%;">Payment Date</th>
+                                <th class="text-center" style="width: 12%;">Transaction ID</th>
+                                <th class="text-center" style="width: 10%;">Amount</th>
+                                <th class="text-center" style="width: 10%;">Valid From</th>
+                                <th class="text-center" style="width: 10%;">Valid Till</th>
+                                <th class="text-center" style="width: 10%;">Type</th>
+                                <th class="text-center" style="width: 10%;">Action</th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let invoice of invoices">
+                              <td class="text-center">{{ invoice.invoiceId }}</td>
+                              <td class="text-center">{{ invoice.businessCode || "-" }}</td>
+                              <td class="text-center"> {{ invoice.businessName }}</td>
+                              <td class="text-center"> {{ invoice.ownerEmail }}</td>
+                              <td class="text-center"> {{ invoice.ownerPhone }}</td>
+                              <td class="text-center">{{ invoice.paymentDate | date: 'yyyy-MM-dd' }}</td>
+                              <td class="text-center">{{ invoice.transactionId }}</td>
+                              <td class="text-center">₹{{ invoice.amount }}</td>
+                              <td class="text-center">{{ invoice.startDate }}</td>
+                              <td class="text-center">{{ invoice.endDate }}</td>
+                              <td class="text-center">
+                                <span class="badge badge-soft-secondary fs-12 fw-500">{{ invoice.type }}</span>
+                              </td>
+                              <td>
+                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                  <button class="btn p-0 shadow-none text-primary lh-1" type="button">
+                                    <i class="mdi mdi-download fs-16 lh-1"></i>
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                    </table>
+                    
+                    <!-- end table -->
+                </div>
+
+                 <!-- No Data -->
+  <div *ngIf="!loading && invoices.length === 0" class="text-center py-4">
+    <h5>No invoices found.</h5>
+  </div>
+
+  <!-- Pagination -->
+  <div class="col-12 d-flex justify-content-end align-items-center mt-3" *ngIf="totalInvoices > pageSize">
+    <ngb-pagination 
+      [collectionSize]="totalInvoices"
+      [(page)]="pageNumber"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+      [boundaryLinks]="true"
+      [maxSize]="3"
+      size="sm">
+    </ngb-pagination>
+  </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="filterMain" *ngIf="filterFlag" [ngClass]="{'filterOpen':filterFlag}">
+    <div class="filterinner bg-white" >
+        <form novalidate="" class="w-100">
+            <div class="card-header d-flex justify-content-between align-items-center p-3">
+                <h3 class="mb-0 fs-16">Filter</h3>
+                <span class="fs-16 lh-sm pointer" (click)="filterClose()"><i class="mdi mdi-close"></i></span>
+            </div>
+            <div class="filterBody p-3">
+                <div class="filterOptionsList scroll-bar-none">
+                    
+                    <div class="form-group mb-3">
+                        <label>Select Type</label>
+                        <nz-select [nzMaxTagCount]="3" 
+                        nzMode="multiple" 
+                        name="status"
+                        nzPlaceHolder="Select Status">
+                          <!-- <nz-option
+                            *ngFor="let option of statusOptions"
+                            [nzLabel]="option.label"
+                            [nzValue]="option.value">
+                          </nz-option> -->
+                        </nz-select>
+                      </div>
+
+                </div>
+            </div>
+            <div class="filterFooter p-3 d-flex justify-content-between gap-2 align-items-center border-top">
+                <button type="button" class="btn fw-medium px-0 shadow-none text-danger" >Clear All</button>
+                <div class="d-flex justify-content-end gap-2 align-items-center">
+                    <button type="button" class="btn btn-outline-dark" (click)="filterClose()">Cancel</button>
+                    <button type="button" class="btn btn-secondary">Apply</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>  

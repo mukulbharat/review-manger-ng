@@ -1,0 +1,47 @@
+<app-loader></app-loader>
+<div *ngIf="alert" class="fixed-alert-container">
+  <nz-alert
+        [nzType]="alert.type"
+        [nzMessage]="alert.message"
+        nzCloseable
+        (nzOnClose)="hideAlert()"
+      ></nz-alert>
+  </div>
+
+
+
+
+  <!-- alerts -->
+
+   <!-- Toast container -->
+   <!-- add "showtoast" class along with "custom-toast" to show toast  -->
+   <!-- Success Toast -->
+   <!-- <div class="custom-toast showtoast">
+    <div class="toast-icon">
+      <i class="mdi mdi-check-circle"></i>
+    </div>
+    <span class="toast-message">A successful toast.</span>
+    <span class="toast-close">&times;</span>
+  </div> -->
+
+
+  <!-- Error Toast -->
+  <!-- <div class="custom-toast errorToast showtoast">
+    <div class="toast-icon">
+      <i class="mdi mdi-check-circle"></i>
+    </div>
+    <span class="toast-message">A error toast.</span>
+    <span class="toast-close">&times;</span>
+  </div> -->
+
+
+  <!-- Warning Toast -->
+  <!-- <div class="custom-toast warningToast showtoast">
+    <div class="toast-icon">
+      <i class="mdi mdi-check-circle"></i>
+    </div>
+    <span class="toast-message">A warning toast.</span>
+    <span class="toast-close">&times;</span>
+  </div> -->
+
+  <router-outlet></router-outlet>

@@ -1,0 +1,8 @@
+<!-- <app-sidebar></app-sidebar>
+
+<app-topbar></app-topbar> -->
+
+<router-outlet *ngIf="!dataService.isSelectingBranch"></router-outlet>
+<div *ngIf="dataService.isSelectingBranch">Loading</div>
+
+

@@ -1,0 +1,545 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-xl-4 col-md-6">
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Total Campaign</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{ totalCampaignCount }}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-secondary fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-chart-bar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+                    <!-- end col-->
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Active Campaign</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{ activeCampaignCount }}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-chart-bar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Expired Campaign</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{ expiredCampaignCount }}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-danger fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-chart-bar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+
+                </div>
+
+                <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2">
+                    <div class="col-lg-4">
+                        <!-- <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">Total Businesses</h3> -->
+                        <form class="app-search p-0">
+                            <div class="position-relative ">
+                                <input type="text" class="form-control bg-white" placeholder="Search..."
+                                    autocomplete="off" id="search-options" [(ngModel)]="filterData.searchText"
+                                    name="searchText" (ngModelChange)="getCampaigns()">
+                                <span class="mdi mdi-magnify search-widget-icon"></span>
+                                <span *ngIf="filterData.searchText"
+                                    class="mdi mdi-close-circle search-widget-icon search-widget-icon-close"
+                                    id="search-close-options" (click)="clearSearch()"></span>
+                            </div>
+
+                        </form>
+
+
+                        <div class="applied-filter-bar mt-2 mb-2">
+                            <div class="applied-filter-scroll d-flex gap-2 align-items-center">
+
+                                <!-- Search -->
+                                <span *ngIf="filterData.searchText"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    Search: {{ filterData.searchText }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="clearSearch()"></i>
+                                </span>
+
+                                <!-- Category -->
+                                <span *ngFor="let id of filterData.categoryIds"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    Category: {{ getCategoryName(id) }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="removeCategory(id)"></i>
+                                </span>
+
+                                <!-- Subcategory -->
+                                <span *ngFor="let id of filterData.subCategoryIds"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    Subcategory: {{ getSubCategoryName(id) }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="removeSubCategory(id)"></i>
+                                </span>
+
+                                <!-- Status -->
+                                <span *ngFor="let s of filterData.statusNames"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    Status: {{ s }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="removeStatus(s)"></i>
+                                </span>
+
+                                <!-- States -->
+                                <span *ngFor="let id of filterData.stateIds"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    State: {{ getStateName(id) }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="removeState(id)"></i>
+                                </span>
+
+                                <!-- Cities -->
+                                <span *ngFor="let id of filterData.cityIds"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    City: {{ getCityName(id) }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="removeCity(id)"></i>
+                                </span>
+
+                                <!-- Date Range -->
+                                <span *ngIf="filterData.startDate && filterData.endDate"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    Date: {{ filterData.startDate | date:'dd MMM yyyy' }} - {{ filterData.endDate |
+                                    date:'dd MMM yyyy' }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="clearDateRange()"></i>
+                                </span>
+
+                                <!-- Campaign Type Badge -->
+                                <span *ngIf="filterData.campaignType"
+                                    class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                    Campaign: {{ filterData.campaignType === 'FEATURED' ? 'Featured' : 'Main' }}
+                                    <i class="mdi mdi-close ms-2 cursor-pointer text-danger"
+                                        (click)="clearCampaignType()"></i>
+                                </span>
+
+
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-end align-items-center gap-2">
+                            <!-- <div class="col-sm-auto"> -->
+                            <!-- <div class="input-group">
+                                    <input type="text" class="form-control border-0 dash-filter-picker shadow"
+                                        placeholder="Select Date" data-provider="flatpickr" data-range-date="true"
+                                        data-date-format="d M, Y" data-deafult-date="01 Jan 2022 to 31 Jan 2022">
+                                    <div class="input-group-text bg-primary border-primary text-white">
+                                        <i class="ri-calendar-2-line"></i>
+                                    </div>
+                                </div> -->
+                            <!-- <div class="form-group mb-3"> -->
+                            <label>Select Date Range</label>
+                            <nz-range-picker [(ngModel)]="selectedDateRange" [nzFormat]="'dd-MM-yyyy'"
+                                [nzShowTime]="false" name="dateRange" [nzAllowClear]="true"
+                                (ngModelChange)="onDateRangeChange()">
+                            </nz-range-picker>
+                            <!-- </div> -->
+                            <!-- </div> -->
+                            <!-- <button type="button" class="btn btn-outline-primary">
+                                <i class="fs-12 mdi mdi-download"></i> Export
+                            </button>   (click)="filterOpen()"-->
+                            <button type="button" class="btn btn-outline-primary" (click)="filterOpen()">
+                                <i class="fs-12 mdi mdi-filter"></i> Filter
+                            </button>
+
+                            <button *ngIf="this.isBusiness" type="button" class="btn btn-outline-primary" [disabled]="!!error"
+                                (click)="createCampaign()">
+                                <i class="fs-12 "></i> Create Campaign
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-white">
+                    <div *ngIf="error && isBusiness && !businessUuid" class="text-center py-5">
+                        <div class="img-80 mx-auto mb-2">
+                          <img src="assets/images/error.svg" class="w-100 h-100 object-contain" alt="Error" />
+                        </div>
+                        <div class="fs-14 fw-600 text-danger">{{ error }}</div>
+                        <p class="mb-0">Unable to load campaigns for your Business</p>
+                      </div>
+                    <div class="table-responsive" *ngIf="loading && !error">
+                        <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                            <thead class="text-muted table-light">
+                                <tr>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col"><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr *ngFor="let item of [].constructor(10); let i = index">
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div *ngIf="!loading && !error && campaigns.length > 0" class="table-responsive">
+                        <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                            <thead class="text-muted table-light">
+                                <tr>
+                                    <th scope="col">C.Id</th>
+                                    <th scope="col">Campaign Name</th>
+                                    <th *ngIf="this.isAdmin" scope="col">Business Name</th>
+                                    <th scope="col">Campaign Type</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Start Date</th>
+                                    <th scope="col">End Date</th>
+                                    <th scope="col">Impression</th>
+                                    <th scope="col">Clicks</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="text-center">Action</th>
+
+                                </tr>
+                            </thead>
+                            <tbody *ngIf="!loading">
+                                <tr *ngFor="let campaign of campaigns; let i = index"
+                                    [ngClass]="{ 'bg-light text-muted': isCampaignExpired(campaign) }">
+                                    <th scope="row">{{ campaign.campaignCode}}</th>
+                                    <td>
+                                        <p class="mb-0">{{ campaign.campaignName }}</p>
+                                    </td>
+                                    <td *ngIf="isAdmin">
+                                        <p class="mb-0">{{ campaign.brandName }}</p>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">{{ campaign.campaignType }}</p>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">{{ campaign.categoryName }}</p>
+                                    </td>
+                                    <td>
+                                        <span class="badge fw-medium fs-12 text-dark rounded-pill" [ngClass]="{
+                                            'bg-light text-dark': !isCampaignExpired(campaign),
+                                            'bg-light text-muted': isCampaignExpired(campaign)
+                                          }">{{
+                                            campaign.startDate | date: 'dd-MM-yyyy' }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge fw-medium fs-12 text-dark rounded-pill" [ngClass]="{
+                                            'bg-light text-dark': !isCampaignExpired(campaign),
+                                            'bg-light text-muted': isCampaignExpired(campaign)
+                                          }">{{
+                                            campaign.endDate | date: 'dd-MM-yyyy' }}</span>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">{{ campaign.views || '1000' }}</p>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">{{ campaign.clicks || '800' }}</p>
+                                    </td>
+
+                                    <td>
+                                        <span *ngIf="campaign.status == 'EXPIRED'"
+                                            class="status-badge bg-danger text-dark">Expired</span>
+                                        <span *ngIf="campaign.status == 'DRAFT'"
+                                            class="status-badge bg-secondary text-white">Draft</span>
+                                        <span *ngIf="campaign.status == 'ACTIVE'"
+                                            class="status-badge bg-success text-white">Active</span>
+                                        <!-- <span *ngIf="campaign.status == 'PAUSED'"
+                                            class="status-badge bg-danger text-white">Paused</span> -->
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn p-0 shadow-none text-primary"
+                                                (click)="viewSummary(campaign)">
+                                                <i class="mdi mdi-eye"></i>
+                                            </button>
+
+
+                                            <a routerLink="/campaign-details"
+                                                class="btn p-0 shadow-none text-primary"><i
+                                                    class="mdi mdi-chart-box-outline"></i></a>
+                                            <a *ngIf="isBusiness" class="btn p-0 shadow-none text-primary"
+                                                (click)="editCampaign(campaign.id)"
+                                                [class.disabled]="campaign.status === 'EXPIRED'"><i
+                                                    class="mdi mdi-pencil"></i></a>
+
+                                            <button type="button" class="btn p-0 shadow-none"
+                                                [ngClass]="{'text-danger': campaign.status === 'ACTIVE',
+                                            'text-success': campaign.status === 'PAUSED',
+                                            'text-muted': campaign.status === 'EXPIRED' || campaign.status === 'DRAFT'}"
+                                                [disabled]="campaign.status === 'EXPIRED' || campaign.status === 'DRAFT'"
+                                                (click)="(campaign.status === 'ACTIVE' || campaign.status === 'PAUSED') && toggleCampaignStatus(campaign.id)"
+                                                title="{{ getStatusTooltip(campaign) }}">
+                                                <!-- Show only cross icon for EXPIRED or DRAFT -->
+                                                <!-- <i *ngIf="campaign.status === 'EXPIRED' || campaign.status === 'DRAFT'" class="mdi mdi-close-circle-outline"></i> -->
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <div class="row align-items-center mt-3" *ngIf="showPagination">
+                            <!-- Range Text: 2 columns -->
+                            <div class="col-2">
+                                <p class="fw-600">{{ getShowingRange() }}</p>
+                            </div>
+
+                            <!-- Pagination Buttons: 10 columns, centered -->
+                            <div class="col-10 d-flex justify-content-end align-items-center mt-3">
+                                <ngb-pagination [collectionSize]="totalCampaignCount"
+                                    [(page)]="paginationHelper.currentPage" [pageSize]="paginationHelper.itemPerPage"
+                                    (pageChange)="onPageChange($event)" [boundaryLinks]="true" [maxSize]="3"
+                                    size="sm"></ngb-pagination>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="!loading && !error && campaigns?.length == 0" class="col-lg-12 text-center">
+
+                        <div class="img-80 mx-auto mb-2">
+                            <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                        </div>
+                        <div class="fs-14 fw-500 text-center">No Campaigns Found</div>
+                        <p class="mb-0">You haven’t created any campaigns yet.</p>
+                    </div>
+                    <!-- <div *ngIf="error" class="alert alert-danger">{{ error }} <p>Reload page!</p></div> -->
+                 
+                    <!-- <div *ngIf="loading" class="text-center py-5">
+                        <i class="mdi mdi-loading mdi-spin fs-40 text-primary"></i>
+                        <p class="mt-2">Loading campaigns...</p>
+                    </div> -->
+
+                </div>
+
+                <!-- Fiter Card -->
+                <!-- <div class="filterMain" *ngIf="filterFlag" [ngClass]="{'filterOpen':filterFlag}">
+                            <div class="filterinner bg-white" >
+                                <form novalidate="" class="w-100">
+                                    <div class="card-header d-flex justify-content-between align-items-center p-3">
+                                        <h3 class="mb-0 fs-16">Filter</h3>
+                                        <span class="fs-16 lh-sm pointer" (click)="filterClose()"><i class="mdi mdi-close"></i></span>
+                                    </div>
+                                    <div class="filterBody p-3">
+                                        <div class="filterOptionsList scroll-bar-none">
+                                            <div class="form-group mb-3">
+                                                <label>Select Categroy</label>
+                                                <nz-select [nzMaxTagCount]="3"
+                                                [nzMaxTagPlaceholder]="tagPlaceHolder"
+                                                nzMode="multiple"
+                                                nzPlaceHolder="Please select"
+                                                [(ngModel)]=""
+                                                name="catgeory" >
+                                                <nz-option *ngFor="let item of " [nzLabel]="item" [nzValue]="item"></nz-option>
+                                                </nz-select>
+                                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label>Select Sub Category</label>
+                                                <nz-select [nzMaxTagCount]="3" nzMode="multiple" nzPlaceHolder="Please select" [(ngModel)]=""  name="sub-catgeory">
+                                                <nz-option *ngFor="let item of " [nzLabel]="item" [nzValue]="item"></nz-option>
+                                                </nz-select>
+                                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label>Status</label>
+                                                <nz-select [nzMaxTagCount]="3" nzMode="multiple" nzPlaceHolder="Please select" [(ngModel)]=""  name="status">
+                                                <nz-option *ngFor="let item of " [nzLabel]="item" [nzValue]="item"></nz-option>
+                                                </nz-select>
+                                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label>Select State</label>
+                                                <nz-select [nzMaxTagCount]="3" nzMode="multiple" nzPlaceHolder="Please select" [(ngModel)]=""  name="state"
+                                                (ngModelChange)="onStateChange($event)">
+                                                <nz-option *ngFor="let item of listOfState" [nzLabel]="item.name" [nzValue]="item"></nz-option>
+                                                </nz-select>
+                                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label>Select City</label>
+                                                <nz-select [nzMaxTagCount]="3" nzMode="multiple" [nzPlaceHolder]="listOfCity.length === 0 ? 'Please select state first.' : 'Select city'" [(ngModel)]="listOfSelectedCity"  name="city">
+                                                <nz-option *ngFor="let item of listOfCity" [nzLabel]="item.name + ' - ' + item.state" [nzValue]="item"></nz-option>
+                                                </nz-select>
+                                                <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="filterFooter p-3 d-flex justify-content-between gap-2 align-items-center border-top">
+                                        <button type="button" class="btn fw-medium px-0 shadow-none text-danger" (click)="clearAllMultiFilter(true)">Clear All</button>
+                                        <div class="d-flex justify-content-end gap-2 align-items-center">
+                                            <button type="button" class="btn btn-outline-dark" (click)="filterClose()">Cancel</button>
+                                            <button type="button" class="btn btn-secondary" (click)="onApplyFilter()">Apply</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>                     -->
+                <!-- Fiter Card -->
+
+                <div class="filterMain" *ngIf="filterFlag" [ngClass]="{'filterOpen': filterFlag}">
+                    <div class="filterinner bg-white">
+                        <form class="w-100">
+                            <div class="card-header d-flex justify-content-between align-items-center p-3">
+                                <h3 class="mb-0 fs-16">Filter</h3>
+                                <span class="fs-16 lh-sm pointer" (click)="filterClose()">
+                                    <i class="mdi mdi-close"></i>
+                                </span>
+                            </div>
+
+                            <div class="filterBody p-3">
+                                <div class="filterOptionsList scroll-bar-none">
+
+                                    <!-- Category -->
+                                    <div class="form-group mb-3">
+                                        <label>Select Category</label>
+                                        <nz-select nzMode="multiple" [(ngModel)]="selectedCategories"
+                                            (ngModelChange)="onCategoryChange($event)" name="category"
+                                            nzPlaceHolder="Please select">
+                                            <nz-option *ngFor="let item of categories" [nzLabel]="item.name"
+                                                [nzValue]="item.id"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                    <!-- Sub Category -->
+                                    <div class="form-group mb-3">
+                                        <label>Select Sub Category</label>
+                                        <nz-select nzMode="multiple" [(ngModel)]="selectedSubCategories"
+                                            name="subcategory" nzPlaceHolder="Please select">
+                                            <nz-option *ngFor="let sub of subCategories" [nzLabel]="sub.name"
+                                                [nzValue]="sub.id"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                    <!-- Status -->
+                                    <div class="form-group mb-3">
+                                        <label>Status</label>
+                                        <nz-select nzMode="multiple" [(ngModel)]="selectedStatuses" name="statusNames"
+                                            nzPlaceHolder="Please select">
+                                            <nz-option nzLabel="ACTIVE" nzValue="ACTIVE"></nz-option>
+                                            <!-- <nz-option nzLabel="PAUSED" nzValue="PAUSED"></nz-option> -->
+                                            <nz-option nzLabel="EXPIRED" nzValue="EXPIRED"></nz-option>
+                                            <nz-option nzLabel="DRAFT" nzValue="DRAFT"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                    <!-- State -->
+                                    <div class="form-group mb-3">
+                                        <label>Select State</label>
+                                        <nz-select nzMode="multiple" [(ngModel)]="selectedStates" name="state"
+                                            (ngModelChange)="onStateChange($event)" nzPlaceHolder="Please select">
+                                            <nz-option *ngFor="let item of states" [nzLabel]="item.name"
+                                                [nzValue]="item.id"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                    <!-- City -->
+                                    <div class="form-group mb-3">
+                                        <label>Select City</label>
+                                        <nz-select nzMode="multiple" [(ngModel)]="listOfSelectedCity" name="city"
+                                            [nzPlaceHolder]="listOfCity.length === 0 ? 'Please select state first.' : 'Select city'">
+                                            <nz-option *ngFor="let item of listOfCity"
+                                                [nzLabel]="item.name + ' - ' + item.state" [nzValue]="item"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                    <!-- Type -->
+                                    <div class="form-group mb-3">
+                                        <label>Select Campaign Type</label>
+                                        <nz-select [(ngModel)]="filterData.campaignType"
+                                            [nzPlaceHolder]="'Select Campaign Type'" name="campaignType">
+                                            <nz-option nzValue="MAIN" nzLabel="Main Campaign"></nz-option>
+                                            <nz-option nzValue="FEATURED" nzLabel="Featured Campaign"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div
+                                class="filterFooter p-3 d-flex justify-content-between gap-2 align-items-center border-top">
+                                <button type="button" class="btn fw-medium px-0 shadow-none text-danger"
+                                    (click)="clearAllMultiFilter(true)">
+                                    Clear All
+                                </button>
+                                <div class="d-flex justify-content-end gap-2 align-items-center">
+                                    <button type="button" class="btn btn-outline-dark"
+                                        (click)="filterClose()">Cancel</button>
+                                    <button type="button" class="btn btn-secondary"
+                                        (click)="onApplyFilter()">Apply</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

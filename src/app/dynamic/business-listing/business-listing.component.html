@@ -1,0 +1,1090 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+
+
+    <!-- ============================================================== -->
+    <!-- Start right Content here -->
+    <!-- ============================================================== -->
+    <div class="main-content">
+
+        <div class="page-content">
+            <!-- <div *ngIf="loading" class="alert alert-info">Loading businesses...</div> -->
+            <div *ngIf="error" class="alert alert-danger">{{ error }} <p>Reload page!</p>
+            </div>
+            <div class="container-fluid" *ngIf="businessListing">
+                <div class="row mb-2">
+                    <div class="col-xl-3 col-md-6">
+
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Total Business</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{businessListing.totalBusiness}}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-secondary fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-google-my-business"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+                    <!-- end col-->
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Active Business</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{businessListing.activeBusiness}}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-google-my-business"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Inactive Business</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{businessListing.inactiveBusiness}}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-danger fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-google-my-business"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="fw-medium text-muted mb-0">Suggested Business</p>
+                                        <h3 class="m-0 ff-secondary fw-semibold">
+                                            {{businessListing.suggestedBusiness}}
+                                        </h3>
+                                    </div>
+                                    <div>
+                                        <span class="avatar-title bg-warning fs-20 img-40 rounded-circle shadow">
+                                            <i class="mdi mdi-google-my-business"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card-->
+                    </div>
+
+                </div>
+
+                <div class="col-lg-12 mb-2">
+                    <div id="nav-tab" role="tablist" class="nav invite-btntabs">
+                        <button id="nav-plan-provider-tab" type="button" class="invite-btn active"
+                            (click)="toggleBusinessTab(true)"
+                            [ngClass]="{ 'active': !showSuggestedBusiness && !showListYourBusiness}">Registered
+                            Business</button>
+                        <button id="nav-plan-location-tab" type="button" class="invite-btn"
+                            (click)="toggleBusinessTab(false)"
+                            [ngClass]="{ 'active': showSuggestedBusiness && !showListYourBusiness }">Suggested
+                            Business</button>
+                        <button id="nav-plan-location-tab" type="button" class="invite-btn"
+                            (click)="showEnquiredBusiness()" [ngClass]="{ 'active': showListYourBusiness}">List Your
+                            Business</button>
+                    </div>
+                </div>
+                <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2"
+                    *ngIf="!showSuggestedBusiness && !showListYourBusiness">
+                    <div class="col-lg-4">
+                        <!-- <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">Total Businesses</h3> -->
+                        <form class="app-search p-0">
+                            <div class="position-relative ">
+                                <input type="text" class="form-control bg-white border" placeholder="Search..."
+                                    autocomplete="off" id="search-options" value="" [(ngModel)]="searchText"
+                                    name="searchText" (ngModelChange)="onSearchTextChanged()">
+                                <span class="mdi mdi-magnify search-widget-icon" (click)="onFilterChange()"></span>
+                                <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close"
+                                    id="search-close-options" *ngIf="searchText" (click)="emptySearchText()"></span>
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="col-lg-8" *ngIf="!showSuggestedBusiness && !showListYourBusiness">
+                        <div class="d-flex justify-content-end align-items-center gap-2">
+                            <!-- <div class="col-lg-3">
+                                    <select class="form-select" aria-label=".form-select-sm example" 
+                                    name="category" [(ngModel)]="selectedCategory" (ngModelChange)="onCategoryChange($event)">
+                                    <option value="">Select Category</option>
+                                    <option *ngFor="let category of categories; let i = index" 
+                                       value={{category.name}}>{{category.name}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-3">
+                                    <select class="form-select" aria-label=".form-select-sm example"
+                                    name="subCategory" [(ngModel)]="selectedSubCategory" (ngModelChange)="onSubCategoryChange($event)">
+                                        <option value="">Select Sub category</option>
+                                        <option *ngFor="let subCategory of subCategories; let i = index"
+                                        value={{subCategory.name}}>{{subCategory.name}}</option>
+                                    </select>
+
+                                </div> -->
+                            <!-- <button type="button" class="btn btn-outline-primary" (click)="suggestedBusinessButtonClicked()">
+                                     Suggested Businesses
+                                </button> -->
+                            <button type="button" class="btn btn-primary d-none" data-bs-toggle="modal"
+                                data-bs-target="#excelImport">Launch demo modal</button>
+
+                            <!-- Modal -->
+                            <ng-template #excelImport let-modal>
+                                <div id="excelImport" tabindex="-1" aria-labelledby="excelImportLabel"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered m-0">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="excelImportLabel">Import Business</h5>
+
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    (click)="modal.dismiss(); resetImportModal()"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <!-- Success message (conditionally shown) -->
+
+                                                <div class="stepsCardmain" *ngIf="showSteps">
+                                                    <div class="stepsCardinner">
+                                                        <!-- stepComplete -->
+                                                        <div class="stepsCard "
+                                                            [ngClass]="{'stepComplete': isExcelValid && showFileValid , 'stepInprocess': validatingFile}">
+                                                            <span class="stepCheck d-inline-block"></span>
+                                                            <div class="stepInfo" *ngIf="validatingFile">
+                                                                <h3 class="">Validating File!</h3>
+                                                                <p class="mb-0">Execel file is getting valiadted. File
+                                                                    will start importing once validated. </p>
+                                                            </div>
+                                                            <div class="stepInfo"
+                                                                *ngIf="isExcelValid && showFileValid && !validatingFile">
+                                                                <h3 class="">File validated!</h3>
+                                                                <p class="mb-0">Execel file is validated and ready to be
+                                                                    imported.</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="stepsCard"
+                                                            [ngClass]="{'stepInprocess': isSubmitting && showProgress , 'stepComplete': !isSubmitting && !showProgress && fileImportedSuccessfully}">
+                                                            <span class="stepCheck d-inline-block"></span>
+
+
+
+                                                            <div class="stepInfo"
+                                                                *ngIf="!isSubmitting && !showProgress && !errorWhileImporting && !fileImportedSuccessfully">
+                                                                <h3 class="">Click on "Start Import" to start importing.
+                                                                </h3>
+                                                                <p class="mb-0">Excel will start importing.</p>
+
+                                                            </div>
+                                                            <div class="stepInfo"
+                                                                *ngIf="!isSubmitting && !showProgress && errorWhileImporting && !fileImportedSuccessfully">
+                                                                <h3 class="">Click on "Upload File" to import file
+                                                                    again.</h3>
+                                                                <p class="mb-0 text-danger">Server Error: File failed to
+                                                                    upload on server.</p>
+                                                            </div>
+                                                            <div class="stepInfo"
+                                                                *ngIf="isSubmitting && showProgress && !fileImportedSuccessfully">
+                                                                <h3 class="">File is getiing imported.</h3>
+                                                                <p class="mb-0">File progress: .</p>
+                                                                <h6 *ngIf="firebaseCountStatus!='FAILED'"
+                                                                    class="text-danger">{{firebaseCountStatus}} </h6>
+                                                                <h6 *ngIf="firebaseCountStatus!='FAILED'"
+                                                                    class="text-danger">{{firebaseCount}}</h6>
+                                                            </div>
+                                                            <div class="stepInfo"
+                                                                *ngIf="fileImportedSuccessfully && !isSubmitting && !showProgress">
+                                                                <h3 class="">File is imported.</h3>
+                                                                <p class="mb-0">File progress: 100%.</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="stepsCard "
+                                                            [ngClass]="{'stepComplete': fileImportedSuccessfully && !isSubmitting && !showProgress}">
+                                                            <span class="stepCheck d-inline-block"></span>
+                                                            <div class="stepInfo" *ngIf="!showErrorExcel">
+                                                                <h3 class="">File imported successfully!</h3>
+                                                                <p class="mb-0">All the busiensses are successfully
+                                                                    imported.</p>
+                                                            </div>
+                                                            <div class="stepInfo" *ngIf="showErrorExcel">
+                                                                <h3 class="text-danger">File failed to import !</h3>
+                                                                <!-- <p class="mb-0">Some businesses failed to import.<span class="ms-1 pointer text-danger"(click)="downloadErrorExcel()">Click here to check.</span></p> -->
+                                                                <p class="mb-0">
+                                                                    Some businesses failed to import.
+                                                                    <a href="{{errorFileUrl}}" target="_blank"
+                                                                        class="ms-1 text-danger pointer">
+                                                                        Click here to check.
+                                                                    </a>
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div *ngIf="excelSuccessMessage && !showFileImputInModal" class="text-success mt-3">
+            {{ excelSuccessMessage }}
+        </div> -->
+                                                <input *ngIf="showFileImputInModal && !showSteps" class="d-none"
+                                                    id="excelUpload1" type="file" (change)="onFileChange($event)"
+                                                    accept=".xls,.xlsx" />
+                                                <div *ngIf="showFileImputInModal && !showSteps"
+                                                    class="excel-upload-main p-3 bg-light br-10 d-flex justify-content-center align-items-center">
+                                                    <label class="mb-0 w-100 h-100 text-center pointer"
+                                                        for="excelUpload1">
+                                                        <img src="assets/images/upload.png" alt="" class="img-70 mb-3">
+                                                        <p class="fw-500 mb-0 text-muted">Click to upload .xls or .xlsx
+                                                            file</p>
+                                                    </label>
+                                                </div>
+                                                <!-- Error message (conditionally shown) -->
+                                                <div *ngIf="excelErrorMessage" class="text-danger mt-3">
+                                                    {{ excelErrorMessage }} <span class="ms-1 pointer "
+                                                        *ngIf="excelErrorMessage && showClickHere"
+                                                        (click)="downloadErrorExcel()">Click here to check.</span>
+                                                </div>
+                                                <!-- Download error file button -->
+                                                <!-- <div *ngIf="errorExcelBlob" class="text-center mt-2">
+            <button class="btn btn-danger" (click)="downloadErrorExcel()">Download Error File</button>
+          </div> -->
+                                            </div>
+                                            <div class="modal-footer align-items-center pt-0 justify-content-between">
+                                                <a href="assets/sample-files/sampleFileForBusinessImport.xlsx" download
+                                                    class="m-0 fw-500 text-secondary">
+                                                    <span><i class="mdi mdi-download"></i></span>
+                                                    Download Sample File
+                                                </a>
+                                                <div class="d-flex justify-content-end align-items-center gap-2"
+                                                    *ngIf="isExcelValid && showFileValid && !validatingFile && !reuploadFile && showImportButton">
+                                                    <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> -->
+                                                    <button type="button" class="btn btn-secondary"
+                                                        [disabled]="isSubmitting" (click)="submitImportedFile()">Start
+                                                        Importing</button>
+                                                </div>
+                                                <div class="d-flex justify-content-end align-items-center gap-2"
+                                                    *ngIf=" reuploadFile">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        [disabled]="isSubmitting" (click)="resetImportModal()">Reupload
+                                                        File</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <!-- <button class="btn btn-primary" (click)="openImportModal(excelImport)">Open Import Modal</button> -->
+
+                            <!-- <input *ngIf="showFileImput" type="file" (change)="onFileChange($event)" accept=".xls,.xlsx" /> -->
+                            
+                            <button type="button" class="btn btn-outline-primary" *ngIf="canWrite()"
+                                (click)="openImportModal(excelImport)">
+                                <!-- [disabled]="!invalidRows?.length" -->
+                                <i class="fs-12 mdi mdi-download"></i> Import
+                            </button>
+                            <!-- <button type="button" class="btn btn-outline-primary"  [disabled]="isExporting"  (click)="exportTemplate()" >
+                                    <i class="fs-12 mdi mdi-upload"></i> {{ isExporting ? 'Exporting...' : 'Export' }} </button> -->
+
+                            <!-- Export Button -->
+                            <button type="button" class="btn btn-outline-primary" [disabled]="sendingOtp"
+                                *ngIf="canWrite()" (click)="onExportClick()" data-bs-toggle="modal"
+                                data-bs-target="#otpModal">
+                                <i class="fs-12 mdi mdi-upload"></i>
+                                {{ sendingOtp ? 'Sending OTP...' : 'Export' }}
+                            </button>
+
+
+                            <button type="button" class="btn btn-outline-primary" (click)="filterOpen()">
+                                <i class="fs-12 mdi mdi-filter"></i> Filter
+                            </button>
+                            <a [routerLink]="canWrite() ? Routes.ADD_BUSINESS : null" class="btn btn-secondary" *ngIf="canWrite()">
+                                <i class="fs-12 mdi mdi-plus"></i> Add Business
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NOTE: If you remove this code , clear ts method as well. -->
+
+                <!-- Selected Filter -->
+                <!-- <div class="appliedfilter mb-2">
+                        <div class="appliedfilterinner d-flex justify-content-start align-items-center gap-3" *ngIf="selectedCategory || selectedSubCategory">
+                            <div class="appliedfilterscroll scroll-bar-none d-flex justify-content-start align-items-center gap-2" >
+                                <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngIf="selectedCategory">
+                                    <span class="text-muted">Category :</span> <span class="fw-700">{{selectedCategory}}</span>
+                                    <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close" (click)="clearCatgeory()"></i>
+                                    </span>
+                                </span>
+                                <span class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngIf="selectedSubCategory">
+                                    <span class="text-muted">SubCategory :</span> <span class="fw-700">{{selectedSubCategory}}</span>
+                                    <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close" (click)="clearSubCategory()"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <button class="appliedClearall b-radius-12 border-0 btn fw-600 p-0 py-0 text-danger shadow-none"  
+                            (click)="clearAllFilter()">Clear all</button>
+                        </div>
+                    </div> -->
+                <!-- Selected Filter -->
+                <!-- Selected Multi Filter -->
+
+                <div class="appliedfilter mb-2" *ngIf="!showSuggestedBusiness && !showListYourBusiness">
+                    <div class="appliedfilterinner d-flex justify-content-start align-items-center gap-3"
+                        *ngIf="dummyListOfSelcetedCategoryNames.length>0 || dummyListOfSelcetedSubCategoryNames.length>0
+                             || dummyListOfSelcetedStatus.length>0 ||  dummyListOfSelectedState.length>0 || dummyListOfSelectedCity.length>0 || dummySelectedSort">
+                        <div
+                            class="appliedfilterscroll scroll-bar-none d-flex justify-content-start align-items-center gap-2">
+                            <span
+                                class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngFor="let item of dummyListOfSelcetedCategoryNames">
+                                <span class="text-muted">Category :</span> <span class="fw-700">{{item}}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"
+                                        (click)="clearCategoryFromList(item)"></i>
+                                </span>
+                            </span>
+                            <span
+                                class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngFor="let item of dummyListOfSelcetedSubCategoryNames">
+                                <span class="text-muted">SubCategory :</span> <span class="fw-700">{{item}}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"
+                                        (click)="clearSubCategoryFromList(item)"></i>
+                                </span>
+                            </span>
+                            <span
+                                class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngFor="let item of dummyListOfSelcetedStatus">
+                                <span class="text-muted">Status :</span> <span class="fw-700">{{item}}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"
+                                        (click)="clearStatusFromList(item)"></i>
+                                </span>
+                            </span>
+                            <span
+                                class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngFor="let item of dummyListOfSelectedState">
+                                <span class="text-muted">State :</span> <span class="fw-700">{{item.name}}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"
+                                        (click)="clearStateFromList(item.name)"></i>
+                                </span>
+                            </span>
+                            <span
+                                class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2"
+                                *ngFor="let item of dummyListOfSelectedCity">
+                                <span class="text-muted">City :</span> <span class="fw-700">{{item.name}}</span>
+                                <span class="fs-11 ms-2 pointer text-danger"><i class="fs-14 lh-sm mdi mdi-close"
+                                        (click)="clearCityFromList(item.name)"></i>
+                                </span>
+                            </span>
+
+                            <span *ngIf="dummySelectedSort"
+                                class="align-items-center appliedLabel bg-white br-8 d-flex fs-12 fw-500 gap-1 justify-content-start position-relative px-3 py-2">
+                                <span class="text-muted">Sort :</span>
+                                <span class="fw-700">{{ dummySelectedSort === 'TOP' ? 'Top Rated' : 'Low Rated'
+                                    }}</span>
+                                <span class="fs-11 ms-2 pointer text-danger">
+                                    <i class="fs-14 lh-sm mdi mdi-close" (click)="clearSort()"></i>
+                                </span>
+                            </span>
+                        </div>
+                        <button class="appliedClearall b-radius-12 border-0 btn fw-600 p-0 py-0 text-danger shadow-none"
+                            (click)="clearAllMultiFilter(false)">Clear all</button>
+                    </div>
+                </div>
+                <!-- Selected Multi Filter -->
+                <!-- loader  -->
+                <!-- <div *ngIf="loading" class="d-flex justify-content-center align-items-center flex-column my-3" style="min-height: 200px;">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <div class="mt-2">Loading businesses...</div>
+                      </div> -->
+                <div class="p-3 bg-white" *ngIf="loading">
+                    <div>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr class="table-light">
+                                    <th scope="col" class="text-center" style="width: 3%;"><ngx-shimmer-loading
+                                            [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                    </th>
+                                    <th scope="col" style="width: 15%;"><ngx-shimmer-loading [shape]="'rect'"
+                                            [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col" style="width: 37%;"><ngx-shimmer-loading [shape]="'rect'"
+                                            [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></th>
+                                    <th scope="col" class="text-center" style="width: 10%;"><ngx-shimmer-loading
+                                            [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                    </th>
+                                    <th scope="col" class="text-center" style="width: 10%;"><ngx-shimmer-loading
+                                            [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                    </th>
+                                    <th scope="col" class="text-center" style="width: 10%;"><ngx-shimmer-loading
+                                            [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                    </th>
+                                    <th scope="col" class="text-center" style="width: 5%;"><ngx-shimmer-loading
+                                            [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                    </th>
+                                    <th scope="col" class="text-center" style="width: 10%;"><ngx-shimmer-loading
+                                            [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of [].constructor(10); let i = index">
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+                <div class="p-3 bg-white" *ngIf="!loading && !error">
+                    <div *ngIf="getCurrentTableLength() == 0 "
+                        class=" text-center d-flex flex-column justify-content-center align-items-center"
+                        style="height: 400px;">
+                        <div class="img-100 mx-auto mb-2">
+                            <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                        </div>
+                        <h3 class="fs-20 mb-3">No business found! </h3>
+                        <!-- <a [routerLink]="['/add-business']" class="btn btn-secondary mt-3"> Register now </a> -->
+                    </div>
+
+
+                    <div class="table-responsive">
+                        <table class="table table-striped"
+                            *ngIf="!showListYourBusiness && !showSuggestedBusiness && businessListing.businessList.length>0">
+                            <thead>
+                                <tr class="table-light">
+                                    <th scope="col" class="text-center" style="width: 3%;">B.Id</th>
+                                    <th scope="col" class="text-center" style="width: 3%;">B.Code</th>
+                                    <th scope="col" style="width: 15%;">Buiness Name</th>
+                                    <th scope="col" style="width: 37%;">Address</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Category</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Avg. Rating</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Creation Date</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Updation Date</th>
+                                    <th scope="col" class="text-center" style="width: 5%;"  *ngIf="canWrite()" >Status</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody *ngIf="loading">
+                                <tr *ngFor="let business of businessListing.businessList; let i = index">
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr *ngFor="let business of businessListing.businessList; let i = index">
+                                    <td class="text-center">{{ (pageNumber - 1) * pageSize + i + 1 }}</td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.businessCode }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.name }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.address }}
+                                        </div>
+                                    </td>
+                                    <td class="text-center">{{ business.category }}</td>
+                                    <td class="text-center">{{ business.avgRating }}</td>
+                                    <!-- <td class="text-center">{{ business.owner }}</td> -->
+                                    <!-- <td *ngIf="business.registrationDate==='Not Available'">{{ business.registrationDate}}</td> -->
+                                    <!--business.registrationDate | date:'yyyy-MM-dd' -->
+                                    <!-- *ngIf="!(business.registrationDate==='Not Available')" -->
+                                    <td class="text-center">{{ business.creationDate }}</td>
+                                    <td class="text-center">{{business.updateDate}}</td>
+                                    <td  *ngIf="canWrite()" >
+                                        <div class="form-check form-switch text-center">
+                                            <input class="form-check-input" type="checkbox" role="switch"
+                                                [id]="'statusSwitch' + i" [checked]="business.status == '1' "
+                                                (change)="onStatusToggle(business.uuid,business.name,statusModal)"
+                                               />
+                                            <label class="form-check-label" [for]="'statusSwitch' + i"></label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button class="btn p-0 shadow-none lh-1 text-primary" type="button"
+                                                [routerLink]="['/business/profile', business.uuid]"><i
+                                                    class="mdi fs-16 lh-1 mdi-eye"></i></button>
+                                            <button class="btn p-0 shadow-none lh-1 text-secondary" type="button"
+                                                [routerLink]="['/add-business', business.uuid]"
+                                                *ngIf="canWrite()" ><i
+                                                    class="mdi fs-16 lh-1 mdi-pencil"></i></button>
+                                            <button class="btn p-0 shadow-none lh-1 text-danger" type="button"
+                                                (click)="onDelete(business.uuid,business.name,deleteModal)"
+                                                *ngIf="canWrite()" ><i
+                                                    class="mdi fs-16 lh-1 mdi-trash-can"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-striped"
+                            *ngIf="showSuggestedBusiness && suggestedBusinessListing.suggestedBusinesses.length>0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="text-center" style="width: 3%;">B.Id</th>
+                                    <th scope="col" style="width: 15%;">Buiness Name</th>
+                                    <th scope="col" style="width: 37%;">Address</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Category</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Sub Categroy</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Suggestion Count</th>
+                                    <!-- <th scope="col" class="text-center" style="width: 5%;">Status</th> -->
+                                    <th scope="col" class="text-center" style="width: 10%;" *ngIf="canWrite()">Action
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody *ngIf="loading">
+                                <tr
+                                    *ngFor="let business of suggestedBusinessListing.suggestedBusinesses; let i = index">
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                </tr>
+                            </tbody>
+
+                            <tbody>
+                                <tr
+                                    *ngFor="let business of suggestedBusinessListing.suggestedBusinesses; let i = index">
+                                    <td class="text-center">{{ (pageNumber - 1) * pageSize + i + 1 }}</td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.name }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.address }}
+                                        </div>
+                                    </td>
+                                    <td class="text-center">{{ business.categoryName }}</td>
+                                    <!-- <td class="text-center">{{ business.owner }}</td> -->
+                                    <!-- <td *ngIf="business.registrationDate==='Not Available'">{{ business.registrationDate}}</td> -->
+                                    <!--business.registrationDate | date:'yyyy-MM-dd' -->
+                                    <!-- *ngIf="!(business.registrationDate==='Not Available')" -->
+                                    <td class="text-center">{{ business.subCategoryName }}</td>
+                                    <td class="text-center">{{business.suggestionCount}}</td>
+                                    <!-- <td>
+                                            <div class="form-check form-switch text-center">
+                                                <input class="form-check-input" type="checkbox" role="switch" 
+                                                [id]="'statusSwitch' + i" [checked]="business.status == '1' " 
+                                                (change)="onStatusToggle(business.uuid,business.name,statusModal)"/>
+                                                <label class="form-check-label" [for]="'statusSwitch' + i"></label>
+                                            </div>                                            
+                                        </td> -->
+                                    <td *ngIf="canWrite()">
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button class="btn btn-sm shadow-none text-danger" type="button"
+                                                (click)="openDiscardModal(business, discardModal)">DISCARD</button>
+                                            <button class="btn btn-sm btn-soft-success" type="button"
+                                                (click)="goToAddBusiness(business)">ADD</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- <table class="table table-striped" *ngIf="showListYourBusiness && enquiryListing.length>0">  USE THIS AFTER SOLVING UNCOMMENT THIS-->
+                        <table class="table table-striped" *ngIf="showListYourBusiness && enquiryListing.length>0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="text-center" style="width: 3%;">B.Id</th>
+                                    <th scope="col" style="width: 15%;">Business Name</th>
+                                    <th scope="col" style="width: 37%;">Address</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Owner Name</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Phone No.</th>
+                                    <th scope="col" class="text-center" style="width: 10%;">Email</th>
+                                    <!-- <th scope="col" class="text-center" style="width: 5%;">Status</th> -->
+                                    <th scope="col" class="text-center" style="width: 10%;" *ngIf="canWrite()">Action
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody *ngIf="loading">
+                                <tr *ngFor="let business of enquiryListing; let i = index">
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'"
+                                            [height]="'25px'"></ngx-shimmer-loading></td>
+                                </tr>
+                            </tbody>
+
+                            <tbody>
+                                <tr *ngFor="let business of enquiryListing; let i = index">
+                                    <td class="text-center">{{ (pageNumber - 1) * pageSize + i + 1 }}</td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.businessName }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="line-clamp-1">
+                                            {{ business.address }}
+                                        </div>
+                                    </td>
+                                    <td class="text-center">{{ business.ownerName }}</td>
+                                    <!-- <td class="text-center">{{ business.owner }}</td> -->
+                                    <!-- <td *ngIf="business.registrationDate==='Not Available'">{{ business.registrationDate}}</td> -->
+                                    <!--business.registrationDate | date:'yyyy-MM-dd' -->
+                                    <!-- *ngIf="!(business.registrationDate==='Not Available')" -->
+                                    <td class="text-center">{{ business.phoneNumber }}</td>
+                                    <td class="text-center">{{business.email}}</td>
+                                    <!-- <td>
+                                            <div class="form-check form-switch text-center">
+                                                <input class="form-check-input" type="checkbox" role="switch" 
+                                                [id]="'statusSwitch' + i" [checked]="business.status == '1' " 
+                                                (change)="onStatusToggle(business.uuid,business.name,statusModal)"/>
+                                                <label class="form-check-label" [for]="'statusSwitch' + i"></label>
+                                            </div>                                            
+                                        </td> -->
+                                    <td *ngIf="canWrite()">
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button class="btn btn-sm shadow-none text-danger" type="button"
+                                                (click)="openDiscardModalForEnquiredBusiness(business, discardModal)">DISCARD</button>
+                                            <button class="btn btn-sm btn-soft-success" type="button"
+                                                (click)="goToAddBusinessFromEnquiry(business)">ADD</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row align-items-center mt-3" *ngIf="showPagination">
+                            <!-- Range Text: 2 columns -->
+                            <div class="col-2" *ngIf="!showListYourBusiness">
+                                <p class="fw-600">{{ getShowingRange() }}</p>
+                            </div>
+                            <div class="col-2" *ngIf="showListYourBusiness">
+                                <p class="fw-600">{{ getEnquiryShowingRange() }}</p>
+                            </div>
+
+                            <!-- Pagination Buttons: 10 columns, centered -->
+                            <div class="col-10 d-flex justify-content-end align-items-center mt-3"
+                                *ngIf="!showSuggestedBusiness && !showListYourBusiness">
+                                <ngb-pagination [collectionSize]="businessListing.total" [(page)]="pageNumber"
+                                    [pageSize]="pageSize" (pageChange)="onPageChange($event)" [boundaryLinks]="true"
+                                    [maxSize]="3" size="sm"></ngb-pagination>
+                            </div>
+                            <!-- Pagination Buttons: 10 columns, centered -->
+                            <div class="col-10 d-flex justify-content-end align-items-center mt-3"
+                                *ngIf="showSuggestedBusiness && !showListYourBusiness">
+                                <ngb-pagination [collectionSize]="suggestedBusinessListing.total"
+                                    [(page)]="suggestedBusinessListing.pageNumber"
+                                    [pageSize]="suggestedBusinessListing.pageSize" (pageChange)="onPageChange($event)"
+                                    [boundaryLinks]="true" [maxSize]="3" size="sm"></ngb-pagination>
+                            </div>
+                            <div class="col-10 d-flex justify-content-end align-items-center mt-3"
+                                *ngIf="!showSuggestedBusiness && showListYourBusiness">
+                                <ngb-pagination *ngIf="totalItems>enquiryPageSize" [collectionSize]="totalItems"
+                                    [(page)]="enquiryPageNumber" [pageSize]="enquiryPageSize"
+                                    (pageChange)="onListEnquiredPageChange($event)" [boundaryLinks]="true" [maxSize]="3"
+                                    size="sm"></ngb-pagination>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Fiter Card -->
+                <!-- <div class="filterMain" *ngIf="filterFlag"> -->
+                <div class="filterMain" *ngIf="filterFlag" [ngClass]="{'filterOpen':filterFlag}">
+                    <div class="filterinner bg-white">
+                        <form novalidate="" class="w-100">
+                            <div class="card-header d-flex justify-content-between align-items-center p-3">
+                                <h3 class="mb-0 fs-16">Filter</h3>
+                                <span class="fs-16 lh-sm pointer" (click)="filterClose()"><i
+                                        class="mdi mdi-close"></i></span>
+                            </div>
+                            <div class="filterBody p-3">
+                                <div class="filterOptionsList scroll-bar-none">
+
+                                     <!-- Sort By Dropdown  -->
+                                     <div class="form-group mb-3">
+                                        <label>Sort By Rating</label>
+                                        <nz-select [(ngModel)]="selectedSort" nzPlaceHolder="Select sort order"
+                                            name="sortBy">
+                                            <nz-option [nzValue]="'TOP'" nzLabel="Highest Rating"></nz-option>
+                                            <nz-option [nzValue]="'LOW'" nzLabel="Lowest Rating"></nz-option>
+                                        </nz-select>
+                                    </div>
+
+                                    <div class="form-group mb-3">
+                                        <label>Select Categroy</label>
+                                        <nz-select [nzMaxTagCount]="3" [nzMaxTagPlaceholder]="tagPlaceHolder"
+                                            nzMode="multiple" nzPlaceHolder="Please select"
+                                            [(ngModel)]="listOfSelectedCategoryNames" name="catgeory">
+                                            <nz-option *ngFor="let item of listOfCategoryNames" [nzLabel]="item"
+                                                [nzValue]="item"></nz-option>
+                                        </nz-select>
+                                        <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more
+                                            selected</ng-template>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label>Select Sub Category</label>
+                                        <nz-select [nzMaxTagCount]="3" nzMode="multiple" nzPlaceHolder="Please select"
+                                            [(ngModel)]="listOfSelectedSubCategoryNames" name="sub-catgeory">
+                                            <nz-option *ngFor="let item of listOfSubCategoryNames" [nzLabel]="item"
+                                                [nzValue]="item"></nz-option>
+                                        </nz-select>
+                                        <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more
+                                            selected</ng-template>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label>Status</label>
+                                        <nz-select [nzMaxTagCount]="3" nzMode="multiple" nzPlaceHolder="Please select"
+                                            [(ngModel)]="listOfSelectedStatus" name="status">
+                                            <nz-option *ngFor="let item of listOfStatus" [nzLabel]="item"
+                                                [nzValue]="item"></nz-option>
+                                        </nz-select>
+                                        <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more
+                                            selected</ng-template>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label>Select State</label>
+                                        <nz-select [nzMaxTagCount]="3" nzMode="multiple" nzPlaceHolder="Please select"
+                                            [(ngModel)]="listOfSelectedState" name="state"
+                                            (ngModelChange)="onStateChange($event)">
+                                            <nz-option *ngFor="let item of listOfState" [nzLabel]="item.name"
+                                                [nzValue]="item"></nz-option>
+                                        </nz-select>
+                                        <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more
+                                            selected</ng-template>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label>Select City</label>
+                                        <nz-select [nzMaxTagCount]="3" nzMode="multiple"
+                                            [nzPlaceHolder]="listOfCity.length === 0 ? 'Please select state first.' : 'Select city'"
+                                            [(ngModel)]="listOfSelectedCity" name="city">
+                                            <nz-option *ngFor="let item of listOfCity"
+                                                [nzLabel]="item.name + ' - ' + item.state" [nzValue]="item"></nz-option>
+                                        </nz-select>
+                                        <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more
+                                            selected</ng-template>
+                                    </div>
+
+                                   
+
+
+
+
+
+                                </div>
+                            </div>
+                            <div
+                                class="filterFooter p-3 d-flex justify-content-between gap-2 align-items-center border-top">
+                                <button type="button" class="btn fw-medium px-0 shadow-none text-danger"
+                                    (click)="clearAllMultiFilter(true)">Clear All</button>
+                                <div class="d-flex justify-content-end gap-2 align-items-center">
+                                    <button type="button" class="btn btn-outline-dark"
+                                        (click)="filterClose()">Cancel</button>
+                                    <button type="button" class="btn btn-secondary"
+                                        (click)="onApplyFilter()">Apply</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- Fiter Card -->
+
+
+
+            </div>
+            <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+    </div>
+    <!-- end main content-->
+</div>
+<!-- END layout-wrapper -->
+
+
+
+<!--start back-to-top-->
+<button onclick="topFunction()" class="btn btn-danger btn-icon px-0" id="back-to-top">
+    <i class="ri-arrow-up-line"></i>
+</button>
+<!--end back-to-top-->
+
+<!-- Delete Confirmation Modal -->
+<ng-template #deleteModal let-modal>
+    <!-- <div class="modal-header">
+      <h4 class="modal-title">Confirm Deletion</h4>
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+    </div> -->
+    <!-- <div class="modal-body">
+      Are you sure you want to delete the business "<strong>{{ selectedBusiness?.name }}</strong>"?
+    </div> -->
+
+    <div class="modal-body text-center">
+        <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+        <h4 class="fs-17 mb-0 mb-2">Are you sure, you want to delete business: <strong>{{ selectedBusiness?.name
+                }}</strong> ? </h4>
+    </div>
+    <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-light" (click)="modal.dismiss()">Cancel</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDelete(modal)">Delete</button>
+    </div>
+
+</ng-template>
+
+<!-- Status Toggle Confirmation Modal -->
+<ng-template #statusModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Confirm Status Change</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="cancelStatusToggle(modal)"></button>
+    </div>
+    <div class="modal-body">
+        Are you sure you want to update the status of "<strong>{{ selectedBusiness?.name }}</strong>"?
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cancelStatusToggle(modal)">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="confirmStatusToggle(modal)">Yes, Update</button>
+    </div>
+</ng-template>
+
+<!-- Discard suggested business -->
+<ng-template #discardModal let-modal>
+    <div class="modal-body text-center">
+        <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+        <h4 class="fs-17 mb-0 mb-2">
+            Are you sure you want to discard the business:
+            <strong>{{ selectedSuggestedBusiness?.name }}</strong>?
+        </h4>
+    </div>
+    <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-light" (click)="modal.dismiss()">Cancel</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDiscard(modal)">Discard</button>
+    </div>
+</ng-template>
+
+
+<!-- Modal HTML -->
+<div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true"
+    data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog  modal-dialog-centered" style="max-width: 600px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ modalStep === 1 ? 'OTP Verification' : 'Export Filters' }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                    (click)="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Step 1: OTP -->
+                <div class="mx-auto my-3 text-center" style="width: 70%;" *ngIf="modalStep === 1">
+                    <label class="form-label mb-2">Enter OTP sent to your email</label>
+                    <div *ngIf="sendingOtp" class="text-info fw-bold mb-2">Sending OTP...</div>
+                    <div class="otp-fields-inputs d-flex align-items-center justify-content-center gap-2">
+                        <input *ngFor="let i of [0, 1, 2, 3, 4, 5]; let idx = index" #otpInput type="tel" maxlength="1"
+                            inputmode="numeric" pattern="[0-9]*" class="form-control otp-input text-center"
+                            [ngModel]="otpArray[idx]" (ngModelChange)="onOtpChange($event, idx)"
+                            (keydown)="onOtpKeydown($event, idx)" (paste)="onOtpPaste($event)" [attr.data-idx]="idx"
+                            autocomplete="one-time-code" />
+                    </div>
+
+                    <div *ngIf="otpError" class="text-danger mt-2">{{ otpError }}</div>
+
+                    <div class="text-center mt-2 text-muted" *ngIf="!showResend && !sendingOtp">
+                        Time left: <span class="text-danger">{{ timer }}s</span>
+                    </div>
+
+                    <div class="text-center mt-2" *ngIf="showResend && !sendingOtp">
+                        <!-- <button class="btn btn-link text-primary p-0" (click)="resendOtp()">Resend OTP</button> -->
+                        <button class="btn btn-primary mt-3" (click)="resendOtp()" [disabled]="sendingOtp">
+                            {{ sendingOtp ? 'Sending...' : 'Resend OTP' }}
+                        </button>
+                    </div>
+                    <div class="text-center mt-3" *ngIf="!sendingOtp && !showResend">
+                        <button class="btn btn-primary" (click)="verifyOtp()"
+                            [disabled]="isVerifying || sendingOtp || otpArray.join('').length !== 6">
+                            {{ isVerifying ? 'Verifying...' : 'Verify OTP' }}
+                        </button>
+                    </div>
+
+                    <!-- <button class="btn btn-primary mt-3" (click)="verifyOtp()" [disabled]="isVerifying">
+                        {{ isVerifying ? 'Verifying...' : 'Verify OTP' }}
+                    </button> -->
+                </div>
+
+
+                <!-- Step 2: Export Filters  (ngSubmit)="submitExportFilters()" -->
+                <form *ngIf="modalStep === 2" (ngSubmit)="submitExportFilters()">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="mb-3">
+                                <!-- <label>Date Range</label> -->
+                                <nz-range-picker class="w-100" [(ngModel)]="filters.dateRange" name="dateRange"
+                                    [nzRanges]="ranges" [nzShowTime]="false"> </nz-range-picker>
+                            </div>
+                        </div>
+                        <div class="mb-3 col-lg-6 col-md-12">
+                            <label>Select Categories</label>
+                            <nz-select [(ngModel)]="filters.category" name="category" [nzMode]="'multiple'"
+                                [nzPlaceHolder]="'Select categories'" [nzMaxTagCount]="1"
+                                (ngModelChange)="onChangingCategory($event)">
+                                <nz-option *ngFor="let cat of categories" [nzValue]="cat.id"
+                                    [nzLabel]="cat.name"></nz-option>
+                            </nz-select>
+                        </div>
+                        <div class="mb-3 col-lg-6 col-md-12">
+                            <label>Select Sub Categories</label>
+                            <nz-select [(ngModel)]="filters.subcategory" name="subcategory" [nzMode]="'multiple'"
+                                [nzPlaceHolder]="subCategories?.length ? 'Select subcategories' : 'Please select category first'"
+                                [nzMaxTagCount]="1">
+                                <nz-option *ngFor="let sub of subCategories" [nzValue]="sub.id"
+                                    [nzLabel]="getSubcategoryLabel(sub)"></nz-option>
+                            </nz-select>
+                        </div>
+                        <div class="mb-3 col-lg-6 col-md-12">
+                            <label>Select States</label>
+                            <nz-select nzMode="multiple" [(ngModel)]="filters.stateList" name="stateList"
+                                [nzMaxTagCount]="1" nzPlaceHolder="Select states"
+                                (ngModelChange)="onChangingState($event)">
+                                <nz-option *ngFor="let s of listOfState" [nzLabel]="s.name"
+                                    [nzValue]="s.name"></nz-option>
+                            </nz-select>
+                        </div>
+                        <div class="mb-3 col-lg-6 col-md-12">
+                            <label>Select City</label>
+                            <nz-select [nzMaxTagCount]="1" nzMode="multiple"
+                                [nzPlaceHolder]="listOfCity.length === 0 ? 'Please select state first.' : 'Select city'"
+                                [(ngModel)]="listOfSelectedCity" name="city">
+                                <nz-option *ngFor="let item of listOfCity" [nzLabel]="item.name + ' - ' + item.state"
+                                    [nzValue]="item"></nz-option>
+                            </nz-select>
+                        </div>
+                        <!-- (keypress)="allowOnlyNumbers($event)" -->
+                        <div class="mb-3 col-lg-12 col-md-12">
+                            <label>Enter Pincode</label>
+                            <input type="text" class="form-control" placeholder="Enter pincode and press Enter"
+                                [(ngModel)]="pincodeInput" name="pincodeInput"
+                                (keydown.enter)="addPincode(); $event.preventDefault();" (input)="validatePincode()"
+                                maxlength="6" />
+
+                            <div class="mt-2" *ngIf="filters.pincodeList.length > 0">
+                                <span
+                                    class="badge badge-soft-primary d-inline-block fs-12 fw-medium lh-sm pointer text-start text-wrap me-1 mb-1"
+                                    *ngFor="let pincode of filters.pincodeList; let i = index">
+                                    {{ pincode }}
+                                    <i class="mdi mdi-close ms-1" (click)="removePincode(i)"
+                                        style="cursor: pointer;"></i>
+                                </span>
+                            </div>
+                            <div *ngIf="exportErrorMessage" class="text-danger text-center mt-2">
+                                {{ exportErrorMessage }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="text-end">
+                        <button type="button" class="btn btn-success" (click)="submitExportFilters()" [disabled]="isExporting">{{ isExporting ? 'Exporting…' : 'Export' }}</button>
+                    </div> -->
+                    <div class="text-end">
+                        <button type="button" class="btn btn-success" (click)="submitExportFilters()"><ng-container
+                                *ngIf="!isExporting; else loading">
+                                Export
+                            </ng-container>
+                            <ng-template #loading>
+                                <span class="spinner-border spinner-border-sm me-2" role="status"
+                                    aria-hidden="true"></span>
+                                Exporting...
+                            </ng-template></button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

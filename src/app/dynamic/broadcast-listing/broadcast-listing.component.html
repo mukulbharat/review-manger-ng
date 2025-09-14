@@ -1,0 +1,289 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+  <div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <!-- <div class="row mb-2">
+                <div class="col-xl-4 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Total Campaign</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                        500
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-secondary fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Active Campaign</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                        350
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Paused Campaign</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                        150
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-danger fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            
+            <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2" *ngIf="!showbroadFlag">
+                <div class="col-lg-4">
+                    <!-- <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">Total Businesses</h3> -->
+                    <form class="app-search p-0">
+                        <div class="position-relative ">
+                            <input type="text" class="form-control bg-white" placeholder="Search..." autocomplete="off" id="search-options" value="">
+                            <span class="mdi mdi-magnify search-widget-icon"></span>
+                            <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close" id="search-close-options"></span>
+                        </div>
+                        
+                    </form>
+                </div>
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-end align-items-center gap-2">
+                        
+                        <button type="button" class="btn btn-outline-secondary">
+                            <i class="fs-12 mdi mdi-download"></i> Export
+                        </button>
+                        <button type="button" class="btn btn-secondary" [routerLink]="Routes.BROADCAST_CREATE">
+                            <i class="fs-12 mdi mdi-plus"></i> Create Broadcast
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Broadcast Listing  -->
+            <div class="p-3 bg-white mb-3" *ngIf="!showbroadFlag">
+                <div class="table-responsive">
+                    <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                            <thead class="text-muted table-light">
+                                <tr >
+                                    <th style="width:5%">S.no.</th>
+                                    <th style="width:15%">Created date</th>
+                                    <th style="width:15%">Broadcast name</th>
+                                    <th style="width:20%" class="text-center">Start &amp; End date</th>
+                                    <th style="width:10%" class="text-center">Nature</th>
+                                    <th style="width:10%" class="text-center">Action</th>
+                                </tr>
+                                
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th >1</th>
+                                    <td>
+                                        <p class="mb-0">
+                                            <span class="badge fw-normal fs-14 text-dark">01/05/2025</span>
+                                            <span class="badge fw-normal fs-14 text-muted px-0">|</span>
+                                            <span class="badge fw-normal fs-14 text-dark">12:00 PM</span>
+                                        </p>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">10% Off on appliances</p>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2 align-items-center">
+                                            <span class="badge fw-normal fs-14 text-dark px-0">03/05/2025</span>
+                                            <span class="badge fw-normal fs-14 text-dark px-0">-</span>
+                                            <span class="badge fw-normal fs-14 text-dark px-0">10/05/2025</span>
+                                        </div>
+                                    </td>
+                                   
+                                    <td>
+                                        <p class="mb-0 text-center">One Time</p>
+                                    </td>
+                                 
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn p-0 shadow-none text-primary" (click)="showbroadtime()"><i class="fs-14 lh-1 mdi mdi-eye"></i></button>
+                                            <button type="button" class="btn p-0 shadow-none text-primary"><i class="fs-14 lh-1 mdi mdi-pencil"></i></button>
+                                            <button type="button" class="btn p-0 shadow-none text-danger" data-bs-toggle="modal" data-bs-target="#deletebroad"><i class="fs-14 lh-1 mdi mdi-trash-can"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table><!-- end table -->
+                </div>
+            </div>
+            <!-- Broadcast Listing  -->
+
+
+
+            <!-- Broadcast Listing Timing wise  -->
+            <div *ngIf="showbroadFlag">
+                <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2">
+                    <div class="col-lg-4">
+                        <h3 class="fs-18 fw-semibold mb-0 text-dark pageTitle">
+                            <span class="pointer" (click)="showbroadtime()">
+                                <i class="mdi mdi-chevron-left"></i>
+                            </span>
+                            Broadcast Timing
+                        </h3>
+                    </div>
+                    <div class="col-lg-8">
+                    </div>
+                </div>
+                <div class="p-3 bg-white mb-3">
+                    <div class="table-responsive">
+                        <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                            <thead class="text-muted table-light">
+                                <tr >
+                                    <th style="width:5%">S.no.</th>
+                                    <th style="width:15%">Broadcast name</th>
+                                    <th style="width:10%" class="text-center">Timing</th>
+                                    <th style="width:10%" class="text-center">Action</th>
+                                </tr>
+                                
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th >1</th>
+                                    <td>
+                                        <p class="mb-0">10% Off on appliances</p>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2 align-items-center">
+                                            <span class="badge fw-normal fs-14 text-dark px-0">2:30 PM</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn p-0 shadow-none text-primary" (click)="showbroadlogstime()"><i class="fs-14 lh-1 mdi mdi-eye"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th >2</th>
+                                    <td>
+                                        <p class="mb-0">20% Off on appliances</p>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2 align-items-center">
+                                            <span class="badge fw-normal fs-14 text-dark px-0">3:30 PM</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn p-0 shadow-none text-primary" (click)="showbroadlogstime()"><i class="fs-14 lh-1 mdi mdi-eye"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table><!-- end table -->
+                    </div>
+                </div>
+            </div>
+            <!-- Broadcast Listing Timing wise  -->
+
+            <!-- Broadcast Logs -->
+            <div>
+                <div class="align-items-center border-bottom row justify-content-between mb-2 pb-2">
+                    <div class="col-lg-4">
+                        <h3 class="fs-18 fw-semibold mb-0 text-dark pageTitle">
+                            <span class="pointer" (click)="showbroadlogstime()">
+                                <i class="mdi mdi-chevron-left"></i>
+                            </span>
+                            Broadcast Logs
+                        </h3>
+                    </div>
+                    <div class="col-lg-8">
+                    </div>
+                </div>
+                <div class="p-3 bg-white mb-3">
+                    <div class="table-responsive">
+                        <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                            <thead>
+                                <tr class="text-muted table-light">
+                                    <th>#</th>
+                                    <th>Created Date</th>
+                                    <th>Type</th>
+                                    <th>Time</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><p class="mb-0">31/08/2023 12:57 PM</p></td>
+                                    <td>PUSH</td>
+                                    <td><p class="mb-0">7:27</p></td>
+                                    <td><p class="mb-0">yogeshkrenai.com</p></td>
+                                    <td><p class="mb-0">9549901868</p></td>
+                                    <td><!----></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                    </div>
+                </div>
+            </div>
+            <!-- Broadcast Logs -->
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Deletemodal -->
+<button type="button" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#deletebroad">Standard Modal</button>
+<div id="deletebroad" class="modal fade" tabindex="-1" aria-labelledby="deletebroadLabel" aria-modal="false" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title" id="deletebroadLabel">Modal Heading</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button>
+            </div> -->
+            <div class="modal-body text-center">
+                <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+                <h4 class="fs-17 mb-0 mb-2">Are you sure, you want to delete this broadcast ? </h4>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger ">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>

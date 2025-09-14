@@ -1,0 +1,12 @@
+.payment-summary-box .card-header h3, .plan-business-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+}
+.selected-plan-info h3 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 3px;
+}
+.payment-list-info{
+    margin-bottom:0.5rem ;
+}

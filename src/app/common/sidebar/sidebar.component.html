@@ -1,0 +1,157 @@
+<div class="app-menu navbar-menu">
+    <!-- LOGO -->
+    <div class="navbar-brand-box">
+        <!-- Dark Logo-->
+        <a [routerLink]="Routes.DASHBOARD" class="logo logo-dark">
+            <span class="logo-sm">
+                <img src="assets/images/logo.jpg" alt="" height="22">
+            </span>
+            <span class="logo-lg">
+                <img src="assets/images/logo.jpg" alt="" height="45">
+            </span>
+        </a>
+        <!-- Light Logo-->
+        <a [routerLink]="Routes.DASHBOARD" class="logo logo-light">
+            <span class="logo-sm">
+                <img src="assets/images/logo.jpg" alt="" height="22">
+            </span>
+            <span class="logo-lg">
+                <img src="assets/images/logo.jpg" alt="" height="45">
+            </span>
+        </a>
+        <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover" id="vertical-hover">
+            <i class="ri-record-circle-line"></i>
+        </button>
+    </div>
+
+    <div id="scrollbar">
+        <div class="container-fluid">
+
+            <div id="two-column-menu">
+            </div>
+            <ul class="navbar-nav" id="navbar-nav">
+                <!-- <li class="menu-title"><span data-key="t-menu">Menu</span></li> -->
+                <li class="nav-item">
+                    <ng-container *ngIf="!isBusiness && (canDashboard)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.DASHBOARD" routerLinkActive="active">
+                        <i class="mdi mdi-speedometer">  </i>
+                        <span data-key="t-dashboards"> Dashboards</span>
+                    </a>
+                    </ng-container>
+                    <ng-container *ngIf="isBusiness">
+                        <a class="nav-link menu-link" [routerLink]="Routes.BUSINESS_DASHBOARD" routerLinkActive="active">
+                            <i class="mdi mdi-speedometer"></i>
+                            <span data-key="t-dashboards">Dashboards</span>
+                        </a>
+                        </ng-container>
+                </li> <!-- end Dashboard Menu -->
+                <li class="nav-item" *ngIf="!isBusiness && (canBusinessListing || canAddCategory || canAddAmenities)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.BUSINESS_LISTING" routerLinkActive="active" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="businessCategory">
+                        <i class="mdi mdi-google-my-business"></i>
+                        <span data-key="t-dashboards">Business</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="businessCategory">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item" *ngIf="canBusinessListing">
+                                <a [routerLink]="Routes.BUSINESS_LISTING" class="nav-link" routerLinkActive="active"> All Business </a>
+                            </li>
+                            <li class="nav-item" *ngIf="canAddCategory">
+                                <a [routerLink]="Routes.ADD_CATEGORY" class="nav-link" routerLinkActive="active">Category </a>
+                            </li>
+                            <li class="nav-item" *ngIf="canAddAmenities">
+                                <a [routerLink]="Routes.ADD_AMENITIES" class="nav-link" routerLinkActive="active">Amenities</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item" *ngIf="isBusiness">
+                    <a class="nav-link menu-link" [routerLink]="Routes.BUSINESS_PROFILE" routerLinkActive="active" role="button" aria-expanded="false" aria-controls="businessCategory">
+                        <i class="mdi mdi-google-my-business"></i>
+                        <span data-key="t-dashboards">Business</span>
+                    </a>
+                    <!-- <div class="collapse menu-dropdown" id="businessCategory">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a [routerLink]="Routes.BUSINESS_PROFILE" class="nav-link" routerLinkActive="active"> Business Profile </a>
+                            </li>
+                        </ul>
+                    </div> -->
+                </li>
+                <li class="nav-item" *ngIf="!isBusiness && (canCampaignAnalytics || canCampaignListing)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.CAMPAIGN" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="campaing">
+                        <i class="mdi mdi-google-analytics"></i>
+                        <span data-key="t-dashboards">Campaigns</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="campaing">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item" *ngIf="canCampaignAnalytics">
+                                <a [routerLink]="Routes.CAMPAIGN" class="nav-link" routerLinkActive="active"> Analytics </a>
+                            </li>
+                            <li class="nav-item" *ngIf="canCampaignListing">
+                                <a [routerLink]="Routes.BUSINESS_CAMPAIGN" class="nav-link" routerLinkActive="active">Campaigns </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item" *ngIf="isBusiness">
+                    <a class="nav-link menu-link" [routerLink]="Routes.BUSINESS_CAMPAIGN" role="button" aria-expanded="false" aria-controls="campaing">
+                        <i class="mdi mdi-google-analytics"></i>
+                        <span data-key="t-dashboards">Campaigns</span>
+                    </a>
+                    <!-- <div class="collapse menu-dropdown" id="campaing">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a [routerLink]="Routes.BUSINESS_CAMPAIGN_DASHBOARD" class="nav-link" routerLinkActive="active"> Dashboard </a>
+                            </li>
+                            <li class="nav-item">
+                                <a [routerLink]="Routes.BUSINESS_CAMPAIGN" class="nav-link" routerLinkActive="active">Campaigns </a>
+                            </li>
+                        </ul>
+                    </div> -->
+                </li>
+                <li class="nav-item" *ngIf="!isBusiness && (canUser)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.ALL_USERS_LISTING" routerLinkActive="active" *ngIf="canUser">
+                        <i class="mdi mdi-account"></i>
+                        <span data-key="t-dashboards">User</span>
+                    </a>
+                </li>
+                 <li class="nav-item" *ngIf="!isBusiness && (canReviews)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.ALL_REVIEWS" routerLinkActive="active" *ngIf="canReviews">
+                        <i class="mdi mdi-star"></i>
+                        <span data-key="t-dashboards">Reviews</span>
+                    </a>
+                </li>
+                 <li class="nav-item" *ngIf="isBusiness">
+                    <a class="nav-link menu-link" [routerLink]="Routes.BUSINESS_REVIEW_LISTING" routerLinkActive="active">
+                        <i class="mdi mdi-star"></i>
+                        <span data-key="t-dashboards">Reviews</span>
+                    </a>
+                </li>
+                 <li class="nav-item" *ngIf="isBusiness">
+                    <a class="nav-link menu-link" [routerLink]="Routes.COMPARE" routerLinkActive="active">
+                        <i class="mdi mdi-content-duplicate"></i>
+                        <span data-key="t-dashboards">Compare</span>
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="!isBusiness && (canReports)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.Reports" routerLinkActive="active" *ngIf="canReports">
+                        <i class="mdi mdi-file-document"></i>
+                        <span data-key="t-dashboards">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="!isBusiness && (canRewards)">
+                    <a class="nav-link menu-link" [routerLink]="Routes.REWARDS" routerLinkActive="active" *ngIf="canRewards">
+                        <i class="mdi mdi-file-document"></i>
+                        <span data-key="t-dashboards">Rewards</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Sidebar -->
+    </div>
+
+    <div class="sidebar-background"></div>
+</div>
+<!-- Left Sidebar End -->
+<!-- Vertical Overlay-->
+<div class="vertical-overlay"></div>

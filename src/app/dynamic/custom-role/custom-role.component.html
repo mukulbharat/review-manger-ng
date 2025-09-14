@@ -1,0 +1,73 @@
+
+<app-topbar></app-topbar>
+<div class="bg-white br-10 card-body">
+                    <div class="bg-light businessCard br-10 mb-3 p-3">
+                        <!-- (ngSubmit)="onSubmit(formRef)" -->
+                        <form #formRef="ngForm" (ngSubmit)="createRole(formRef)">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="mb-3">
+                                        <h3 class="fs-16 mb-1 text-dark">Create custom role</h3>
+                                        <p class="mb-0 text-muted fs-12">Make this role easily identifiable.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label for="roleName" class="form-label">Role Name</label>
+                                    <input type="text" class="form-control" id="roleName" placeholder="Enter Role Name" 
+                                    name="name" [(ngModel)] = "roleData.name" required maxlength="100" #nameRef="ngModel"/>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label for="roledescription" class="form-label">Description</label>
+                                    <textarea class="form-control" id="roledescription" rows="3" placeholder="Describe Role"
+                                    name="description"  [(ngModel)]="roleData.description" maxlength="1000"></textarea>
+                                </div>
+                                <div class="col-md-12 mb-3 mt-3">
+                                    <div class="mb-2">
+                                        <h3 class="fs-16 mb-1 text-dark">Permissions</h3>
+                                        <p class="mb-0 text-muted fs-12">Select the areas of the platform this role can view or edit.</p>
+                                    </div>
+                                    <div id="accordionFlushExample" class="accordion accordion-flush ng-star-inserted">
+                                        <div class="accordion-item" *ngFor="let module of roleData.modules; let i = index">
+                                            <!--  href="#collapse0"  aria-controls="collapse0" -->
+                                            <h2 id="flush-headingOne" class="accordion-header">
+                                                <button type="button" data-bs-toggle="collapse" class="accordion-button collapsed" 
+                                                [attr.data-bs-target]="'#collapse-' + i" [attr.aria-controls]="'collapse-' + i"
+                                                aria-expanded="false">{{module.name}}</button>
+                                            </h2>
+                                            <!-- id="collapse0"  -->
+                                            <div [id]="'collapse-' + i" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample" class="accordion-collapse ng-star-inserted collapse">
+                                                <div class="accordion-body" *ngFor="let subModule of module.submodules; let j = index">
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <div class="iyxoZR"><span class="epkbnY" style="font-size: 12px;">{{subModule.name}}</span></div>
+                                                        <div class="d-flex align-items-center" style="gap: 30px;">
+                                                            <div class="form-check">
+                                                                <input type="checkbox" class="form-check-input" 
+                                                                [id]="'view-' + i + '-' + j"
+                                                                [(ngModel)]="subModule.canRead"
+                                                                [name]="'view-' + i + '-' + j"/>
+                                                                <label class="form-check-label d-flex align-items-center gap-2" [for]="'view-' + i + '-' + j"> View </label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <!-- name="manageSubModule00" id="manageSubModule00"  -->
+                                                                <!-- for="manageSubModule00" -->
+                                                                <input type="checkbox" class="form-check-input" 
+                                                                [id]="'manage-' + i + '-' + j" [(ngModel)]="subModule.canWrite" [name]="'manage-' + i + '-' + j"/>
+                                                                <label class="form-check-label d-flex align-items-center gap-2"  [for]="'manage-' + i + '-' + j"> Manage </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="d-flex justify-content-end align-items-center">
+                                        <button type="submit" class="btn btn-secondary">Create role</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                  </div>
+

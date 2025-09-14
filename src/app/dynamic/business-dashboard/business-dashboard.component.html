@@ -1,0 +1,1299 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+  <div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="alert alert-danger align-items-center br-8 d-flex justify-content-between" role="alert" *ngIf="!profileCompleted">
+                <span class="fs-15 fw-600">
+                    Please complete your profile
+                </span>
+                <button type="button" class="btn btn-danger lh-base ms-2 p-0 px-3 py-1" (click)="onEditButtonClick()">Complete Profile</button>
+            </div>
+
+
+            <div class="row mb-2 headerCardsRow">
+                <div class="col-xl-2 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Total Spending</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                        {{ totalAmount | currency:'INR':'symbol':'1.0-2' }}
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-currency-inr"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card-->
+                </div>
+                <!-- end col-->
+
+                <div class="col-xl-2 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Subscription Spending</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                         {{ totalSubscriptionAmount | currency:'INR':'symbol':'1.0-2' }}
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-currency-inr"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card-->
+                </div>
+
+                <div class="col-xl-2 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Total Campaign Spending</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                        {{ totalCampaignAmount | currency:'INR':'symbol':'1.0-2' }}
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-currency-inr"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card-->
+                </div>
+
+                <div class="col-xl-2 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Main Campaign Spending</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                       {{ mainCampaignAmount | currency:'INR':'symbol':'1.0-2' }}
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-currency-inr"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card-->
+                </div>
+
+                <div class="col-xl-2 col-md-6">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div> 
+                                    <p class="fw-medium text-muted mb-0">Featured Campaign Spending</p>
+                                    <h3 class="m-0 ff-secondary fw-semibold">
+                                        {{ featuredCampaignAmount | currency:'INR':'symbol':'1.0-2' }}
+                                    </h3>
+                                </div>
+                                <div>
+                                    <span class="avatar-title bg-success fs-20 img-40 rounded-circle shadow">
+                                        <i class="mdi mdi-currency-inr"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card-->
+                </div>
+            </div>
+
+            <div class="row mb-2 ">
+              <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="card card-animate analysisCards">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <p class="fw-medium text-muted mb-2">Review Analysis</p> 
+                              <p class="fs-13 fw-500 mb-1">My Reviews: <span class="text-secondary ms-1 fw-600">{{reviewStats.businessReviewCount}}</span></p>
+                              <ng-container *ngIf="!reviewStats.isTopBusinessSelf">
+                              <p class="fs-13 fw-500 mb-2">{{reviewStats.topBusinessName}}: <span class="text-secondary ms-1 fw-600">{{reviewStats.topBusinessReviewCount}}</span></p>
+                              </ng-container>
+                              
+                            </div>
+                            <div>
+                                <div class="flex-shrink-0">
+                                   
+                                    <span class="avatar-title bg-success fs-25 img-50 rounded-circle shadow">
+                                        <i class="mdi mdi-star"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <ng-container *ngIf="reviewStats.isTopBusinessSelf">
+                                <span class="fw-500 text-muted">Congrats! You have highest reviews </span>
+                        </ng-container>
+                        <ng-container *ngIf="!reviewStats.isTopBusinessSelf">
+                          <span class="fw-500 text-muted">
+                            <span 
+                              class="badge mb-0"
+                              [ngClass]="reviewDifference >= 0 ? 'bg-light text-success' : 'bg-light text-danger'">
+                              <i 
+                                class="align-middle lh-sm"
+                                [ngClass]="reviewDifference >= 0 ? 'ri-arrow-up-line' : 'ri-arrow-down-line'">
+                              </i>
+                              {{ reviewDifference }}
+                            </span>
+                            vs. {{ reviewStats.topBusinessName }}
+                          </span>
+                        </ng-container>
+                    </div>
+                    <!-- end card body -->
+                </div>
+
+              </div>
+              <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="card card-animate analysisCards">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <p class="fw-medium text-muted mb-2">Parameters Analysis</p>
+                              <div *ngIf="highestReviewType && lowestReviewType; else noParams">
+                               <p class="fs-13 fw-500 mb-1">
+                                  {{ highestReviewType.reviewTypeName }}:
+                                  <span class="text-secondary ms-1 fw-600">{{ highestReviewType.allTimeAverage }}</span>
+                                </p>
+                               <p class="fs-13 fw-500 mb-2">
+                                {{ lowestReviewType.reviewTypeName }}:
+                                <span 
+                                  class="ms-1 fw-600"
+                                  [ngClass]="lowestReviewType.percentageDifference < 0 ? 'text-danger' : 'text-success'">
+                                  {{ lowestReviewType.allTimeAverage }}
+                                </span>
+                              </p>
+                              </div>
+                              <ng-template #noParams>
+                                <p class="text-muted fs-13">No data Available</p>
+                              </ng-template>
+                            </div>
+                            <div>
+                                <div class="flex-shrink-0">
+                                   
+                                    <span class="avatar-title bg-danger fs-25 img-50 rounded-circle shadow">
+                                        <i class="mdi mdi-google-analytics"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                         <span class="fw-500 text-muted" *ngIf="lowestReviewType?.percentageDifference < 0">
+                            {{ lowestReviewType.reviewTypeName }} has down by
+                            <span class="badge bg-light text-danger mb-0">
+                              <i class="ri-arrow-down-line align-middle lh-sm"></i>
+                              {{ lowestReviewType?.percentageDifference | number:'1.0-2' }}%
+                            </span>
+                            vs. last month
+                          </span>
+                    </div>
+                    <!-- end card body -->
+                </div>
+
+              </div>
+              <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="card card-animate analysisCards">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <p class="fw-medium text-muted mb-2">Performance Analysis</p>
+                              <p class="fs-18 mb-4 fw-500">
+                                Total Rating:
+                                <span 
+                                  class="ms-1 fw-600"
+                                  [ngClass]="{
+                                    'text-danger': performanceStatus === 'Negative',
+                                    'text-warning': performanceStatus === 'Neutral',
+                                    'text-success': performanceStatus === 'Positive'
+                                  }">
+                                  {{ performanceStatus }}
+                                </span>
+                              </p>
+                            </div>
+                            <div>
+                                <div class="flex-shrink-0">
+                                   
+                                    <span class="avatar-title bg-danger fs-25 img-50 rounded-circle shadow">
+                                        <i class="mdi mdi-star"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end card body -->
+                </div>
+
+              </div>
+              <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="card card-animate analysisCards">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <p class="fw-medium text-muted mb-2">Overall Campaigns</p>
+                              <p class="fs-13 fw-500 mb-1">Total Campaigns: <span class="text-secondary ms-1 fw-600">{{campaignCount.totalCampaigns}}</span></p>
+                              <p class="fs-13 fw-500 mb-1">Featured Campaigns: <span class="text-secondary ms-1 fw-600">{{campaignCount.featuredCampaigns}}</span></p>
+                              <p class="fs-13 fw-500 mb-0">Main Campaign: <span class="text-secondary ms-1 fw-600">{{campaignCount.mainCampaigns}}</span></p>
+                            </div>
+                            <div>
+                                <div class="flex-shrink-0">
+                                   
+                                    <span class="avatar-title bg-danger fs-25 img-50 rounded-circle shadow">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <span class="fw-500 text-muted">Pricing & Offers has down by <span class="badge bg-light text-danger mb-0"> <i class="ri-arrow-down-line align-middle lh-sm"></i> 3% </span> vs. last month</span> -->
+                    </div>
+                    <!-- end card body -->
+                </div>
+
+              </div>
+              
+            </div>
+            <div class="row">
+                <div class="col-xl-12">
+
+                    <div class="h-100">
+                        
+                        <div class="row" >
+                            <div class="col-xl-3">
+                                <div class="card">
+                                    <div class="card-header align-items-center d-flex">
+                                        <h4 class="card-title mb-0 flex-grow-1">Rating Overview</h4>
+                                        <span class="fs-14">Total Reviews: <span class="fw-600">{{reviewSummary.totalReviews}}</span></span>
+                                        <!-- <a href="review.html" class="btn btn-sm btn-secondary">View all</a> -->
+                                    </div>
+
+                                    <div class="bsreview position-relative">
+                                        <div class="fs-18 fw-medium text-warning p-4">
+                                            <h3 class="text-center fs-40 fw-bold mb-0">
+                                                {{reviewSummary?.averageRating | number:'1.1-1'}}<span class="fs-20 fw-bold text-black-50">/5</span>
+                                            </h3>
+                                            <div class="align-items-center d-flex fs-17 justify-content-center lh-1 mb-4">
+                                                <!-- Full stars -->
+                                              <ng-container *ngFor="let _ of [].constructor(roundDown(reviewSummary.averageRating))">
+                                                  <i class="mdi mdi-star text-warning"></i>
+                                              </ng-container>
+                                              <!-- Half star -->
+                                              <ng-container *ngIf="hasHalfStar(reviewSummary.averageRating)">
+                                                  <i class="mdi mdi-star-half-full text-warning"></i>
+                                              </ng-container>
+                                              <!-- Empty stars -->
+                                              <ng-container *ngFor="let _ of [].constructor(5 - roundUp(reviewSummary.averageRating))">
+                                                  <i class="mdi mdi-star text-muted"></i>
+                                              </ng-container>
+                                              <!-- <ng-container *ngFor="let _ of [].constructor(emptyStars(reviewSummary.averageRating))">
+                                                <i class="mdi mdi-star text-muted"></i>
+                                              </ng-container> -->
+                                            </div>
+                                              
+                                            <!-- <i class="mdi mdi-star"></i> {{reviewSummary?.averageRating | number:'1.1-1'}}  ({{reviewSummary?.totalReviews}} Review) -->
+                                        </div>
+                                        <div class="avg-review-cardmain px-4">
+                                        
+                                            <div class="avg-review-Inner">
+                                                <div *ngFor="let item of starRatingStats" class="avg-review-Inner mb-2">
+                                                    <div class="d-flex justify-content-between align-items-center gap-2">
+                                                      <span class="review-label">{{ item.star }} Star</span>
+                                                      <div class="progress">
+                                                        <div  class="progress-bar bg-warning"  role="progressbar"  [style.width.%]="item.percentage" [attr.aria-valuenow]="item.percentage"  aria-valuemin="0"  aria-valuemax="100">
+                                                        </div>
+                                                      </div>
+                                                      <span class="review-Counts text-center">
+                                                        <!-- {{ item.count }}  -->
+                                                        <span class="fw-500">{{item.count}} / </span>
+                                                        ({{ item.percentage }}%)
+                                                    </span>
+                                                    </div>
+                                                  
+                                                  </div>
+                                            </div>  
+                                        </div>
+                                        <div class="p-4 pb-1">
+                                            <div class="align-items-center border-top d-flex justify-content-between mb-3 pt-3">
+                                            <h3 class="fs-15 fw-600 mb-0">Review Analytics</h3>
+                                            <!-- <button class="btn text-secondary p-0 shadow-none" data-bs-toggle="modal" data-bs-target="#customerAnalytics" (click)="loadDashboardInsights()"><i class="me-1 mdi mdi-google-analytics"></i>View Analytics</button> -->
+                                          </div>
+                                            <ng-container *ngFor="let reviewType of reviewSummary.reviewTypeAvgRatingDtos">
+                                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                                  <div class="me-2 ">
+                                                    {{ reviewType.name }}
+                                                  </div>
+                                                  <div>
+                                                      <div class="d-flex  align-items-center fs-17 lh-1">
+                                                          <ng-container *ngFor="let _ of [].constructor(roundDown(reviewType.rating))">
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                          </ng-container>
+                                                          <ng-container *ngIf="hasHalfStar(reviewType.rating)">
+                                                            <i class="mdi mdi-star-half-full text-warning"></i>
+                                                          </ng-container>
+                                                          <ng-container *ngFor="let _ of [].constructor(5 - roundUp(reviewType.rating))">
+                                                            <i class="mdi mdi-star text-muted"></i>
+                                                          </ng-container>
+                                                          <span class="fs-12 ms-1">({{ reviewType.rating | number : '1.1-1' }})</span>
+                                                        </div>
+                                                        <!-- <span class="d-inline-block text-center ">{{reviewType.reviewTypeId}}</span> -->
+                                                  </div>
+                                                </div>
+                                            
+                                              </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-9">
+                                <div class="card">
+                                    <div class="card-header align-items-center d-flex py-2" >
+                                        <h4 class="card-title mb-0 flex-grow-1 py-2">{{ activeTabTitle }}</h4>
+                                        <div class="btn-group mb-0">
+                                          <button class="btn btn-outline-primary" [class.active]="!showProfileVisits && !showNewVsRepeated && !showReviewRatingTrend && showParameterWiseAnalysis" (click)="loadParameterAnalysis()">Parameterwise Review Analysis</button>
+                                          <button class="btn btn-outline-primary" [class.active]="!showProfileVisits && !showNewVsRepeated && showReviewRatingTrend && !showParameterWiseAnalysis" (click)="fetchReviewTrends()">Review Trends</button>
+                                            <!-- <button class="btn btn-outline-primary" [class.active]="!showProfileVisits && showNewVsRepeated && !showReviewRatingTrend" (click)="loadNewVsRepeatedCustomers()">Repeat vs. first-time customers analysis</button> -->
+                                             <button class="btn btn-outline-primary" [class.active]="!showProfileVisits && showNewVsRepeated && !showReviewRatingTrend && !showParameterWiseAnalysis" (click)="fetchSourceWiseReviewCountAndAvgRating()">Review Count and Avg. rating</button>
+                                            <button class="btn btn-outline-primary" [class.active]="showProfileVisits && !showNewVsRepeated && !showReviewRatingTrend && !showParameterWiseAnalysis" (click)="fetchMonthlyProfileTraffic()">Traffic</button>
+                                            <button class="btn btn-outline-primary" [class.active]="!showProfileVisits && !showNewVsRepeated && !showReviewRatingTrend && !showParameterWiseAnalysis" (click)="onCampaignTabClick()">Campaign</button>
+                                        </div>
+
+                                       
+                                        
+                                        <!-- <ng-container *ngIf="monthlyRevenueChart">
+                                        <div>
+                                            <button type="button" class="btn btn-soft-secondary btn-sm shadow-none">
+                                                ALL
+                                            </button>
+                                            <button type="button" class="btn btn-soft-secondary btn-sm shadow-none">
+                                                1M
+                                            </button>
+                                            <button type="button" class="btn btn-soft-secondary btn-sm shadow-none">
+                                                6M
+                                            </button>
+                                            <button type="button" class="btn btn-soft-primary btn-sm shadow-none">
+                                                1Y
+                                            </button>
+                                        </div>
+                                    </ng-container> -->
+                                        
+                                    </div><!-- end card header -->
+                                     <div class="card-body position-relative">
+                                      <ng-container *ngIf="isLoading">
+                                      <div class="d-flex justify-content-center align-items-center p-5" style="height: 400px;">
+                                        <div class="spinner-border text-primary" role="status">
+                                          <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                      </div>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="!isLoading">
+                                        <ng-container *ngIf="!monthlyProfileTrafficChart && (showProfileVisits || isMainCampaign)">
+                                            <div class="p-4" style="height: 400px; width: 100%;">
+                                            <div class="img-100 mx-auto mb-2">
+                                                <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                                            </div>
+                                            <div class="fs-16 fw-500 text-center">No Data Available</div>
+                                            </div>
+                                        </ng-container>
+                                         <div *ngIf="!showProfileVisits && !showNewVsRepeated && !showReviewRatingTrend && !showParameterWiseAnalysis" class="d-flex align-items-center gap-2 justify-content-end">
+                                          <div class="btn-group mb-0">
+                                            <button class="btn btn-sm btn-outline-primary" [class.active]="isMainCampaign" (click)="fetchMonthlyMainCampaignTraffic()">Main</button>
+                                            <button class="btn btn-sm btn-outline-primary" [class.active]="!isMainCampaign" (click)="fetchMonthlyFeaturedCampaignTraffic()">Featured</button>
+                                          </div>
+                                          
+                                        </div>
+                                        <div class="row justify-content-end align-items-center">
+                                        <div class="col-md-2" *ngIf="showReviewRatingTrend">
+                                                        <nz-select class="form-control" [(ngModel)]="selectedTrendRange"
+                                                            (ngModelChange)="onTrendFilterChange()"
+                                                            [nzPlaceHolder]="'Select range'">
+                                                            <nz-option *ngFor="let r of ranges" [nzValue]="r.value"
+                                                                [nzLabel]="r.label"> </nz-option>
+                                                        </nz-select>
+                                        </div>
+                                        <div class="col-md-2" *ngIf="showNewVsRepeated">
+                                                        <nz-select class="form-control" [(ngModel)]="selectedTrendRangeNewVsRepeated"
+                                                            (ngModelChange)="onTrendFilterChange()"
+                                                            [nzPlaceHolder]="'Select range'">
+                                                            <nz-option *ngFor="let r of ranges" [nzValue]="r.value"
+                                                                [nzLabel]="r.label"> </nz-option>
+                                                        </nz-select>
+                                        </div>
+                                        <div class="col-md-2" *ngIf="selectedTrendRange === 'custom' && showReviewRatingTrend">
+                                                        <nz-range-picker class="form-control"
+                                                            [(ngModel)]="selectedTrendDateRange" [nzFormat]="'dd-MM-yyyy'"
+                                                            [nzShowTime]="false" [nzAllowClear]="true"
+                                                            (ngModelChange)="onTrendDateRangeChange()">
+                                                        </nz-range-picker>
+                                                    </div>
+                                        <div class="col-md-2" *ngIf="selectedTrendRangeNewVsRepeated === 'custom' && showNewVsRepeated">
+                                                <nz-range-picker class="form-control"
+                                                    [(ngModel)]="selectedTrendDateRangeNewVsRepeated" [nzFormat]="'dd-MM-yyyy'"
+                                                            [nzShowTime]="false" [nzAllowClear]="true"
+                                                            (ngModelChange)="onTrendDateRangeChange()">
+                                                        </nz-range-picker>
+                                                    </div>
+                                          </div>
+                                        <div class="w-100" *ngIf="monthlyProfileTrafficChart && !showNewVsRepeated && !showReviewRatingTrend && !showParameterWiseAnalysis">
+                                            <!-- <h6 class="text-muted mb-2">Monthly Profile Traffic</h6> -->
+                                            <div class="mx-auto"  style="height: 453px; width: 100%;margin-top: 2rem;">
+                                            <canvas baseChart
+                                                    [data]="monthlyProfileTrafficChart.data"
+                                                    [type]="monthlyProfileTrafficChart.type"
+                                                    [options]="monthlyProfileTrafficChart.options"
+                                                    [plugins]="monthlyProfileTrafficChart.plugins"
+                                                    style="max-height: 100%; max-width: 100%;">
+                                            </canvas>
+                                            </div>
+                                        </div>
+                                        <!-- <div class="w-100" *ngIf="showNewVsRepeated && newVsRepeatedChart"> -->
+                                          <div class="w-100" *ngIf="showNewVsRepeated && sourceWiseChart">
+                                        <div class="mx-auto" style="height: 453px; width: 100%; margin-top: 2rem;">
+                                          <canvas baseChart
+                                            [data]="sourceWiseChart.data"
+                                            [options]="sourceWiseChart.options"
+                                            [type]="sourceWiseChart.type"
+                                            [plugins]="sourceWiseChart.plugins"
+                                            style="max-height: 100%; max-width: 100%;">
+                                          </canvas>
+                                        </div>
+                                      </div>
+
+                                      <div class="w-100" *ngIf="showReviewRatingTrend && reviewTrendChartData">
+                                        <div class="mx-auto" style="height: 453px; width: 100%; margin-top: 2rem;">
+                                          <canvas baseChart
+                                          [data]="reviewTrendChartData"
+                                          [options]="reviewTrendChartOptions"
+                                          [type]="'line'"
+                                          style="max-height: 100%; max-width: 100%;">
+                                        </canvas>
+                                      </div>
+                                      </div>
+
+                                      <!-- PARAMETERWISE ANALYSIS -->
+                                      
+                                      <div class="paramTabs" *ngIf="showParameterWiseAnalysis">
+
+                                        <!-- Review Type Tabs -->
+                                        <ul class="nav nav-tabs mb-3">
+                                          <li class="nav-item" *ngFor="let rt of reviewTypeParameterInsights">
+                                            <button 
+                                              class="nav-link" 
+                                              [class.active]="selectedReviewTypeId === rt.reviewTypeId"
+                                              (click)="selectReviewType(rt.reviewTypeId)">
+                                              {{ rt.reviewTypeName }}
+                                            </button>
+                                          </li>
+                                        </ul>
+
+
+                                        <!-- Toggle Buttons -->
+                                        <!-- <div class="mb-3">
+                                          <button class="btn btn-sm btn-outline-primary" [class.active]="viewMode==='gender'" (click)="viewMode='gender'">Gender</button>
+                                          <button class="btn btn-sm btn-outline-primary" [class.active]="viewMode==='age'" (click)="viewMode='age'">Age Groups</button>
+                                          <button class="btn btn-sm btn-outline-primary" [class.active]="viewMode==='location'" (click)="viewMode='location'">Location Wise</button>
+                                        </div> -->
+
+                                        <div class="parameter-tabs-content">
+                                          <!-- Gender wise -->
+                                          <div class="row align-items-center" *ngIf="viewMode==='gender' && parameterAnalysis">
+                                            <div class="col-lg-6 col-md-6">
+                                              <div class="mx-auto pt-4" style="width: 400px;">
+                                                <!-- GENDER PIE -->
+                                                  <div class="d-flex justify-content-center"  >
+                                                    <canvas class="w-100 h-100" baseChart
+                                                    [data]="parameterGenderChartData"
+                                                    [options]="parameterGenderChartOptions"
+                                                    [type]="'pie'"
+                                                    [plugins]="parameterGenderChartPlugins"
+                                                    style="height: 100%; width: 100%;">
+                                                  </canvas>
+                                                  </div>
+                                              </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6">
+                                              <div class="parameter-tabs-info">
+                                                  <h5 class="fs-20 fw-600">Total Ratings : <span class="text-secondary">{{ parameterAnalysis?.avgRating | number:'1.1-1' }}</span></h5>
+                                                  <div class="d-flex justify-content-start align-items-center gap-2">
+                                                    <p class="fs-14 fw-500">Male Avg Ratings : <span class="text-secondary">{{parameterAnalysis?.genderSplit?.male?.avgRating | number:'1.1-2'}}</span></p>
+                                                  <p class="fs-14 fw-500">Female Avg Ratings : <span class="text-secondary">{{parameterAnalysis?.genderSplit?.female?.avgRating | number:'1.1-2'}}</span></p>
+                                                  </div>
+                                                  
+                                                  <div class="category-List mt-2">
+                                                      <p class="pointer align-items-center bg-soft-success br-6 d-flex fs-15 fw-600 justify-content-between px-3 py-2 shadow text-secondary" (click)="viewMode='age'"><span>Age Groups</span> <i class="fs-19 lh-sm mdi mdi-chevron-right"  ></i> </p>
+                                                      <p class="pointer align-items-center bg-soft-success br-6 d-flex fs-15 fw-600 justify-content-between px-3 py-2 shadow text-secondary" (click)="viewMode='location'"><span>Locations</span> <i class="fs-19 lh-sm mdi mdi-chevron-right"  ></i> </p>
+                                                  </div>
+                                              </div>
+                                            </div>
+                                          </div>
+
+                                          <!-- Age wise -->
+                                          <div class="row align-items-center" *ngIf="viewMode==='age' && parameterAnalysis">
+                                            <div class="col-lg-6 col-md-6">
+                                              <div class="bg-light p-2 br-10">
+                                                  <div class="agewiseHeader border-bottom mb-3 position-relative pb-3 pt-2">
+                                                  <i class="mdi mdi-arrow-left me-1 position-absolute pointer start-0 lh-sm fs-18 ms-1" (click)="viewMode='gender'"></i>
+                                                  <h3 class="fs-15 fw-500 text-center mb-0">Male <span class="ms-1 text-secondary fw-500">{{parameterAnalysis?.genderSplit?.male?.count}}</span></h3>
+                                                </div>
+                                                <div class="mx-auto " style="width: 350px;">
+                                                    <canvas class="w-100 h-100" baseChart
+                                                      [data]="maleAgeChartData"
+                                                      [type]="'pie'"
+                                                      [plugins]="ageChartPlugins">
+                                                    </canvas>
+                                                </div>  
+                                              </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6">
+                                              <div class="bg-light p-2 br-10">
+                                                <div class="agewiseHeader border-bottom mb-3 position-relative pb-3 pt-2">
+                                                  <h3 class="fs-15 fw-500 text-center mb-0">Female <span class="ms-1 text-secondary fw-500">{{parameterAnalysis?.genderSplit?.female?.count}}</span></h3>
+                                                </div>
+                                                <div class="mx-auto " style="width: 350px;">
+                                                  <canvas class="w-100 h-100" baseChart
+                                                    [data]="femaleAgeChartData"
+                                                    [type]="'pie'"
+                                                    [plugins]="ageChartPlugins">
+                                                  </canvas>
+                                              </div>
+                                              </div>
+                                            </div>
+                                          </div>
+
+
+                                          <!-- Location Listing -->
+                                           <div class="row align-items-center" *ngIf="viewMode==='location' && parameterAnalysis" >
+                                            <div class="col-lg-12 col-md-12">
+                                              <div class="bg-light p-2 br-10">
+                                                  <div class="agewiseHeader border-bottom mb-3 position-relative pb-3 pt-2 d-flex align-items-center gap-2">
+                                                  <i class="mdi mdi-arrow-left me-1 pointer lh-sm fs-18 ms-1" (click)="viewMode='gender'"></i>
+                                                  <h3 class="fs-15 fw-500 mb-0">Locations</h3>
+                                                </div>
+                                                <div class="row">
+                                                  <div class="col-lg-5 col-md-5">
+                                                      <div style="width: 350px;">
+
+                                                        <canvas class="w-100 h-100" baseChart
+                                                          [data]="cityChartData"
+                                                          [options]="cityChartOptions"
+                                                          [type]="'pie'">
+                                                        </canvas>
+                                                      </div>
+                                                  </div>
+
+                                                  <div class="col-lg-7 col-md-7">
+                                                    <table class="table">
+                                                      <thead>
+                                                        <tr class="table-light">
+                                                          <th style="width: 55%;">City</th>
+                                                          <th style="width: 15%;" class="text-center">Count</th>
+                                                          <th style="width: 15%;" class="text-center">Avg Rating</th>
+                                                          <th style="width: 15%;" class="text-center">Action</th>
+                                                        </tr>
+                                                      </thead>
+                                                      <tbody>
+                                                        <tr *ngFor="let city of parameterAnalysis.cities">
+                                                          <td>{{ city.city }}</td>
+                                                          <td class="text-center">{{ city.count }}</td>
+                                                          <td class="text-center">{{ city.avgRating | number:'1.1-1' }}</td>
+                                                          <td class="text-center">
+                                                            <button class="btn btn-sm btn-outline-primary" (click)="loadCityGenderSplit(city.city)">View</button>
+                                                          </td>
+                                                        </tr>
+                                                      </tbody>
+                                                    </table>
+                                                  </div>
+                                                  
+                                                </div>
+                                                
+                                              </div>
+                                            </div>
+                                            
+                                          </div>
+
+                                          <!-- location Gender & Age wise -->
+                                           <div class="row align-items-center" *ngIf="viewMode==='cityDrilldown' ">
+                                            <div class="col-lg-6 col-md-6">
+                                              <div class="bg-light p-2 br-10">
+                                                  <div class="agewiseHeader border-bottom mb-3 position-relative pb-3 pt-2">
+                                                  <i class="mdi mdi-arrow-left me-1 position-absolute pointer start-0 lh-sm fs-18 ms-1" (click)="viewMode='location'"></i>
+                                                  <h3 class="fs-15 fw-500 text-center mb-0">
+                                                     Male <span class="ms-1 text-secondary fw-500">{{ cityMaleTotal }}</span>
+                                                  </h3>
+                                                </div>
+                                                <ng-container  *ngIf="cityMaleTotal>0; else noData">
+                                                <div class="mx-auto" style="width: 350px;">
+                                                <canvas class="w-100 h-100" baseChart
+                                                  [data]="cityMaleAgeChartData"
+                                                  [type]="'pie'"
+                                                  [plugins]="ageChartPlugins">
+                                                </canvas>
+                                              </div>
+                                              </ng-container>
+                                              <ng-template #noData>
+                                                <p class="text-center text-muted">No data available</p>
+                                              </ng-template>
+  
+                                              </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6">
+                                              <div class="bg-light p-2 br-10">
+                                                <div class="agewiseHeader border-bottom mb-3 position-relative pb-3 pt-2">
+                                                  <h3 class="fs-15 fw-500 text-center mb-0">
+                                                  Female <span class="ms-1 text-secondary fw-500">{{ cityFemaleTotal }}</span>
+                                                  </h3>
+                                                </div>
+                                                <ng-container  *ngIf="cityFemaleTotal>0; else noData">
+                                                <div class="mx-auto" style="width: 350px;">
+                                                  <canvas class="w-100 h-100" baseChart
+                                                    [data]="cityFemaleAgeChartData"
+                                                    [type]="'pie'"
+                                                    [plugins]="ageChartPlugins">
+                                                  </canvas>
+                                                </div>
+                                                </ng-container>
+                                                <ng-template #noData>
+                                                <p class="text-center text-muted">No data available</p>
+                                              </ng-template>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        
+
+                                        
+
+                                        <!-- AGE GROUPS PIE -->
+                                        <!-- <div *ngIf="viewMode==='age' && parameterAnalysis" class="row"  style="height: 100%;width: 100%;">
+                                          <div class="col-md-6">
+                                            <h6>Male</h6>
+                                            <canvas baseChart
+                                              [data]="maleAgeChartData"
+                                              [type]="'pie'"
+                                              [plugins]="ageChartPlugins">
+                                            </canvas>
+                                          </div>
+                                          <div class="col-md-6">
+                                            <h6>Female</h6>
+                                            <canvas baseChart
+                                              [data]="femaleAgeChartData"
+                                              [type]="'pie'"
+                                              [plugins]="ageChartPlugins">
+                                            </canvas>
+                                          </div>
+                                        </div> -->
+
+                                        <!-- LOCATION TABLE -->
+                                        <!-- <div *ngIf="viewMode==='location' && parameterAnalysis" style="height: 400px;width: 100%;">
+                                          <table class="table table-sm">
+                                            <thead>
+                                              <tr>
+                                                <th>City</th>
+                                                <th>Count</th>
+                                                <th>Avg Rating</th>
+                                                <th></th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              <tr *ngFor="let city of parameterAnalysis.cities">
+                                                <td>{{ city.city }}</td>
+                                                <td>{{ city.count }}</td>
+                                                <td>{{ city.avgRating | number:'1.1-1' }}</td>
+                                                <td>
+                                                  <button class="btn btn-sm btn-outline-primary" (click)="loadCityGenderSplit(city.city)">View Split</button>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                        </div> -->
+
+                                        <!-- CITY DRILLDOWN PIE -->
+                                        <!-- <div *ngIf="viewMode==='cityDrilldown' && cityGenderChart" style="width: 400px;">
+                                          <h6>Gender Split for Selected City</h6>
+                                          <canvas baseChart
+                                            [data]="cityGenderChart"
+                                            [options]="parameterGenderChartOptions"
+                                            [type]="'pie'"
+                                            [plugins]="parameterGenderChartPlugins" style="height: 100%;width: 100%;">
+                                          </canvas>
+                                        </div> -->
+                                      </div>
+                                      
+
+
+                                      </ng-container>
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+
+                          
+                            <!-- end col -->
+                        </div>
+                    </div> <!-- end .h-100-->
+                       <div class="row">
+                          <div class="col-lg-6">
+                            <div class="card">
+                              <div class="card-header align-items-center d-flex">
+                                <h4 class="card-title mb-0 flex-grow-1">Growth & Performance Rating</h4>
+                                <div class="d-flex justify-content-end align-items-center btn-group mb-0">
+                                  <button class="btn btn-sm"
+                                          [ngClass]="showChart ? 'btn-primary' : 'btn-outline-primary'"
+                                          (click)="toggleView('chart')">
+                                    Chart View
+                                  </button>
+                                  <button class="btn btn-sm"
+                                          [ngClass]="!showChart ? 'btn-primary' : 'btn-outline-primary'"
+                                          (click)="toggleView('list')">
+                                    List View
+                                  </button>
+                                </div>
+                              </div>
+
+                              <!-- Chart View -->
+                              <div class="card-body" *ngIf="showChart">
+                                <div style="height: 400px;">
+                                  <canvas baseChart
+                                          [data]="chartData"
+                                          [options]="chartOptions"
+                                          [type]="'bar'">
+                                  </canvas>
+                                </div>
+                              </div>
+
+                              <!-- List View -->
+                              <div class="card-body" *ngIf="!showChart" >
+                                <div class="table-responsive" style="height: 400px;width: 100%;">
+                                  <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                                    <thead class="text-muted table-light">
+                                      <tr>
+                                        <th style="width: 40%;">Parameters</th>
+                                        <th style="width: 20%;" class="text-center">All Time Avg</th>
+                                        <th style="width: 20%;" class="text-center">Last Month Avg</th>
+                                        <th style="width: 20%;" class="text-center">Growth</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="let reviewType of listOfReviewType">
+                                        <td><p class="mb-0">{{ reviewType.reviewTypeName }}</p></td>
+                                        <td><p class="mb-0 text-center">{{ reviewType.allTimeAverage }}</p></td>
+                                        <td><p class="mb-0 text-center">{{ reviewType.lastMonthAverage }}</p></td>
+                                        <td>
+                                          <p class="mb-0 text-center"
+                                            [ngClass]="reviewType.percentageDifference >= 0 ? 'text-success' : 'text-danger'">
+                                            {{ reviewType.percentageDifference }}%
+                                          </p>
+                                        </td>
+                                      </tr>
+                                      <tr *ngIf="listOfReviewType.length === 0">
+                                        <td colspan="4" class="text-center text-muted">No data available</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- <div class="col-lg-6">
+                            <div class="card">
+                              <div class="card-header align-items-center d-flex">
+                                  <h4 class="card-title mb-0 flex-grow-1">Competitor Analysis</h4>
+                                  <p class="fs-12 fw-500 mb-0 text-secondary">Your service rating is 12% higher than industry average</p>
+                              </div>
+                              <div class="card-body">
+                                <div class="table-responsive">
+                                  <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                                    <thead class="text-muted table-light">
+                                      <tr>
+                                        <th style="width: 60%;">Parameters</th>
+                                        <th style="width: 20%;" class="text-center">Industry Rating</th>
+                                        <th style="width: 20%;" class="text-center">My Rating</th>
+                                        <th style="width: 20%;" class="text-center">Growth</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      
+                                      <tr *ngFor="let reviewType of reviewSummary.reviewTypeAvgRatingDtos">
+                                        <td>
+                                          <p class="mb-0">{{ reviewType.name }}</p>
+                                        </td>
+                                        <td>
+                                          <p class="mb-0 text-center">1</p>
+                                        </td>
+                                        <td>
+                                          <p class="mb-0 text-center">{{ reviewType.rating }}</p>
+                                        </td>
+                                        
+                                        <td>
+                                          <p class="mb-0 text-center text-danger">-10%</p>
+                                          <p class="mb-0 text-center text-secondary">+10%</p>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                          </div> -->
+
+                          <div class="col-lg-6">
+                            <!-- <div class="card">
+                              <div class="card-header align-items-center d-flex">
+                                <h4 class="card-title mb-0 flex-grow-1">Competitor Analysis</h4>
+                                <p class="fs-14 fw-500 mb-0">
+                                  Your service rating is 
+                                  <span 
+                                    [ngClass]="overallPercentageDifference >= 0 ? 'text-secondary' : 'text-danger'">
+                                    {{ overallPercentageDifference | number:'1.0-2' }}%
+                                  </span>
+                                  {{ overallPercentageDifference >= 0 ? 'higher' : 'lower' }} than industry average
+                                </p>
+                              </div>
+
+                              <div class="card-body">
+                                <div class="table-responsive">
+                                  <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                                    <thead class="text-muted table-light">
+                                      <tr>
+                                        <th style="width: 40%;">Parameters</th>
+                                        <th style="width: 20%;" class="text-center">Industry Rating</th>
+                                        <th style="width: 20%;" class="text-center">My Rating</th>
+                                        <th style="width: 20%;" class="text-center">Growth</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="let comparison of reviewTypeComparisons">
+                                        <td>
+                                          <p class="mb-0">{{ comparison.reviewTypeName }}</p>
+                                        </td>
+
+                                        <td>
+                                          <p class="mb-0 text-center">{{ comparison.subCategoryAverage | number:'1.1-2' }}</p>
+                                        </td>
+
+                                        <td>
+                                          <p class="mb-0 text-center">{{ comparison.businessAverage | number:'1.1-2' }}</p>
+                                        </td>
+
+                                        <td>
+                                          <p class="mb-0 text-center" 
+                                            [ngClass]="comparison.percentageDifference >= 0 ? 'text-success' : 'text-danger'">
+                                            {{ comparison.percentageDifference | number:'1.0-2' }}%
+                                          </p>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div> -->
+
+                            <div class="card">
+                              <div class="card-header align-items-center d-flex">
+                                <h4 class="card-title mb-0 flex-grow-1">Competitor Analysis</h4>
+                                <p class="fs-14 fw-500 mb-0 me-1">
+                                  <!-- Your service rating is 
+                                  <span [ngClass]="overallPercentageDifference >= 0 ? 'text-secondary' : 'text-danger'">
+                                    {{ overallPercentageDifference | number:'1.0-2' }}%
+                                  </span>
+                                  {{ overallPercentageDifference >= 0 ? 'higher' : 'lower' }} than industry average -->
+                                   <span [ngClass]="overallPercentageDifference >= 0 ? 'text-secondary' : 'text-danger'">
+                                    <i class="mdi" 
+                                      [ngClass]="overallPercentageDifference >= 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'"></i>
+                                    {{ overallPercentageDifference | number:'1.0-2' }}% 
+                                  </span>
+                                </p>
+                                <button class="btn btn-sm"
+                                        [ngClass]="showComparisonChart ? 'btn-primary' : 'btn-outline-primary'"
+                                        (click)="toggleComparisonView('chart')">
+                                  Chart View
+                                </button>
+
+                                <button class="btn btn-sm ms-2"
+                                        [ngClass]="!showComparisonChart ? 'btn-primary' : 'btn-outline-primary'"
+                                        (click)="toggleComparisonView('list')">
+                                  List View
+                                </button>
+                              </div>
+
+                              <div class="card-body">
+                                <!-- Chart view -->
+                                <div *ngIf="showComparisonChart" style="height: 400px;width: 100%;">
+                                  <canvas baseChart
+                                    [data]="comparisonChartData"
+                                    [options]="comparisonChartOptions"
+                                    [type]="'bar'"
+                                    [plugins]="[ChartDataLabels]">
+                                  </canvas>
+                                </div>
+
+                                <!-- Table view -->
+                                <div *ngIf="!showComparisonChart" class="table-responsive" style="height: 400px;width: 100%;">
+                                  <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                                    <thead class="text-muted table-light">
+                                      <tr>
+                                        <th style="width: 40%;">Parameters</th>
+                                        <th style="width: 20%;" class="text-center">Industry Rating</th>
+                                        <th style="width: 20%;" class="text-center">My Rating</th>
+                                        <th style="width: 20%;" class="text-center">Growth</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="let comparison of reviewTypeComparisons">
+                                        <td><p class="mb-0">{{ comparison.reviewTypeName }}</p></td>
+                                        <td><p class="mb-0 text-center">{{ comparison.subCategoryAverage | number:'1.1-2' }}</p></td>
+                                        <td><p class="mb-0 text-center">{{ comparison.businessAverage | number:'1.1-2' }}</p></td>
+                                        <td>
+                                          <p class="mb-0 text-center"
+                                            [ngClass]="comparison.percentageDifference >= 0 ? 'text-success' : 'text-danger'">
+                                            {{ comparison.percentageDifference | number:'1.0-2' }}%
+                                          </p>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+
+                          </div>
+
+                        </div>
+
+                </div> <!-- end col -->
+
+
+            </div>
+
+        </div>
+
+        <div class="row">
+                            <div class="col-xl-12">
+                                <div class="card">
+                                    <div class="card-header align-items-center d-flex">
+                                        <h4 class="card-title mb-0 flex-grow-1">Recent Reviews</h4>
+                                        <a [routerLink]="Routes.BUSINESS_REVIEW_LISTING" class="btn btn-sm btn-secondary">View all</a>
+                                    </div><!-- end card header -->
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th scope="col">Name</th>
+                                                        <th scope="col">Email Id</th>
+                                                        <th scope="col">Review Submitted</th>
+                                                        <th scope="col" class="text-center">Ratings</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="border-0" *ngIf="!reviews || reviews?.length === 0">
+                                                    <tr>
+                                                        <td colspan="7" class="border-0">
+                                                            <div *ngIf="!reviews || reviews?.length === 0" class="p-4">
+                                                                <div class="img-100 mx-auto mb-2">
+                                                                    <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                                                                </div>
+                                                                <div class="fs-16 fw-500 text-center">No Reviews Found</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                                <tbody *ngIf="reviews">
+                                                <ng-container *ngFor="let review of reviews">
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex gap-2 align-items-center">
+                                                                <div class="flex-shrink-0">
+                                                                    <img src="assets/images/user-avatar.svg" alt="" class="avatar-xs rounded-circle" />
+                                                                </div>
+                                                                <div class="flex-grow-1">
+                                                                    {{review.userName}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <p class="mb-0">{{review.userEmail}}</p>
+                                                        </td>
+                                                        <td>
+                                                            <p class="mb-0 text-start">
+                                                                {{review.description}}
+                                                            </p> 
+                                                        </td>
+                                                        <td>
+                                                            <p class="mb-0 text-center">{{review.rating}}</p>
+                                                        </td>
+                                                    </tr>
+                                                </ng-container>
+                                                </tbody>
+                                            </table>
+                                            <!-- end table -->
+                                        </div>
+                                        <!-- end table responsive -->
+                                    </div>
+                                </div>
+                            </div> <!-- .col-->
+                        </div> <!-- end row-->
+
+<!-- <div class="filters mb-3 d-flex"> -->
+  <div class="filters mb-3">
+  <h5 class="fs-20 fw-600 mt-3 mb-3">Traffic Analysis</h5>
+  <div class="row">
+    <div class="col-lg-2 col-md-2 col-sm-12">
+       <!-- Source Dropdown -->
+    <nz-select [(ngModel)]="source" (ngModelChange)="applyFilters()" nzPlaceHolder="Select Source">
+      <nz-option nzValue="all" nzLabel="All"></nz-option>
+      <nz-option nzValue="web" nzLabel="Web"></nz-option>
+      <nz-option nzValue="android" nzLabel="Android"></nz-option>
+      <nz-option nzValue="ios" nzLabel="iOS"></nz-option>
+    </nz-select>
+    </div>
+    <div class="col-lg-2 col-md-2 col-sm-12">
+       <!-- Visit Type Dropdown -->
+    <nz-select [(ngModel)]="visitType" (ngModelChange)="applyFilters()"  class="ms-2" nzPlaceHolder="Select Visit Type">
+      <nz-option nzValue="all" nzLabel="All"></nz-option>
+      <nz-option nzValue="1" nzLabel="Profile"></nz-option>
+      <nz-option nzValue="2" nzLabel="Main Campaign"></nz-option>
+      <nz-option nzValue="3" nzLabel="Featured Campaign"></nz-option>
+    </nz-select>
+    </div>
+    <div class="col-lg-2 col-md-2 col-sm-12">
+      <!-- Date Range Picker -->
+    <nz-range-picker
+      [(ngModel)]="selectedDates"
+      (ngModelChange)="applyFilters()"
+      >
+    </nz-range-picker>
+    </div>
+   
+
+   
+
+    
+  </div>
+   
+  </div>
+
+<div class="charts row">
+  <!-- Gender Wise Chart -->
+  <div class="col-lg-4 col-md-12">
+    <div class="card">
+      <div class="card-header align-items-center d-flex">
+        <h4 class="card-title mb-0 flex-grow-1">Gender Wise Information</h4>
+        <span class="fs-14 fw-700">
+          Total Users: <span class="text-secondary">{{ totalGenderCount }}</span>
+        </span>
+      </div>
+      <div class="card-body" *ngIf="totalGenderCount > 0; else noGenderData">
+        <div style="width: 400px;" class="mx-auto">
+          <canvas baseChart
+            [data]="genderChartData"
+            [options]="genderChartOptions"
+            [plugins]="genderChartPlugins"
+            [type]="'pie'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Age Wise Chart -->
+  <div class="col-lg-4 col-md-12">
+    <div class="card">
+      <div class="card-header align-items-center d-flex">
+        <h4 class="card-title mb-0 flex-grow-1">Age Wise Information</h4>
+        <span class="fs-14 fw-700">
+          Total Users: <span class="text-secondary">{{ totalAgeCount }}</span>
+        </span>
+      </div>
+      <div class="card-body" *ngIf="totalGenderCount > 0; else noGenderData">
+        <div style="width: 400px;" class="mx-auto">
+          <canvas baseChart
+            [data]="ageChartData"
+            [options]="ageChartOptions"
+            [plugins]="ageChartPlugins"
+            [type]="'pie'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4 col-md-12">
+  <div class="card">
+    <div class="card-header align-items-center d-flex">
+        <h5 class="card-title mb-0 flex-grow-1">User Location Analytics</h5>
+        <span class="fs-14 fw-700">
+          Total Users: <span class="text-secondary">{{ totalLocationCount }}</span>
+        </span>
+      </div>
+    
+  <div class="card-body" *ngIf="totalGenderCount > 0; else noGenderData">
+    <!-- Highcharts Map -->
+    <highcharts-chart
+      [Highcharts]="Highcharts"
+      [constructorType]="chartConstructor"
+      [options]="chartOptionsLocation"
+      style="width: 100%; height: 400px; display: block;"
+    ></highcharts-chart>
+  </div>
+</div>
+</div>
+
+  <ng-template #noGenderData>
+    <div class="card-body">
+      <div style="height: 400px;" class="align-items-center d-flex flex-column gap-2 justify-content-center mx-auto text-center">
+        <img src="assets/images/not-found-2.svg" alt="" class="img-90 mb-2">
+        <p class="text-muted fw-bold">No Data Available</p>
+      </div>
+    </div>
+      </ng-template>
+</div>
+
+        <!-- container-fluid -->
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- Customer Review Analytics -->
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#customerAnalytics">Launch demo modal</button>
+
+<!-- Modal -->
+<div class="modal fade" id="customerAnalytics" tabindex="-1" aria-labelledby="customerAnalyticsLabel" aria-hidden="true" >
+  <div class="modal-dialog modal-dialog-centered" style="max-width:900px ;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="customerAnalyticsLabel">Customer Review Analytics</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+         <div *ngIf="loadingDashboardInsight" class="d-flex justify-content-center align-items-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+
+        <div class="paramTabs" *ngIf="!loadingDashboardInsight">
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+           <li class="nav-item" role="presentation" *ngFor="let rt of reviewTypeInsights; let i = index">
+              <button 
+                class="nav-link" 
+                [class.active]="i === 0"
+                id="param-{{rt.reviewTypeId}}" 
+                data-bs-toggle="tab" 
+                [attr.data-bs-target]="'#param-pane-' + rt.reviewTypeId"
+                type="button" 
+                role="tab" 
+                [attr.aria-controls]="'param-pane-' + rt.reviewTypeId"
+                [attr.aria-selected]="i === 0">
+                {{ rt.reviewTypeName }}
+              </button>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade" 
+              *ngFor="let rt of reviewTypeInsights; let i = index" 
+              [class.show]="i === 0" 
+              [class.active]="i === 0"
+              [id]="'param-pane-' + rt.reviewTypeId" 
+              role="tabpanel" 
+              [attr.aria-labelledby]="'param-' + rt.reviewTypeId" 
+              tabindex="0">
+            <div class="">
+                <div class="row">
+                  
+                  <div class="col-lg-4 col-md-4">
+                    <div class="demographics-chart">
+                      <h4 class="chart-title">Gender</h4>
+                  
+                        <div class="chart-item " *ngFor="let g of rt.genderWise; let j = index">
+                          <div class="chart-label">
+                            
+                            <div class="chart-dot" [ngClass]="colors[j % colors.length]"></div>
+                            <span>{{ g.gender }}</span>
+                          </div>
+                          <div class="d-flex justify-content-end gap-2">
+                            <span class="font-medium">Total: {{ g.count }}</span>
+                            <span class="font-medium text-muted">|</span>
+                            <span class="font-medium">Avg: {{ g.avgRating }}</span>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                  <div class="demographics-chart">
+                    <h4 class="chart-title">Location</h4>
+                    
+                    <div class="chart-item " *ngFor="let l of rt.locationWise; let k = index">
+                    <div class="chart-label">
+                      <div class="chart-dot" [ngClass]="colors[k % colors.length]" ></div>
+                      <span>{{ l.city }}</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2">
+                            <span class="font-medium">Total: {{ l.count }}</span>
+                            <span class="font-medium text-muted">|</span>
+                            <span class="font-medium">Avg: {{ l.avgRating }}</span>
+                          </div>
+                  </div>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                  <div class="demographics-chart">
+                    <h4 class="chart-title">Age Groups</h4>
+                   
+                    <div class="chart-item " *ngFor="let a of rt.ageWise; let p = index">
+                    <div class="chart-label">
+                      <div class="chart-dot" [ngClass]="colors[p % colors.length]"></div>
+                      <span>{{ a.ageGroup }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                            <span class="font-medium">Total: {{ a.count }}</span>
+                            <span class="font-medium text-muted">|</span>
+                            <span class="font-medium">Avg: {{ a.avgRating }}</span>
+                          </div>
+                    
+                  </div>
+                  </div>
+                  
+                </div>
+                </div> 
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+     
+    </div>
+  </div>
+</div>

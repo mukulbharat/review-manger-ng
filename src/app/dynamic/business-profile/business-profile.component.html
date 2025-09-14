@@ -1,0 +1,928 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<div id="layout-wrapper">
+  <div class="main-content">
+    <div class="page-content">
+        <!-- <div *ngIf="loading" class="d-flex justify-content-center align-items-center flex-column my-3" style="min-height: 200px;">
+            <div class="spinner-border text-primary" role="status"></div>
+            <div class="mt-2">Loading businesses data...</div>
+          </div> -->
+
+          <div class="container-fluid" *ngIf="loading">
+            <div class="align-items-center border-bottom d-flex justify-content-between mb-2 pb-2">
+                <div class="col-lg-7">
+                    <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                </div>
+                <div class="col-lg-1">
+                    <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                </div>
+            </div>
+            <div class="p-4 bg-white min-vh-100 br-10">
+                <div class="row">
+                    <div class="col-gl-12 mb-4">
+                        <ngx-shimmer-loading class="mb-4" [shape]="'rect'" [width]="'100%'" [height]="'350px'"></ngx-shimmer-loading>
+                    </div>
+                    <div class="col-lg-8">
+                        <div>
+                            <div class="col-lg-7 mb-3" >
+                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                            <div class="col-lg-3 mb-4">
+                                <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="col-lg-7 mb-3" >
+                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                            <div class="col-lg-3 mb-4">
+                                <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="col-lg-7 mb-3" >
+                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 mb-4">
+                                    <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'250px'"></ngx-shimmer-loading>
+                                </div>
+                                <div class="col-lg-6 mb-4">
+                                    <div class="row justify-content-between mb-3">
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                    <div class="row justify-content-between mb-3">
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                    <div class="row justify-content-between mb-3">
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                    <div class="row justify-content-between mb-3">
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                    <div class="row justify-content-between mb-3">
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                    <div class="row justify-content-between mb-3">
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                        <div class="col-lg-3"><ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="col-lg-7 mb-3" >
+                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                            <div class="col-lg-3 mb-4">
+                                <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="col-lg-7 mb-3" >
+                                <ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                            </div>
+                            <div class="col-lg-8 mb-4">
+                                <div class="mb-2">
+                                    <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                </div>
+                                <div class="mb-2">
+                                    <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                </div>
+                                <div class="mb-2">
+                                    <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                </div>
+                                <div class="mb-2">
+                                    <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'100px'"></ngx-shimmer-loading>
+                        </div>
+                        <div class="mb-4">
+                            <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'180px'"></ngx-shimmer-loading>
+                        </div>
+                        <div class="mb-4">
+                            <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'180px'"></ngx-shimmer-loading>
+                        </div>
+                        <div class="mb-4">
+                            <ngx-shimmer-loading  [shape]="'rect'" [width]="'100%'" [height]="'180px'"></ngx-shimmer-loading>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        <div class="container-fluid" *ngIf="!loading">
+            <div class="align-items-center border-bottom d-flex justify-content-between mb-2 pb-2">
+                <div class="col-lg-5">
+                    <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">
+                        <span class="pointer">
+                            <a class="text-black text-decoration-none">
+                                <i class="mdi mdi-chevron-left" (click)="changePage()"></i>
+                            </a>
+                        </span>
+                       {{business.name}}</h3>
+                </div>
+                <div class="col-lg-7">
+                    <div class="d-flex justify-content-end align-items-center gap-2">
+                        
+                        <!-- <button type="button" class="btn btn-danger">Cancel</button> -->
+                        <!-- <a href="add-business.html" class="btn btn-secondary">Edit Details</a> -->
+                        <button type="button" class="btn btn-secondary" (click)="onEditButtonClick()" *ngIf="canWrite">Edit Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-white min-vh-100 br-10">
+                <div class="row">
+                    <div class="col-lg-12 mb-4">
+                       <div class="businessBanner overflow-hidden br-10 shadow-lg position-relative">
+                        
+                        <div *ngIf="!business.logoUrl && !business.coverImageUrl" class="bg-white br-6 overflow-hidden pointer position-relative uploadBox uploadIconBox h-100">
+                            <div class="uploadBoxInner h-100">
+                                <input type="file" id="coverUpload" name="coverImageUrl" class="d-none" />
+                                <label for="coverUpload" class="align-items-center d-flex h-100 justify-content-center mb-0 p-3 pointer py-5 w-100">
+                                    <div class="labelLeft">
+                                        <div class="labelIcon text-center">
+                                            <div class="img-60 mb-2 mx-auto"><img src="assets/images/photo.png" alt="" class="w-100 h-100" /></div>
+                                            <h4 class="fs-15 mb-1 fw-600">No Cover Image Found</h4>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        
+                        <!-- <img *ngIf="business.coverImageUrl" [src]="business.coverImageUrl" alt="" class="w-100 h-100 object-cover"> -->
+                         <img *ngIf="business.logoUrl" [src]="business.logoUrl" alt="" class="w-100 h-100 object-cover">
+
+
+
+                        <div *ngIf="business.logoUrl" class="businessIconsmall img-90 overflow-hidden br-50">
+                                 <img [src]="business.logoUrl" alt="" class="w-100 h-100 object-cover">
+                        </div>
+                                    <!-- <img src="assets/images/profile-bg.jpg" alt="" class="w-100 h-100 object-cover"> -->
+                                    <!-- <div class="galleryBx">
+                                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#gallerymodal">View Photos</button>
+                                    </div> -->
+                                </div>
+                        <!-- <div class="swiper navigation-swiper rounded">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide businessBanner">
+                                    <img src="assets/images/profile-bg.jpg" alt="" class="w-100 h-100 object-cover" />
+                                </div>
+                                <div class="swiper-slide businessBanner">
+                                    <img src="assets/images/profile-bg.jpg" alt="" class="w-100 h-100 object-cover" />
+                                </div>
+                                <div class="swiper-slide businessBanner">
+                                    <img src="assets/images/profile-bg.jpg" alt="" class="w-100 h-100 object-cover" />
+                                </div>
+                            </div>
+                            <div class="swiper-button-next bg-white shadow"></div>
+                            <div class="swiper-button-prev bg-white shadow"></div>
+                        </div> -->
+                        <!-- <div class="galleryBx">
+                            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#gallerymodal">View Photos</button>
+                        </div> -->
+                    </div>
+                    <div class="col-xl-8 pe-3">
+                        <!-- Business Profile -->
+                       <div class="businessCard mb-4 pb-2">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h2 class="busiName">{{business.name}}</h2>
+                            <div class="bsreview position-relative">
+                                <span class="fs-18 fw-medium text-warning ">
+                                    <i class="mdi mdi-star"></i> {{reviewSummary.averageRating | number:'1.1-1'}}  ({{reviewSummary.totalReviews}} Review)
+                                </span>
+                                <!-- <div *ngFor="let rating of reviewSummary.platformRatings">
+                                    {{ rating.platformName }}: {{ rating.platformRating }}
+                                </div> -->
+                                <div class="avg-review-cardmain">
+                                    <div class="avg-review-Inner">
+                                        <div *ngFor="let item of starRatingStats" class="avg-review-Inner mb-2">
+                                            <div class="d-flex justify-content-end align-items-center gap-2">
+                                              <span class="review-label">{{ item.star }} Star</span>
+                                              <div class="progress">
+                                                <div class="progress-bar bg-warning"  role="progressbar" 
+                                                  [style.width.%]="item.percentage"
+                                                  [attr.aria-valuenow]="item.percentage" 
+                                                  aria-valuemin="0" 
+                                                  aria-valuemax="100">
+                                                </div>
+                                              </div>
+                                              <span class="review-Counts">
+                                                <!-- {{ item.count }}  -->
+                                                ({{ item.percentage }}%)
+                                            </span>
+                                            </div>
+                                          
+                                          </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bsCategroy fs-14 text-muted">
+                            <i class="mdi mdi-google-my-business"></i> {{business.category}} - {{business.subCategory}}
+                        </div>
+                       
+                          
+                        <!-- <div class="d-flex flex-column gap-1">
+                            <div *ngFor="let count of descendingStarCounts; let i = index">
+                              <span>
+                                {{ 5 - i }} Star: {{ count }} review{{ count !== 1 ? 's' : '' }}
+                              </span>
+                            </div>
+                          </div>                                                     -->
+                        <!-- <ng-container *ngFor="let reviewType of reviewSummary.reviewTypeAvgRatingDtos">
+                        <div>
+                            {{reviewType.name}}: {{reviewType.rating}}
+                        </div>
+                        </ng-container> -->
+                       </div>
+                       <!-- About Buisness -->
+                       <div class="businessCard mb-4 pb-2">
+                        <h2 class="busiName">About</h2>
+                        <!-- <p *ngIf="business.description">{{business.description}}</p> -->
+
+                        <div *ngIf="business.description" [innerHTML]="safeDescription"></div>
+                        <p *ngIf="!business.description">No description present.</p>
+                       </div>
+
+                       <!-- Address  & Working Hours -->
+                       <div class="businessCard mb-4 pb-2">
+                        <h2 class="busiName">Address & Business Hours</h2>
+
+                        <div class="row pt-2 mt-3">
+                            <div class="col-lg-6" *ngIf="business.addressInfo.latitude !==0 && business.addressInfo.longitude !==0">
+                                <div class="br-10 bsMap overflow-hidden w-100 mb-3">
+                                    <div id="google-maps-canvas" class="h-100 w-100 mw-100">
+                                        <iframe frameborder="0" class="w-100 h-100"
+                                        [src]="transform('https://www.google.com/maps/embed/v1/directions?origin=' 
+                                                    + business.addressInfo.latitude + ',' + business.addressInfo.longitude 
+                                                    + '&destination=' + business.addressInfo.latitude + ',' + business.addressInfo.longitude 
+                                                    + '&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8')"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6" >
+                                <!-- Monday -->
+                                <div class="row align-items-center mb-3" *ngFor="let bh of business.businessHours">
+                                    <div class="col-lg-3">
+                                        <p class="mb-0 fw-bold">{{bh.dayName}}</p>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <p class="mb-0 fw-bold text-center" *ngIf="bh.isClosed">{{bh.openAt }} - {{bh.closeAt}}</p>
+                                        <p class="mb-0 fw-bold text-center" *ngIf="!bh.isClosed">-</p>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <p class="mb-0 fw-bold text-success" *ngIf="bh.isClosed">Open</p>
+                                        <p class="mb-0 fw-bold text-danger" *ngIf="!bh.isClosed">Close</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                       </div>
+
+
+                       <!-- Buisness Amenities -->
+                       <div class="businessCard mb-4 pb-2">
+                        <h2 class="busiName">Amenities</h2>
+
+                        <p *ngIf="business.amenities.length===0">No amenities added.</p>
+                        <div class="row mt-3">
+                            <div class="col-lg-4" *ngFor="let amenity of business.amenities">
+                                <div class="bsamencard">
+                                    <div class="d-flex justify-content-start align-items-baseline gap-2">
+                                        <span class="bsamenIcon">
+                                            <img [src]="amenity.url" alt="" class="w-100">
+                                        </span>
+                                        <p class="mb-0">{{amenity.name}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                         
+                        </div>
+                       </div>
+
+
+                       <!-- Search tags -->
+                       <ng-container *ngIf="business.tags.length>0">
+                        <div class="businessCard mb-4 pb-2">
+                            <h2 class="busiName">People Searched For</h2>
+
+                            <div class="tagsRow d-flex align-items-center gap-2 justify-content-start flex-wrap">
+                                <button type="button" class="btn fs-13 fw-semibold tagsBtn" *ngFor="let tag of business.tags">
+                                    <i class="mdi mdi-magnify"></i> {{tag}}
+                                </button>
+                                <!-- <button type="button" class="btn fs-13 fw-semibold tagsBtn">
+                                    <i class="mdi mdi-magnify"></i> Vegeterian
+                                </button>
+                                <button type="button" class="btn fs-13 fw-semibold tagsBtn">
+                                    <i class="mdi mdi-magnify"></i> Family Restaurants
+                                </button> -->
+                            </div>
+                        </div>
+                    </ng-container>
+
+
+                        <!-- Reviews -->
+                        <div class="businessCard mb-4 pb-2">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h2 class="busiName mb-0">Reviews</h2>
+                                    <!-- <div class="col-lg-4">
+                                        <div class="d-flex justify-content-end align-items-center gap-2">
+                                            <p class="mb-0 fs-14 fw-medium">Sort By:</p>
+                                            <select class="form-select w-50" aria-label=".form-select-sm example">
+                                                <option selected="">Select Ratings</option>
+                                                <option>1.0</option>
+                                                <option>2.0</option>
+                                                <option>3.0</option>
+                                                <option>4.0</option>
+                                                <option>5.0</option>
+                                            </select>
+                                        </div>
+                                        
+                                    </div> -->
+                            </div>
+                            
+                            <div *ngIf="reviews.length === 0" class="col-lg-12 text-center">
+
+                                <div class="img-80 mx-auto mb-2">
+                                    <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                                </div>
+                                <div class="fs-14 fw-500 text-center">No Reviews Found</div>
+                            </div>
+                            <div class="reviewCardMain">
+                                <ng-container *ngFor="let review of reviews">
+                                <div class="card p-3 shadow-sm br-10 border border-light mb-3 position-relative">
+                                    <div class="revActionrw">
+                                        <div class="d-flex justify-content-end align-items-center gap-2">
+                                            <button type="button" class="btn btn-sm btn-soft-success fs-12 fw-semibold px-2 py-1">
+                                                <i class="mdi mdi-thumb-up"></i> {{review.likeCount}}
+                                            </button>
+                                            <!-- <button type="button" class="btn btn-sm btn-soft-danger fs-12 fw-semibold px-2 py-1">
+                                                <i class="mdi mdi-thumb-down"></i> 2
+                                            </button> -->
+                                            <ng-container *ngIf="isBusinessOwner">
+                                                <!-- Button to toggle reply box -->
+                                                <button type="button"
+                                                        class="btn btn-sm btn-soft-secondary fs-12 fw-semibold px-2 py-1"
+                                                        (click)="publishReply(review.reviewUuid)">
+                                                  <i class="mdi mdi-reply me-1"></i>Reply
+                                                </button>
+                                              
+                                                
+
+                                              </ng-container>
+                                              
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="userRevProfile mb-3 d-flex justify-content-start align-items-center gap-2">
+                                        <span class="userProfile img-60 d-inline-block overflow-hidden br-50">
+                                            <img src="assets/images/user-avatar.svg" alt="" class="w-100 h-100 object-cover">
+                                        </span>
+                                        <div class="userRevName">
+                                            <h3 class="fs-16 fw-semibold mb-0 text-dark">{{review.userName}} </h3>
+                                            <div class="mb-0 fs-12">
+                                                <p class="mb-0 d-flex align-items-center justify-content-start">
+                                                   <!-- Full stars -->
+                                                 <ng-container *ngFor="let _ of [].constructor(roundDown(review.rating))">
+                                                     <i class="mdi mdi-star text-warning"></i>
+                                                 </ng-container>
+                                                 <!-- Half star -->
+                                                 <ng-container *ngIf="hasHalfStar(review.rating)">
+                                                     <i class="mdi mdi-star-half-full text-warning"></i>
+                                                 </ng-container>
+                                                 <!-- Empty stars -->
+                                                 <ng-container *ngFor="let _ of [].constructor(5 - roundUp(review.rating))">
+                                                     <i class="mdi mdi-star text-muted"></i>
+                                                 </ng-container>
+                                                </p>
+                                            </div>
+                                            <p class="mb-0 fs-12 text-muted">{{ review.createdAt | date: 'dd-MM-yyyy h:mma' }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-2 justify-content-start mb-2">
+                                        <div class="badge badge-soft-dark bg-light fs-13 reviewType shadow-sm" *ngFor="let reviewTypeRating of review.reviewTypeRatings">
+                                            {{reviewTypeRating.reviewTypeName}}:
+                                            
+                                            <ng-container *ngFor="let _ of [].constructor(roundDown(reviewTypeRating.rating))">
+                                                <i class="mdi mdi-star text-warning"></i>
+                                            </ng-container>
+                                            <ng-container *ngIf="hasHalfStar(reviewTypeRating.rating)">
+                                                <i class="mdi mdi-star-half-full text-warning"></i>
+                                            </ng-container>
+                                            <ng-container *ngFor="let _ of [].constructor(5 - roundUp(reviewTypeRating.rating))">
+                                                <i class="mdi mdi-star text-muted"></i>
+                                            </ng-container>
+                                            <span class="ms-1">{{reviewTypeRating.rating}}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="reviewtext my-2">
+                                        <p class="fs-14">{{review.description}}</p>
+                                    </div>
+
+                                    <!-- Reply form appears only when isReplying is true -->
+                                    <form class="mb-4" *ngIf="replyingReviewId === review.reviewUuid" (ngSubmit)="submitReply(review.reviewUuid)" #replyForm="ngForm">
+                                                
+                                        <textarea class="form-control" rows="3" placeholder="Post Reply" [(ngModel)]="replyText" name="replyText" required
+                                            (keyup)="validateWordCount(replyText)">
+                                      </textarea>
+                                    
+                                        <div *ngIf="wordCountExceeded" class="text-danger fs-12">
+                                            Reply cannot exceed 1000 words.
+                                        </div>
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-primary btn-sm mt-2" [disabled]="replyForm.invalid || wordCountExceeded">
+                                                    Post
+                                            </button>
+                                            </div>
+                                    </form>
+                                    <ng-container *ngIf="review.mediaUrls.length>0">
+                                    <!-- <div class="reviweMedia mb-3">
+                                        <div class="row">
+                                            <div class="col-lg-2" *ngFor="let url of review.mediaUrls">
+                                                <img [src]="url.mediaUrl" class="img-fluid" alt="Review Media">
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    <div *ngIf="review.mediaUrls.length > 0" class="reviewMedia">
+                                        <div class="row">
+                                          <div class="col-lg-2 mb-2" *ngFor="let url of review.mediaUrls">
+                                            <img
+                                                nz-image
+                                                [nzSrc]="url.mediaUrl"
+                                                alt=""
+                                                class="w-100"
+                                                />
+                                          </div>
+                                        </div>
+                                      </div>
+                                </ng-container>
+                                
+                                    <!-- admin replied -->
+                                    <ng-container *ngIf="review.replyCount>0">
+                                        <div class="ms-4 border-start ps-3">
+                                            <div class="replied " *ngFor="let reply of review.replies">
+                                                <div class="userRevProfile d-flex justify-content-start align-items-center gap-2 mb-2">
+                                                    <!-- <span class="userProfile img-40 d-inline-block overflow-hidden br-50">
+                                                        <img src="assets/images/users/avatar-9.jpg" alt="" class="w-100 h-100 object-cover">
+                                                    </span> --><ng-container *ngIf="!reply.postedByBusiness">
+                                    <img src="assets/images/user-avatar.svg" alt="" class="img-40 br-50 object-cover">
+                                </ng-container>
+                                <ng-container *ngIf="reply.postedByBusiness">
+                                    <img [src]="business.logoUrl || 'assets/images/photo.png'" alt="" class="avatar-xs rounded-circle" />
+                                  </ng-container>
+                                                    <div class="userRevName">
+                                                        <h3 class="fs-16 fw-semibold mb-0 text-dark">{{reply.userName}}</h3>
+                                                        <p class="mb-0 fs-12 text-muted">{{ reply.createdAt | date: 'dd-MM-yyyy h:mma' }}</p>
+                                                    </div>
+                                                    <button type="button" class="btn btn-sm btn-soft-success fs-12 fw-semibold px-2 py-1">
+                                                        <i class="mdi mdi-thumb-up"></i> {{reply.likeCount}}
+                                                    </button>
+                                                </div>
+                                                <div class="reviewtext my-3 pb-2">
+                                                    <p class="fs-14 mb-0">{{reply.text}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </ng-container>
+                                <div *ngIf="review.replyCount>2" class="d-flex justify-content-center">
+                                    <button type="button" class="btn fs-14 fw-600 p-0 shadow-none text-secondary"
+                                     *ngIf="review.replies.length <= review.replyCount && !allRepliesLoadedMap[review.reviewUuid]" 
+                                     (click)="getReplies(review)"><i class="mdi mdi-arrow-down me-1"></i> View More Replies </button>
+
+                                </div>
+                                </div>
+                            </ng-container>
+                                <!-- <div class="card p-3 shadow-sm br-10 border border-light mb-3 position-relative">
+                                    <div class="userRevProfile mb-3 d-flex justify-content-start align-items-center gap-2">
+                                        <span class="userProfile img-60 d-inline-block overflow-hidden br-50">
+                                            <img src="assets/images/users/avatar-9.jpg" alt="" class="w-100 h-100 object-cover">
+                                        </span>
+                                        <div class="userRevName">
+                                            <h3 class="fs-16 fw-semibold mb-0 text-dark">Mohit Kumar </h3>
+                                            <div class="mb-0 fs-12">
+                                                <p class="mb-0 d-flex align-items-center justify-content-start">
+                                                    <i class="mdi mdi-star text-warning"></i>
+                                                    <i class="mdi mdi-star text-warning"></i>
+                                                    <i class="mdi mdi-star text-warning"></i>
+                                                    <i class="mdi mdi-star text-muted"></i>
+                                                    <i class="mdi mdi-star text-muted"></i>
+                                                </p>
+                                            </div>
+                                            <p class="mb-0 fs-12 text-muted">01-05-2024 10:29am</p>
+                                        </div>
+                                    </div>
+                                    <div class="reviewtext">
+                                        <p class="fs-14 text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam fugiat ut esse earum, facilis pariatur nam eveniet provident doloremque reiciendis! Doloremque reprehenderit repellat hic quod nostrum tenetur velit tempora explicabo!</p>
+                                    </div>
+                                </div> -->
+                                <ng-container *ngIf="shouldShowPagination()">
+                                <div style="display: flex; justify-content: center;">
+                                    <ngb-pagination
+                                      [collectionSize]="totalItems"
+                                      [page]="pageNumber"
+                                      [pageSize]="reviewPageSize"
+                                      (pageChange)="onPageChange($event)"
+                                      [boundaryLinks]="true"
+                                      [maxSize]="3"
+                                      size="sm">
+                                    </ngb-pagination>
+                                  </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4">
+
+                        <div class="card mb-3 bg-soft-success border border-1 border-primary ">
+                            <div class="card-header bg-transparent position-relative">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h3 class="fs-15 fw-semibold text-dark mb-0">Subscription Details</h3>
+                                    <span class="current-badge fs-12 fw-500 text-white">Active</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="planDetailsCard">
+                                    <div class="row mb-3">
+                                        <div class="col-lg-9">
+                                            <h3 class="fs-22 fw-800 mb-1 text-secondary">Freemium</h3>
+                                            <span class="fs-12">New businesses exploring Poprevu</span>
+                                        </div>
+                                        <div class="col-lg-3 text-end">
+                                                <span class="fs-30 fw-bold text-dark">₹0</span>
+                                                <span class="ms-2 fs-12">/ 30 Days</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="border-top mb-3 py-3 border-bottom">
+                                        <p class="fs-13 mb-2">
+                                            <i class="mdi mdi-calendar me-2"></i><span>Starts: <span class="fw-600 ms-2">01/08/2025</span></span>
+                                        </p>
+                                        <p class="fs-13 mb-0">
+                                            <i class="mdi mdi-calendar me-2"></i><span>Next Billing: <span class="fw-600 ms-2">02/10/2025</span></span>
+                                        </p>
+                                    </div>
+
+                                    <div class="Payemt-mode">
+                                        <h3 class="fs-15 fw-700">Payment Summary</h3>
+
+                                        <table class="table mb-0">
+                                            <thead>
+                                                <th class="p-0 border-0"></th>
+                                                <th class="p-0 border-0"></th>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <p class="mb-0 fs-12">Transaction Id</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="mb-0 fs-12 fw-600 text-end">XXXXXXXXXXX</p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p class="mb-0 fs-12">Transaction Date</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="mb-0 fs-12 fw-600 text-end">XXXXXXXXXXX</p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p class="mb-0 fs-12">Payment Type</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="mb-0 fs-12 fw-600 text-end">UPI</p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p class="mb-0 fs-12">Amount</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="mb-0 fs-12 fw-600 text-end">₹0</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-3 bg-light">
+                            <div class="card-header bg-transparent">
+                                <h3 class="fs-15 fw-semibold text-dark mb-0">Business Review & Parameters</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="comparison-review-card mb-3">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="cmp-review-card-Main d-flex justify-content-start align-items-star gap-2">
+                                                <div class="cmp-review-card-Count">{{reviewSummary?.averageRating | number:'1.1-1'}}</div>
+                                                <div class="cmp-review-card-ifo">
+                                                    <div class="review-card-stars">
+                                                        <div class="d-flex justify-content-start align-items-center gap-1 lh-1">
+                                                            <!-- <i class="mdi mdi-star text-warning"></i><i class="mdi mdi-star text-warning"></i><i class="mdi mdi-star text-warning"></i><i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i> -->
+                                                            <div class="d-flex justify-content-end align-items-center lh-1">
+                                                                <ng-container *ngFor="let _ of [].constructor(roundDown(reviewSummary.averageRating))">
+                                                                  <i class="mdi mdi-star text-warning"></i>
+                                                                </ng-container>
+                                                                <ng-container *ngIf="hasHalfStar(reviewSummary.averageRating)">
+                                                                  <i class="mdi mdi-star-half-full text-warning"></i>
+                                                                </ng-container>
+                                                                <ng-container *ngFor="let _ of [].constructor(5 - roundUp(reviewSummary.averageRating))">
+                                                                  <i class="mdi mdi-star text-muted"></i>
+                                                                </ng-container>
+                                                            </div>
+                                                        </div>
+                                                        <div class="review-logo poprevu"><img src="/assets/images/poprevu-logo.png" alt="" class="w-100 h-100 object-fit-contain" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="cmp-review-card-Main d-flex justify-content-start align-items-center gap-2">
+                                                <div class="cmp-review-card-Count">
+                                                    <div *ngFor="let rating of reviewSummary.platformRatings">
+                                                        <!-- {{ rating.platformName }}: {{ rating.platformRating }} -->
+                                                        {{ rating.platformRating }}
+                                                    </div>
+                                                </div>
+                                                <div class="cmp-review-card-ifo">
+                                                    <div class="review-card-stars">
+                                                        <div class="d-flex justify-content-start align-items-center gap-1 lh-1" *ngFor="let rating of reviewSummary.platformRatings">
+                                                            <!-- <i class="mdi mdi-star text-warning"></i><i class="mdi mdi-star text-warning"></i><i class="mdi mdi-star text-warning"></i><i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i> -->
+                                                            <div class="d-flex justify-content-end align-items-center lh-1">
+                                                                <ng-container *ngFor="let _ of [].constructor(roundDown(rating.platformRating))">
+                                                                  <i class="mdi mdi-star text-warning"></i>
+                                                                </ng-container>
+                                                                <ng-container *ngIf="hasHalfStar(rating.platformRating)">
+                                                                  <i class="mdi mdi-star-half-full text-warning"></i>
+                                                                </ng-container>
+                                                                <ng-container *ngFor="let _ of [].constructor(5 - roundUp(rating.platformRating))">
+                                                                  <i class="mdi mdi-star text-muted"></i>
+                                                                </ng-container>
+                                                            </div>
+                                                        </div>
+                                                        <div class="review-logo google"><img src="/assets/images/google.png" alt="" class="w-100 h-100 object-fit-contain" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-container *ngFor="let reviewType of reviewSummary.reviewTypeAvgRatingDtos">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                      <div class="me-2 fw-semibold">
+                                        {{ reviewType.name }}
+                                      </div>
+                                      <div class="d-flex justify-content-end align-items-center gap-2">
+                                          
+                                        <div class="d-flex justify-content-end align-items-center lh-1">
+                                            <ng-container *ngFor="let _ of [].constructor(roundDown(reviewType.rating))">
+                                              <i class="mdi mdi-star text-warning"></i>
+                                            </ng-container>
+                                            <ng-container *ngIf="hasHalfStar(reviewType.rating)">
+                                              <i class="mdi mdi-star-half-full text-warning"></i>
+                                            </ng-container>
+                                            <ng-container *ngFor="let _ of [].constructor(5 - roundUp(reviewType.rating))">
+                                              <i class="mdi mdi-star text-muted"></i>
+                                            </ng-container>
+                                        </div>
+                                        <span class="business_parameter">{{reviewType.rating}}</span>
+                                      </div>
+                                      
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-3 bg-light">
+                            <div class="card-header bg-transparent">
+                                <h3 class="fs-15 fw-semibold text-dark mb-0">Business Contact Detail</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-account"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Address: </p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end ps-3 ">{{business.addressInfo.address}}, {{business.addressInfo.city}}, {{business.addressInfo.state}}</p>
+                                        </div>
+                                    </li>
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-phone"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Contact No.</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">+91-{{business.phoneNumber}}</p>
+                                        </div>
+                                    </li>
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-mail"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Email Id</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.email}}</p>
+                                        </div>
+                                    </li>
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-web"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Website</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.websiteUrl}}</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-link"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">External Link</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.externalLink}}</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card mb-3 bg-light">
+                            <div class="card-header bg-transparent">
+                                <h3 class="fs-15 fw-semibold text-dark mb-0">Owner Details</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-account"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Name</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.ownerName}}</p>
+                                        </div>
+                                    </li>
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-phone"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Contact No.</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">+91-{{business.ownerPhoneNumber}}</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-mail"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Email Id</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.ownerEmail}}</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card mb-3 bg-light">
+                            <div class="card-header bg-transparent">
+                                <h3 class="fs-15 fw-semibold text-dark mb-0">Legal Details</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-file-document"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Business CIN Number</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.cinNumber}}</p>
+                                        </div>
+                                    </li>
+                                    <li class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-file-document"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">GST Id.</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.taxId}}</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex gap-2 align-items-center">
+                                                <span class="bsIcon">
+                                                    <i class="mdi mdi-calendar"></i>
+                                                </span>
+                                                <p class="mb-0 fs-13 fw-medium text-dark">Registration Date</p>
+                                            </div>
+                                            <p class="mb-0 text-muted text-end">{{business.registrationDate}}</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-lg-12">
+                        <div class="floatingSubmit bg-white p-3">
+                            <div class="d-flex justify-content-end align-items-center gap-2">
+                                <button type="button" class="btn btn-outline-danger">Cancel</button>
+                                <button type="button" class="btn btn-secondary">Publish</button>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- gallery Modal -->
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#gallerymodal">
+    Launch demo modal
+  </button>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="gallerymodal" tabindex="-1" aria-labelledby="gallerymodalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md gallerymodalDialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="gallerymodalLabel">Gallery</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div class="galleyListScroll scroll-bar-none">
+                <div class="row">
+                    <div *ngIf=" business.mediaFilePaths===null || business.mediaFilePaths.length === 0" class="col-lg-12">
+                        <p class="text-center text-muted">No images available.</p>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-12" *ngFor="let item of business.mediaFilePaths; let i = index">
+                        <div class="mdlGallery overflow-hidden br-10 position-relative mb-3">
+                            <img [src]="item || 'assets/images/profile-bg.jpg' " alt="" class="w-100 h-100 object-cover" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div> -->
+      </div>
+    </div>
+  </div>

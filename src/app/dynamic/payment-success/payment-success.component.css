@@ -1,0 +1,115 @@
+.card {
+    max-width: 420px;
+    width: 100%;
+    border: 0px solid #ddd;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 150, 100, 0.15);
+    padding: 1.5rem;
+  }
+  
+  .success-circle {
+    width: 80px;
+    height: 80px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    animation: bounce-in 0.8s ease-out forwards;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #22c55e;
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.3;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+  
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .transaction-detail {
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
+  
+  .transaction-value {
+    font-weight: 600;
+    color: #1f2937;
+  }
+  
+  .btn-success-custom {
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-success-custom:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
+  }
+  
+  .btn-outline-success {
+    border-color: #a0e6b8;
+    color: #22c55e;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-outline-success:hover {
+    background-color: #e0f5e9;
+    border-color: #22c55e;
+    color: #16a34a;
+  }
+  

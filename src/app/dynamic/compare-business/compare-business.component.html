@@ -1,0 +1,581 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<!-- Begin page -->
+<div id="layout-wrapper">
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row mb-4 pt-4 pb-3">
+                    <div class="col-lg-12 text-center">
+                        <h2 class="fw-700">Compare Businessess with detailed ratings and demographics</h2>
+                    </div>
+                </div>
+                <div class="comp-cards">
+                    <div class="d-flex justify-content-start align-items-start gap-3">
+                        <!-- Business Card 1 -->
+                       
+                        <div class="business-cmp-card primary-business" *ngIf="!baseBusiness">
+                            <div class="business-cmp-card-inner position-relative">
+                              <div class="bg-white br-12 p-4 relative shadow-sm flex flex-col items-center justify-center h-48">
+                                <div class="spinner-border text-primary mb-2" role="status">
+                                  <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="text-gray-500">Loading business data...</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          
+                          
+                          
+                        <div class="business-cmp-card primary-business " *ngIf="baseBusiness">
+                            <div class="business-cmp-card-inner position-relative">
+                                <!-- Business Card (Static Example) -->
+                                <div class="bg-white br-12 p-4 relative shadow-sm">
+                                    <!-- Featured Badge (only for fixed card) -->
+                                    <!-- <span class="featured-badge d-none">FEATURED</span> -->
+
+                                    <!-- Remove Button (only shown if not fixed) -->
+                                    <button class="remove-btn d-none" type="button">
+
+                                    </button>
+
+                                    <!-- Business Header -->
+                                    <div class="d-flex align-items-start gap-3 mb-3">
+                                        <div class="br-10 img-50 overflow-hidden">
+                                            <img alt="" class="w-100 h-100 object-cover"
+                                                [src]="baseBusiness?.logoUrl || 'assets/img/small-banner.png'">
+                                        </div>
+
+                                        <div class="flex-1">
+                                            <h2 class="fs-16 fw-600 lh-base line-clamp-2 mb-1">{{
+                                                baseBusiness?.baseBusinessName }}</h2>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 text-sm  mb-1 line-clamp-1">
+                                        <i class="mdi mdi-map-marker"></i>
+                                        <span class="line-clamp-1">{{ baseBusiness?.address }}</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 ">
+                                        <i class="mdi mdi-star "></i>
+                                        <div class="d-flex align-items-center gap-1">
+                                            <p class="mb-0 fs-12 ">Poprevu: </p>
+                                            <span class="font-semibold ">{{ baseBusiness?.overallAvgRating }}</span>
+                                            <!-- <i class="mdi mdi-star text-warning"></i>  -->
+                                        </div>
+                                        <span class="font-semibold ">|</span>
+                                        <div class="d-flex align-items-center gap-1">
+                                            <p class="mb-0 fs-12 ">Google: </p>
+                                            <span class="font-semibold ">{{ baseBusiness?.platformRatings?.GOOGLE ||
+                                                'N/A' }}</span>
+                                            <!-- <i class="mdi mdi-star text-warning"></i>  -->
+                                        </div>
+                                        <span class="font-semibold ">|</span>
+                                        <div class="d-flex align-items-center gap-1 text-sm ">
+                                            <i class="mdi mdi-account fs-13"></i>
+                                            <span>{{ baseBusiness?.reviewCount }} reviews</span>
+                                        </div>
+                                    </div>
+
+                                    <ng-container *ngIf="hasPerformanceOrDemographics(); else noData">
+                                    <!-- Ratings Section -->
+                                     
+                                    <div class="border-top border-light mt-3 pt-3">
+                                        <h3 class="fs-16 fw-600 mb-4">Performance Ratings</h3>
+                                        <div class="space-y-1 fs-12 fw-500">
+                                            <!-- Rating Bar 1 -->
+                                            <div class="d-flex justify-between align-items-center mb-3"
+                                                *ngFor="let rating of (baseBusiness?.baseBusinessRatings |keyvalue : keepOrder)">
+                                                <span class="text-sm font-medium min-w-0 flex-1 mr-3">{{ rating?.key
+                                                    }}</span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <div class="star-wrapper lh-1">
+                                                        <!-- <ng-container *ngFor="let star of [1,2,3,4,5]">
+                                                            <i class="mdi" [ngClass]="star <= rating.value ? 'mdi-star text-warning' : 'mdi-star text-muted'"></i>
+                                                          </ng-container> -->
+                                                        <!-- <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i> -->
+                                                    </div>
+                                                    <ng-container *ngFor="let star of [1,2,3,4,5]">
+                                                        <i class="mdi" [ngClass]="
+                                                             star <= Math.floor(rating.value) ? 'mdi-star text-warning' :
+                                                             (star === Math.floor(rating.value) + 1 && rating.value % 1 >= 0.5) ? 'mdi-star-half-full text-warning' :
+                                                             'mdi-star text-muted'
+                                                           ">
+                                                        </i>
+                                                    </ng-container>
+                                                    <span class="text-sm font-semibold min-w-12 text-right">{{
+                                                        rating.value| number:'1.1-1' }}</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Rating Bar 2 -->
+                                            <!-- <div class="d-flex justify-between align-items-center mb-3">
+                                                <span class="text-sm font-medium min-w-0 flex-1 mr-3">Vehicles Range</span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <div class="star-wrapper lh-1">
+                                                        <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i>
+                                                    </div>
+                                                    <span class="text-sm font-semibold min-w-12 text-right">4.5</span>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- Rating Bar 3 -->
+                                            <!-- <div class="d-flex justify-between align-items-center mb-3">
+                                                <span class="text-sm font-medium min-w-0 flex-1 mr-3">Sales Staff Knowledge</span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <div class="star-wrapper lh-1">
+                                                        <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i>
+                                                    </div>
+                                                    <span class="text-sm font-semibold min-w-12 text-right">4.4</span>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- Rating Bar 4 -->
+                                            <!-- <div class="d-flex justify-between align-items-center mb-3">
+                                                <span class="text-sm font-medium min-w-0 flex-1 mr-3">Purchase & Loan Process</span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <div class="star-wrapper lh-1">
+                                                        <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i>
+                                                    </div>
+                                                    <span class="text-sm font-semibold min-w-12 text-right">4.6</span>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- Rating Bar 5 -->
+                                            <!-- <div class="d-flex justify-between align-items-center mb-3">
+                                                <span class="text-sm font-medium min-w-0 flex-1 mr-3">Pricing & Offers</span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <div class="star-wrapper lh-1">
+                                                        <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i>
+                                                    </div>
+                                                    <span class="text-sm font-semibold min-w-12 text-right">4.7</span>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- Rating Bar 6 -->
+                                            <!-- <div class="d-flex justify-between align-items-center mb-3">
+                                                <span class="text-sm font-medium min-w-0 flex-1 mr-3">Value For Money</span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <div class="star-wrapper lh-1">
+                                                        <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-warning"></i>
+                                                            <i class="mdi mdi-star text-muted"></i>
+                                                    </div>
+                                                    <span class="text-sm font-semibold min-w-12 text-right">4.8</span>
+                                                </div>
+                                            </div> -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Demographics Chart -->
+                                    <h3 class="fs-16 fw-600 mt-4">Demographics</h3>
+                                    <div class="demographics-chart">
+                                        <!-- Gender Section -->
+                                        <div class="mb-4">
+                                            <h4 class="chart-title">Gender</h4>
+                                            <div class="space-y-2">
+                                                <div class="chart-item"
+                                                    *ngFor="let gender of (demographicsPercent?.genderPercentages | keyvalue)">
+                                                    <div class="chart-label">
+                                                        <!-- <div class="chart-dot bg-blue-500"></div> -->
+                                                        <div class="chart-dot" [ngClass]="{
+                                                    'bg-blue-500': gender.key.toLowerCase() === 'male',
+                                                    'bg-pink-500': gender.key.toLowerCase() === 'female',
+                                                    'bg-purple-500': gender.key.toLowerCase() !== 'male' && gender.key.toLowerCase() !== 'female'
+                                                  }"></div>
+                                                        <span>{{ gender.key }}</span>
+                                                    </div>
+                                                    <span class="font-medium">{{ gender.value | number:'1.0-1'
+                                                        }}%</span>
+                                                </div>
+                                                <!-- <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-pink-500"></div>
+                                                <span>Female</span>
+                                            </div>
+                                            <span class="font-medium">45%</span>
+                                            </div>
+                                            <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-purple-500"></div>
+                                                <span>Other</span>
+                                            </div>
+                                            <span class="font-medium">3%</span>
+                                            </div> -->
+                                            </div>
+                                        </div>
+
+                                        <!-- Location Section -->
+                                        <div class="mb-4">
+                                            <h4 class="chart-title">Location</h4>
+                                            <div class="space-y-2">
+                                                <div class="chart-item" *ngFor="let city of baseBusiness?.demographics?.topCities; let idx = index ">
+                                                    <div class="chart-label">
+                                                        <!-- <div class="chart-dot bg-green-500"></div> -->
+                                                        <div class="chart-dot" 
+                                                        [ngClass]="{
+                                                          'bg-green-500': idx === 0,
+                                                          'bg-yellow-500': idx === 1,
+                                                          'bg-orange-500': idx === 2,
+                                                          'bg-gray-400': idx > 2
+                                                        }">
+                                                   </div>
+                                                        <span>{{ city.city }}</span>
+                                                    </div>
+                                                    <span class="font-medium">{{ city.percentage | number:'1.0-1' }}%</span>
+                                                </div>
+                                                <!-- <div class="chart-item">
+                                                    <div class="chart-label">
+                                                        <div class="chart-dot bg-yellow-500"></div>
+                                                        <span>Suburban</span>
+                                                    </div>
+                                                    <span class="font-medium">30%</span>
+                                                </div>
+                                                <div class="chart-item">
+                                                    <div class="chart-label">
+                                                        <div class="chart-dot bg-orange-500"></div>
+                                                        <span>Rural</span>
+                                                    </div>
+                                                    <span class="font-medium">10%</span>
+                                                </div> -->
+                                            </div>
+                                        </div>
+
+                                        <!-- Age Groups Section -->
+                                        <div class="mb-0">
+                                            <h4 class="chart-title">Age Groups</h4>
+                                            <div class="space-y-2">
+                                                <div class="chart-item"
+                                                    *ngFor="let age of (demographicsPercent?.agePercentages | keyvalue);let i = index">
+                                                    <div class="chart-label">
+                                                        <div class="chart-dot" [ngClass]="ageColors[i % ageColors.length]"></div>
+                                                        <span>{{ age.key }}</span>
+                                                    </div>
+                                                    <span class="font-medium">{{ age.value | number:'1.0-1' }}%</span>
+                                                </div>
+                                                <!-- <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-cyan-500"></div>
+                                                <span>25–34</span>
+                                            </div>
+                                            <span class="font-medium">35%</span>
+                                            </div>
+                                            <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-teal-500"></div>
+                                                <span>35–44</span>
+                                            </div>
+                                            <span class="font-medium">25%</span>
+                                            </div>
+                                            <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-emerald-500"></div>
+                                                <span>45–54</span>
+                                            </div>
+                                            <span class="font-medium">18%</span>
+                                            </div>
+                                            <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-lime-500"></div>
+                                                <span>55+</span>
+                                            </div>
+                                            <span class="font-medium">7%</span>
+                                            </div> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-template #noData>
+                                    <div class="border-top border-light mt-3 pt-3 text-center text-gray-500">
+                                      <p>No ratings or demographics data available for your business</p>
+                                    </div>
+                                  </ng-template>
+                                
+                            </div>
+                        </div>
+                        </div>
+                        
+
+
+                        <!-- Business Card 2 -->
+                        <div class="business-cmp-card "
+                            *ngFor="let business of comparedBusinesses; let i = index">
+                            <div class="business-cmp-card-inner position-relative">
+                                <!-- Business Card (Static Example) -->
+                                <div class="bg-white br-12 p-4 relative shadow-sm">
+                                    <!-- Featured Badge (only for fixed card) -->
+                                    <!-- <span class="featured-badge d-none">FEATURED</span> -->
+
+                                    <!-- Remove Button (only shown if not fixed) -->
+                                    <button class="remove-btn" type="button"
+                                        (click)="removeBusiness(business.businessUuid)">
+                                        <i class="mdi mdi-close"></i>
+                                    </button>
+
+                                    <div *ngIf="loadingBusinesses[business.businessUuid]" class="text-center p-4">
+                                        <i class="mdi mdi-loading mdi-spin" style="font-size: 20px;"></i>
+                                        <p class="mt-2 text-muted">Loading business details...</p>
+                                    </div>
+
+                                    <div *ngIf="!loadingBusinesses[business.businessUuid]">
+                                        <!-- Business Header -->
+                                        <div class="d-flex align-items-start gap-3 mb-3">
+                                            <div class="br-10 img-50 overflow-hidden">
+                                                <img alt="" class="w-100 h-100 object-cover"
+                                                    [src]="business?.logoUrl ? business.logoUrl : 'assets/images/small-banner.png'">
+                                            </div>
+
+                                            <div class="flex-1">
+                                                <h2 class="fs-16 fw-600 lh-base line-clamp-2 mb-1">
+                                                    {{business?.businessName}}</h2>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 text-sm  mb-1 line-clamp-1">
+                                            <i class="mdi mdi-map-marker"></i>
+                                            <span class="line-clamp-1">{{ business.address }}</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 ">
+                                            <i class="mdi mdi-star "></i>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <p class="mb-0 fs-12 ">Poprevu: </p>
+                                                <span class="font-semibold ">{{ business.overallAvgRating }}</span>
+                                                <!-- <i class="mdi mdi-star text-warning"></i>  -->
+                                            </div>
+                                            <span class="font-semibold ">|</span>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <p class="mb-0 fs-12 ">Google: </p>
+                                                <span class="font-semibold ">{{ business?.platformRatings?.GOOGLE ||
+                                                    'N/A' }}</span>
+                                                <!-- <i class="mdi mdi-star text-warning"></i>  -->
+                                            </div>
+                                            <span class="font-semibold ">|</span>
+                                            <div class="d-flex align-items-center gap-1 text-sm ">
+                                                <i class="mdi mdi-account fs-13"></i>
+                                                <span>{{ business?.reviewCount }} reviews</span>
+                                            </div>
+                                        </div>
+
+                                        <ng-container *ngIf="(business?.ratings && (business?.ratings | keyvalue)!.length > 0) 
+                                                || (business?.demographicsPercent 
+                                                    && ((business?.demographicsPercent?.genderPercentages | keyvalue)!.length > 0 
+                                                        || (business?.demographicsPercent?.agePercentages | keyvalue)!.length > 0)); 
+                                                else noData">
+                                            <!-- Ratings Section -->
+                                            <div class="border-top border-light mt-3 pt-3">
+                                                <h3 class="fs-16 fw-600 mb-4">Performance Ratings</h3>
+                                                <div class="space-y-1 fs-12 fw-500">
+                                                    <!-- Rating Bar 1 -->
+                                                    <div class="d-flex justify-between align-items-center mb-3"
+                                                        *ngFor="let rating of (business?.ratings | keyvalue:keepOrder)">
+                                                        <span class="text-sm font-medium min-w-0 flex-1 mr-3">{{
+                                                            rating?.key }}</span>
+                                                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                            <div class="star-wrapper lh-1">
+                                                                <ng-container *ngFor="let star of [1,2,3,4,5]">
+                                                                    <i class="mdi" [ngClass]="
+                                                                    star <= rating.value ? 'mdi-star text-warning' :
+                                                                         star === Math.ceil(rating.value) && rating.value % 1 !== 0 ? 'mdi-star-half-full text-warning' :
+                                                                     'mdi-star text-muted'">
+                                                                    </i>
+                                                                    <!-- <i class="mdi" [ngClass]="star <= rating.value ? 'mdi-star text-warning' : 'mdi-star text-muted'"></i> -->
+                                                                </ng-container>
+                                                            </div>
+                                                            <span class="text-sm font-semibold min-w-12 text-right">{{
+                                                                rating.value| number:'1.1-1' }}</span>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <!-- Demographics Chart -->
+                                            <h3 class="fs-16 fw-600 mt-4">Demographics</h3>
+                                            <div class="demographics-chart">
+
+                                                <!-- Gender Section -->
+                                                <div class="mb-4">
+                                                    <h4 class="chart-title">Gender</h4>
+                                                    <div class="space-y-2">
+                                                        <div class="chart-item"
+                                                            *ngFor="let g of business.demographicsPercent?.genderPercentages | keyvalue">
+                                                            <div class="chart-label">
+                                                                <!-- <div class="chart-dot bg-blue-500"></div> -->
+                                                                <div class="chart-dot" [ngClass]="{
+                                                  'bg-blue-500': g.key.toLowerCase() === 'male',
+                                                  'bg-pink-500': g.key.toLowerCase() === 'female',
+                                                  'bg-purple-500': g.key.toLowerCase() !== 'male' && g.key.toLowerCase() !== 'female'
+                                                }"></div>
+                                                                <span>{{g.key}}</span>
+                                                            </div>
+                                                            <span class="font-medium">{{g.value}}%</span>
+                                                        </div>
+                                                        <!-- <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-pink-500"></div>
+                                                <span>Female</span>
+                                            </div>
+                                            <span class="font-medium">45%</span>
+                                            </div>
+                                            <div class="chart-item">
+                                            <div class="chart-label">
+                                                <div class="chart-dot bg-purple-500"></div>
+                                                <span>Other</span>
+                                            </div>
+                                            <span class="font-medium">3%</span>
+                                            </div> -->
+                                                    </div>
+                                                </div>
+
+                                                <!-- Location Section -->
+                                                <div class="mb-4">
+                                                    <h4 class="chart-title">Location</h4>
+                                                    <div class="space-y-2">
+                                                        <div class="chart-item" *ngFor="let city of business.demographics.topCities; let idx = index">
+                                                            <div class="chart-label">
+                                                                <!-- <div class="chart-dot bg-green-500"></div> -->
+                                                                <div class="chart-dot" 
+                                                                [ngClass]="{
+                                                                  'bg-green-500': idx === 0,
+                                                                  'bg-yellow-500': idx === 1,
+                                                                  'bg-orange-500': idx === 2,
+                                                                  'bg-gray-400': idx > 2
+                                                                }">
+                                                           </div>
+                                                                <span>{{ city.city }}</span>
+                                                            </div>
+                                                            <span class="font-medium">{{ city.percentage | number:'1.0-0' }}%</span>
+                                                        </div>
+                                                        <!-- <div class="chart-item">
+                                                            <div class="chart-label">
+                                                                <div class="chart-dot bg-yellow-500"></div>
+                                                                <span>Suburban</span>
+                                                            </div>
+                                                            <span class="font-medium">30%</span>
+                                                        </div>
+                                                        <div class="chart-item">
+                                                            <div class="chart-label">
+                                                                <div class="chart-dot bg-orange-500"></div>
+                                                                <span>Rural</span>
+                                                            </div>
+                                                            <span class="font-medium">10%</span>
+                                                        </div> -->
+                                                    </div>
+                                                </div>
+
+                                                <!-- Age Groups Section -->
+                                                <div class="mb-0">
+                                                    <h4 class="chart-title">Age Groups</h4>
+                                                    <div class="space-y-2">
+                                                        <div class="chart-item"
+                                                            *ngFor="let a of business.demographicsPercent?.agePercentages | keyvalue ;let i = index">
+                                                            <div class="chart-label">
+                                                                <div class="chart-dot" [ngClass]="ageColors[i % ageColors.length]"></div>
+                                                                <span>{{a.key}}</span>
+                                                            </div>
+                                                            <span class="font-medium">{{a.value}}%</span>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+
+                                        <ng-template #noData>
+                                            <div class="p-4 text-center text-muted border rounded bg-light mt-3">
+                                                No ratings or demographics data available for this business
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Add business button -->
+                        <div class="business-cmp-card add-business-card">
+                            <div class="business-cmp-card-inner position-relative">
+                                <div class="addBusiness-card text-center">
+                                    <i class="mdi mdi-store lh-sm mdi mdi-store text-muted"
+                                        style="font-size: 50px;"></i>
+                                    <h3 class="fs-17 fw-600 mb-2">Add a business for comparison</h3>
+                                    <p class="fs-12 text-muted">Evaluate key factors like parameters & demographics —
+                                        all in one place. </p>
+                                    <form novalidate="" class="app-search p-0 ng-untouched ng-pristine ng-valid">
+                                        <div class="position-relative">
+                                            <div class="position-relative">
+                                                <input type="text" placeholder="Search Business..." id="search-options"
+                                                    name="searchText" class="form-control bg-white"
+                                                    [(ngModel)]="searchText" (ngModelChange)="onSearchChange($event)" />
+                                                <span class="mdi mdi-magnify search-widget-icon"></span>
+                                                <span *ngIf="searchText" class="mdi mdi-close-circle search-clear-icon"
+                                                    (click)="clearSearch()"
+                                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; color: #888;"></span>
+                                            </div>
+                                            <div *ngIf="comparisonErrorMessage" class="alert alert-danger fs-13 mb-2">
+                                                {{ comparisonErrorMessage }}
+                                            </div>
+
+                                            <div class="businessSearclistmain text-start shadow-sm" *ngIf="searchText">
+                                                <div class="businessSearclist">
+                                                    <ul class="p-0 m-0 list-unstyled">
+                                                        <li *ngIf="isSearching" class="text-center p-2 text-muted">
+                                                            <i class="mdi mdi-loading mdi-spin"
+                                                                style="font-size: 20px;"></i> Searching...
+                                                        </li>
+                                                        <li class="pointer" *ngFor="let business of businessResults"
+                                                            (click)="selectBusiness(business)">
+                                                            <div
+                                                                class="d-flex justify-content-start align-items-start gap-1">
+                                                                <span class="me-1 position-relative searchIcon"><i
+                                                                        class="mdi mdi-map-marker"></i></span>
+                                                                <div class="searchInfo">
+                                                                    <p class="fw-600 line-clamp-1 mb-0">{{
+                                                                        business.businessName }}</p>
+                                                                    <span class="fs-10 text-muted">{{
+                                                                        business.categoryName }} -
+                                                                        {{business.subcategoryName}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li *ngIf="!isSearching && businessResults.length === 0"
+                                                            class="text-center p-2 text-muted">
+                                                            No businesses found for "{{ searchText }}"
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

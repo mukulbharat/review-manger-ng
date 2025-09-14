@@ -1,0 +1,281 @@
+<app-topbar></app-topbar>
+<app-sidebar></app-sidebar>
+<div id="layout-wrapper">
+  <!-- ============================================================== -->
+  <!-- Start right Content here -->
+  <!-- ============================================================== -->
+  <div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="align-items-center border-bottom d-flex justify-content-between mb-2 pb-2">
+                <div class="col-lg-5">
+                    <h3 class="fs-20 fw-semibold mb-0 text-dark pageTitle">
+                        <span class="pointer">
+                        </span>
+                        Create Amenities</h3>
+                </div>
+                <div class="col-lg-7">
+                    <!-- <div class="d-flex justify-content-end align-items-center gap-2">
+                        
+                        <button type="button" class="btn btn-danger">Cancel</button>
+                        <button type="button" class="btn btn-secondary">Edit Details</button>
+                    </div> -->
+                </div>
+            </div>
+              <!-- loader for form getting saved -->
+              <div *ngIf="formSave" class="d-flex justify-content-center align-items-center flex-column my-3" style="min-height: 200px;" role="alert">
+                <div class="spinner-border text-primary spinner-border-m me-2" role="status"></div>
+                <span class="text-primary m-2">Saving/loading the form data...</span>
+              </div>
+            <div class="p-4 bg-white br-10" *ngIf="!formSave">
+                <!-- <div class="row">
+                    <div class="col-lg-12 mb-3">
+                        <h4 class="fs-16 fw-semibold mb-0">Create Amenities</h4>
+                    </div>
+                </div> -->
+                <div class="text-danger" *ngIf="validationErrors['general']">
+                    {{ validationErrors['general'] }}
+                </div>
+              <div class="row">
+                <div class="col-lg-4 border-end" *ngIf="canWrite()">
+                    <form #amenityFormRef="ngForm" (ngSubmit)="onSubmit(amenityFormRef)" >
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Amenities Name<sup>*</sup></label>
+                                <input type="text" class="form-control" placeholder="Enter Amenities" 
+                                 name="name" [(ngModel)]="createAmenity.name"
+                                 #nameRef = "ngModel" required maxlength="100"/>
+                            </div>
+                            <div class="text-danger" *ngIf="nameRef.invalid && nameRef.touched">
+                                <div *ngIf="nameRef.errors?.required">Amenity Name is required.</div>
+                            </div>
+                            <div class="text-danger" *ngIf="validationErrors['name']">
+                                {{ validationErrors['name'] }}
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" rows="3" placeholder="Enter Description"
+                                name="descripttion" [(ngModel)]="createAmenity.description"
+                                #descRef="ngModel"  (input)="validateWordCount(createAmenity.description,1000)"></textarea>
+                            </div>
+                            <div class="text-danger" *ngIf="wordCountExceeded && descRef.touched">
+                                Description cannot exceed 1000 words.
+                              </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Upload Icon</label>
+
+                                 <!-- Loader -->
+                                
+                                <div class="dropzone d-flex align-items-center justify-content-center dz-clickable text-center" style="min-height:170px;"  *ngIf="loadingAmenityIcon"> 
+                                    <div class="dz-message needsclick">
+                                        <div class="spinner-border text-primary" role="status"></div>
+                                        <h4 class="fs-15 mb-1 fw-600">Uploading...</h4>
+                                    </div>
+                                </div>
+
+                                <div class="card-body p-0" *ngIf="!loadingAmenityIcon" [ngClass]="canWrite() ? 'pointer' : 'pointer-none' ">
+                                    <input type="file" class="d-none" id="fileUpload" accept="image/png, image/jpeg, image/jpg"
+                                    name="media" (change)="onAmenityIconSelected($event)"/>
+                                    <!-- [(ngModel)]="createAmenity.media" -->
+                                    <ng-container *ngIf="!createAmenity.url">
+                                    <label class="mb-3 w-100" for="fileUpload" *ngIf="!amenityIconUploaded">
+                                        <div class="dropzone d-flex align-items-center justify-content-center dz-clickable text-center" style="min-height:170px;"> 
+                                            <div class="dz-message needsclick">
+                                                <div class="img-60 mb-2 mx-auto">
+                                                    <img src="assets/images/upload-media.png" alt="" class="w-100 h-100">
+                                                </div>
+                                                <h4 class="fs-15 mb-1 fw-600">Upload Amenities Icon</h4>
+                                                <p class="DraftEditor-editorContainer fs-12 fw-500 mb-0 text-black-50">Dimension 200x200 in pixels</p>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </ng-container>
+                                    <!-- <ul class="list-unstyled mb-0" id="dropzone-preview" *ngIf="amenityIconUploaded"> -->
+                                        <ul class="list-unstyled mb-0" id="dropzone-preview" *ngIf="createAmenity.url">
+                                        <li class="position-relative">
+                                            <div class="border br-10 imGeUploaded img-190 overflow-hidden p-3 w-100">
+                                                <span class="removeImage pointer" (click)="deleteAmenityIcon()">
+                                                    <i class="mdi mdi-trash-can-outline"></i>
+                                                </span>
+                                                <img [src]="createAmenity.url || 'assets/images/upload-media.png'" alt="Icon" class="w-100 h-100 object-contain" />
+                                                <!-- <img src="assets/images/auth-one-bg.jpg" alt="business Image" class="w-100 h-100 object-contain" /> -->
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <!-- end dropzon-preview -->
+                                </div>
+                                <div class="text-danger filederror" *ngIf="validationErrors['media']">
+                                    {{ validationErrors['media'] }}
+                                  </div>
+                                
+                            </div>
+                            <div class="col-md-12 mb-3 text-end">
+                                <div class="d-flex justify-content-end align-items-center gap-2">
+                                    <button type="button"  class="btn shadow-none text-danger fw-600" (click)="resetFormButton()" *ngIf="canWrite()">Reset</button>
+                                    <button type="submit" *ngIf="!isUpdate && canWrite()" class="btn btn-secondary">Create</button>
+                                    <button type="submit" *ngIf="isUpdate && canWrite()" class="btn btn-secondary">Update</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div [ngClass]="canWrite() ? 'col-lg-8' : 'col-lg-12'">
+                     <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <form class="app-search p-0 col-lg-4" >
+                            <div class="position-relative">
+                                <input type="text" class="form-control bg-white border" placeholder="Search amenities..." autocomplete="off" id="search-options" 
+                                [(ngModel)]="searchText"
+                                    name="searchText" (ngModelChange)="onSearchTextChanged()"/>
+                                <span class="mdi mdi-magnify search-widget-icon" (click)="onFilterChange()"></span>
+                                <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close" id="search-close-options" (click)="emptySearchText()"
+                                *ngIf="searchText"></span>
+                            </div>
+                        </form>
+                        
+                        <button type="button" class="btn btn-danger" *ngIf="selectedAmenityNames.length > 0 && canWrite()"
+                            (click)="onBulkDeleteAmenities(deleteBulkAmenityModal)">Delete</button>
+                        <!-- <button type="button" class="btn btn-secondary">Edit Details</button> -->
+                    </div>
+                   
+                    <div class="table-responsive">
+
+                        <div *ngIf=" amenitiesList && amenitiesList.length === 0 && !loading"  class="alert text-center d-flex flex-column justify-content-center align-items-center" style="height: 400px; font-size: 1.2rem;" >
+                            <div class="img-100 mx-auto mb-2">
+                                <img src="assets/images/not-found.svg" class="w-100 h-100 object-contain" alt="">
+                            </div>
+                            No amenities found! 
+                        </div>
+                        <!-- <div *ngIf="loading" class="d-flex justify-content-center align-items-center flex-column my-3" style="min-height: 200px;">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <div class="mt-2">Loading amenities...</div>
+                        </div> -->
+                        
+
+                        
+
+
+
+                        <table class="table align-middle mb-0"  *ngIf="amenitiesList && amenitiesList.length > 0  && !loading">
+                            
+                            <thead class="table-light" >
+                                <tr>
+                                    <th scope="col" style="width: 5%;" *ngIf="canWrite()">
+                                        <!-- <input type="checkbox" class="form-check-input" /> -->
+                                    </th>
+                                    <!-- <th scope="col" style="width: 10%;">Icon</th> -->
+                                    <th scope="col" style="width: 10%;">Image</th>
+                                    <th scope="col" style="width: 20%;">Amenities</th>
+                                    <th scope="col" style="width: 35%;" class="">Description</th>
+                                    <th scope="col" style="width: 15%;" class="text-center">Use Count</th>
+                                    <th scope="col" style="width: 15%;" class="text-center" *ngIf="canWrite()">Action</th>
+                                </tr>
+                                
+                            </thead>
+                            <tbody *ngIf="!loading">
+                                <tr *ngFor="let amenity of amenitiesList">
+                                    <td *ngIf="canWrite()">
+                                        <input type="checkbox" class="form-check-input" #checkbox [checked]="isAmenitySelected(amenity.name)"
+                                         (change)="onAmenityCheckboxChange(amenity.name, checkbox.checked)"> 
+                                    </td>
+                                    <td>
+                                        <div class="overflow-hidden img-30 bg-white br-50">
+                                            <img [src]="amenity.logoUrl || 'assets/images/photo.png'" alt="" class="w-100 h-100 object-contain">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0">{{amenity.name}}</p>
+                                    </td>
+                                    <td><p class="mb-0">{{ amenity.description | slice:0:30 }}</p></td>
+                                    <td><p class="mb-0 text-center">{{amenity.count}}</td>
+                                    <td *ngIf="canWrite()">
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <button class="btn p-0 shadow-none text-danger" type="button" 
+                                            (click)="onDeleteAmenity(amenity.name,deleteAmenityModal)" >
+                                                <i class="mdi mdi-trash-can"></i>
+                                            </button>
+                                            <button class="btn p-0 shadow-none text-secondary" type="button" (click)="onEditAmenity(amenity.name)">
+                                                <i class="mdi mdi-pencil"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                            <tbody *ngIf="loading">
+                                <tr>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                    <td><ngx-shimmer-loading [shape]="'rect'" [width]="'100%'" [height]="'25px'"></ngx-shimmer-loading></td>
+                                </tr>
+                            </tbody>
+                            
+                        </table>
+                        <!-- end table -->
+
+                        <div class="row align-items-center mt-3" *ngIf="showPagination">
+                            <div class="col-lg-4">
+                                {{ getShowingRange() }}
+                              </div>
+                        <div class="col-lg-8 mt-3" >
+                            <div class="d-flex justify-content-end align-items-center ">
+                                <ngb-pagination
+                              [collectionSize]="totalItems"
+                              [(page)]="pageNumber"
+                              [pageSize]="pageSize"
+                              (pageChange)="onPageChange($event)"
+                              [boundaryLinks]="true"
+                              [maxSize]="3"
+                              size="sm"
+                            ></ngb-pagination>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                    
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Delete Confirmation Modal -->
+    <ng-template #deleteAmenityModal let-modal>
+        <!-- <div class="modal-header">
+          <h4 class="modal-title">Confirm Deletion</h4>
+          <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete the amenity "<strong>{{ selectedAmenity }}</strong>"?
+        </div> -->
+        <div class="modal-body text-center">
+            <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+            <h4 class="fs-17 mb-0 mb-2">Are you sure you want to delete the amenity "<strong>{{ selectedAmenity }}</strong>"? </h4>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" (click)="modal.dismiss()">Cancel</button>
+          <button type="button" class="btn btn-danger" (click)="confirmAmenityDelete(modal)">Delete</button>
+        </div>
+    </ng-template>
+    <ng-template #deleteBulkAmenityModal let-modal>
+        <!-- <div class="modal-header"> -->
+          <!-- <h4 class="modal-title">Confirm Deletion of all amenities</h4>
+          <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete the selected amenities ?
+        </div> -->
+        <div class="modal-body text-center">
+            <img src="assets/images/delete.png" alt="" class="img-70 mb-3">
+            <h4 class="fs-17 mb-0 mb-2"> Are you sure you want to delete selected amenities ? </h4>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" (click)="modal.dismiss()">Cancel</button>
+          <button type="button" class="btn btn-danger" (click)="confirmBulkAmenityDelete(modal)">Delete</button>
+        </div>
+    </ng-template>

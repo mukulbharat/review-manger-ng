@@ -1,0 +1,181 @@
+    <!-- auth-page wrapper -->
+    <div class="auth-page-wrapper auth-bg-cover py-5 d-flex justify-content-center align-items-center min-vh-100">
+        <div class="bg-overlay"></div>
+        <!-- auth-page content -->
+        <div class="auth-page-content overflow-hidden pt-lg-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card overflow-hidden">
+                            <div class="row justify-content-center g-0">
+                                <div class="col-lg-6">
+                                    <div class="p-lg-5 p-4 auth-one-bg h-100">
+                                    </div>
+                                </div>
+                                <!-- end col -->
+
+                                <div class="col-lg-6 my-auto">
+                                    <div class="p-lg-5 p-4">
+                                        <!-- <lord-icon src="https://cdn.lordicon.com/hzomhqxz.json" trigger="loop" colors="primary:#4b38b3,secondary:#08a88a" style="width:180px;height:180px">
+                                        </lord-icon> -->
+
+                                        <!-- <p>Login form!</p> -->
+                                        <div *ngIf="errorMessage" class="filederror error-message text-danger mb-2">
+                                            <!-- {{ errorMessage }} -->
+                                        </div>
+                                        <form (ngSubmit)="isResetMode ? handleResetFlow() : login()">
+
+                                        <ng-container *ngIf="resetStep !== 1">
+                                            <div class="mb-3">
+                                                <label for="email" class="form-label">Enter Email</label>
+                                                <input type="email" id="email" name="email" class="form-control" [(ngModel)]="email" required email #emailInput="ngModel" placeholder="Please enter your email">
+                                                <div *ngIf="emailInput.invalid && emailInput.touched">
+                                                    <small class="text-danger mt-1 fw-medium" *ngIf="emailInput.errors?.required">Email is required.</small>
+                                                    <small class="text-danger mt-1 fw-medium" *ngIf="emailInput.errors?.email">Enter a valid email address.</small>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                            <ng-container *ngIf="!isResetMode">
+                                            <div class="mb-3">
+                                                <!-- <div class="float-end">
+                                                    <a href="#!" class="text-muted">Forgot password?</a>
+                                                </div> -->
+                                                <label class="form-label" for="password">Password</label>
+                                                <div class="position-relative auth-pass-inputgroup mb-3">
+                                                    <input 
+                                                    [type]="showPassword ? 'text' : 'password'" 
+                                                    class="form-control pe-5" 
+                                                    id="password" 
+                                                    name="password" 
+                                                    [(ngModel)]="password" 
+                                                    required 
+                                                    #passwordInput="ngModel" 
+                                                    placeholder="Please enter your password">
+                                                    <button class="btn btn-link position-absolute end-0 top-0 text-decoration-none  shadow-none" 
+                                                    type="button" 
+                                                    id="password-addon"
+                                                    (click)="togglePasswordVisibility()">
+                                                        <i *ngIf="!showPassword" class="ri-eye-fill align-middle"></i>
+                                                        <i *ngIf="showPassword" class="ri-eye-off-fill align-middle"></i>
+                                                    </button>
+                                                    <div *ngIf="passwordInput.invalid && passwordInput.touched">
+                                                        <small class="text-danger mt-1 fw-medium" *ngIf="passwordInput.errors?.required">Password is required.</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                        <ng-container *ngIf="isResetMode && resetStep === 1">
+                                            <div class="mb-3">
+                                              <label class="form-label" for="otp">OTP</label>
+                                              <input
+                                                type="text"
+                                                class="form-control"
+                                                id="otp"
+                                                name="otp"
+                                                [(ngModel)]="otp"
+                                                required
+                                                placeholder="Enter OTP"
+                                              />
+                                              <button
+                                                type="button"
+                                                class="btn btn-sm btn-link mt-2"
+                                                (click)="resendOtp()"
+                                                [disabled]="!canResendOtp"
+                                              >
+                                                Resend OTP <span *ngIf="!canResendOtp">({{ resendOtpTimer }}s)</span>
+                                              </button>
+                                            </div>
+                                        
+                                            <div class="mb-3">
+                                              <label class="form-label" for="newPassword">New Password</label>
+
+                                              <div class="position-relative">
+                                                <input
+                                              [type]="showNewPassword ? 'text' : 'password'" 
+                                                class="form-control"
+                                                id="newPassword"
+                                                name="newPassword"
+                                                [(ngModel)]="newPassword"
+                                                required
+                                                placeholder="Enter new password"
+                                              />
+                                              <button class="btn btn-link position-absolute end-0 top-0 text-decoration-none  shadow-none" 
+                                                    type="button" 
+                                                    id="password-addon"
+                                                    (click)="toggleNewPasswordVisibility()">
+                                                        <i *ngIf="!showNewPassword" class="ri-eye-fill align-middle"></i>
+                                                        <i *ngIf="showNewPassword" class="ri-eye-off-fill align-middle"></i>
+                                                    </button>
+                                              </div>
+                                            </div>
+                                        
+                                            <div class="mb-3">
+                                              <label class="form-label" for="confirmPassword">Confirm Password</label>
+                                              <input
+                                                type="password"
+                                                class="form-control"
+                                                id="confirmPassword"
+                                                name="confirmPassword"
+                                                [(ngModel)]="confirmPassword"
+                                                required
+                                                placeholder="Confirm new password"
+                                              />
+                                            </div>
+                                          </ng-container>
+
+                                            <!-- <label for="email">Enter User email: </label>
+                                            <input type="email" id="email"  name="email" [(ngModel)]="email" required email #emailInput="ngModel" placeholder="Please enter your email" />
+
+                                            <div *ngIf="emailInput.invalid && emailInput.touched" style="color: red;">
+                                                <div *ngIf="emailInput.errors?.required">Email is required.</div>
+                                                <div *ngIf="emailInput.errors?.email">Enter a valid email address.</div>
+                                            </div> -->
+                                        
+                                            <!-- <br/> <br/> <br/>
+                                            <label for="password">Enter Password: </label>
+                                            <input type="password" id="password" name="password" [(ngModel)]="password" required #passwordInput="ngModel" placeholder="Please enter your password"/>
+
+                                                   <div *ngIf="passwordInput.invalid && passwordInput.touched" style="color: red;">
+                                                    <div *ngIf="passwordInput.errors?.required">Password is required.</div>
+                                                   </div> -->
+                                                   <div class="mt-4">
+                                                    <button class="btn btn-primary w-100 py-2" type="submit">
+                                                        {{ isResetMode ? (resetStep === 0 ? 'Next' : 'Reset Password') : 'Log In' }}
+                                                    </button>
+                                                </div>
+
+                                                <div class="text-center mt-3">
+                                                    <a *ngIf="!isResetMode" class="text-muted" (click)="resetPassword()">Forgot password?</a>
+                                                    <a *ngIf="isResetMode" class="text-muted" (click)="cancelReset()">Back to Login</a>
+                                                  </div>
+                                                   <!-- <a routerLink="Routes.AUTH_LOGIN" class="d-block fw-normal mt-4 mt-5 text-center text-dark text-decoration-none " >Don't have an Account? <span class="fw-medium text-primary">Register here</span></a> -->
+
+                                        </form>
+                                        <div *ngIf="errorMessage" class="error-message" style="color: red;">
+                                             <!-- {{ errorMessage }} -->
+                                          </div>
+                                          
+                                        </div>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col -->
+
+                </div>
+                <!-- end row -->
+            </div>
+            <!-- end container -->
+        </div>
+        <!-- end auth page content -->
+
+        <!-- footer -->
+       
+        <!-- end Footer -->
+    </div>
+    <!-- end auth-page-wrapper -->
